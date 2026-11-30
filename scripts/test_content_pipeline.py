@@ -28,6 +28,15 @@ def cleared():
 
 
 class ClearanceTests(unittest.TestCase):
+    def test_translated_language_requires_named_and_cleared_translation(self):
+        value, b, registry = cleared()
+        b.update(workId='test-work', language='en', originalLanguage='ru')
+        missing = clearance_blockers(value, b, registry)
+        self.assertIn('translator-metadata', missing)
+        self.assertIn('rights-translation', missing)
+        b['translator'] = 'Named translator'
+        self.assertIn('rights-translation', clearance_blockers(value, b, registry))
+
     def test_legacy_approval_flags_alone_cannot_publish_schema_two(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

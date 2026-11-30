@@ -51,7 +51,10 @@
         "rightsBasis": "Титульный лист сборника «Повести покойного Ивана Петровича Белкина», Санкт-Петербург, 1831. Wikimedia Commons, Public Domain. Другое издание, чем источник текста; изображение не изменено.",
         "sha256": "f7047578863705f7f0ad67ff8e37b9233b7452456b8360cac0aa2cdd0795c0c8"
       },
-      "expectedSha256": "b557173e3db9abcd541eab7360bcbc5e6802d8369ef18a3ad366ad80aea677fb"
+      "expectedSha256": "b557173e3db9abcd541eab7360bcbc5e6802d8369ef18a3ad366ad80aea677fb",
+      "workId": "stationmaster",
+      "language": "ru",
+      "originalLanguage": "ru"
     },
     {
       "id": "blizzard",
@@ -80,7 +83,10 @@
         "rightsBasis": "Титульный лист сборника «Повести покойного Ивана Петровича Белкина», Санкт-Петербург, 1831. Wikimedia Commons, Public Domain. Другое издание, чем источник текста; изображение не изменено.",
         "sha256": "f7047578863705f7f0ad67ff8e37b9233b7452456b8360cac0aa2cdd0795c0c8"
       },
-      "expectedSha256": "0eadcc48c60c7f907fe69d34beec650e58b4a438be64591dc5062886800c90eb"
+      "expectedSha256": "0eadcc48c60c7f907fe69d34beec650e58b4a438be64591dc5062886800c90eb",
+      "workId": "blizzard",
+      "language": "ru",
+      "originalLanguage": "ru"
     },
     {
       "id": "shot",
@@ -109,7 +115,10 @@
         "rightsBasis": "Титульный лист сборника «Повести покойного Ивана Петровича Белкина», Санкт-Петербург, 1831. Wikimedia Commons, Public Domain. Другое издание, чем источник текста; изображение не изменено.",
         "sha256": "f7047578863705f7f0ad67ff8e37b9233b7452456b8360cac0aa2cdd0795c0c8"
       },
-      "expectedSha256": "86cd7d8826e8711d16311e13ee7e404a37801bc9c92a4de431c24a2368473e2c"
+      "expectedSha256": "86cd7d8826e8711d16311e13ee7e404a37801bc9c92a4de431c24a2368473e2c",
+      "workId": "shot",
+      "language": "ru",
+      "originalLanguage": "ru"
     },
     {
       "id": "squires-daughter",
@@ -138,7 +147,10 @@
         "rightsBasis": "Титульный лист сборника «Повести покойного Ивана Петровича Белкина», Санкт-Петербург, 1831. Wikimedia Commons, Public Domain. Другое издание, чем источник текста; изображение не изменено.",
         "sha256": "f7047578863705f7f0ad67ff8e37b9233b7452456b8360cac0aa2cdd0795c0c8"
       },
-      "expectedSha256": "a37900c367955db798f9555243346091133d71f7481bc8300d060587f9125084"
+      "expectedSha256": "a37900c367955db798f9555243346091133d71f7481bc8300d060587f9125084",
+      "workId": "squires-daughter",
+      "language": "ru",
+      "originalLanguage": "ru"
     },
     {
       "id": "overcoat",
@@ -169,7 +181,10 @@
         "pdfSha256": "7c3d8b3c6e6331571d708ddafa3cc28fe816cc661dddae10c0f79e00818d4c0f",
         "pdfPage": 10
       },
-      "expectedSha256": "01cfef0348a7d6ef4ecae6bbccd35f1c227687de4bc11ede8a471360302a9071"
+      "expectedSha256": "01cfef0348a7d6ef4ecae6bbccd35f1c227687de4bc11ede8a471360302a9071",
+      "workId": "overcoat",
+      "language": "ru",
+      "originalLanguage": "ru"
     },
     {
       "id": "nose",
@@ -200,7 +215,10 @@
         "pdfSha256": "7c3d8b3c6e6331571d708ddafa3cc28fe816cc661dddae10c0f79e00818d4c0f",
         "pdfPage": 10
       },
-      "expectedSha256": "eff9545b7c7060bcf0d9c36013a67a93935faffa92f63fefdf6b5f61c51874dc"
+      "expectedSha256": "eff9545b7c7060bcf0d9c36013a67a93935faffa92f63fefdf6b5f61c51874dc",
+      "workId": "nose",
+      "language": "ru",
+      "originalLanguage": "ru"
     },
     {
       "id": "nevsky-prospect",
@@ -231,7 +249,10 @@
         "pdfSha256": "ae8fb6da0840359345c6f4c68881c2233572d5aba785bb5a91d5e40dddbe1d6f",
         "pdfPage": 8
       },
-      "expectedSha256": "0f7738c73da71cd76bc78a2139075597af15f2cb0655e96f5d41bd882215a867"
+      "expectedSha256": "0f7738c73da71cd76bc78a2139075597af15f2cb0655e96f5d41bd882215a867",
+      "workId": "nevsky-prospect",
+      "language": "ru",
+      "originalLanguage": "ru"
     },
     {
       "id": "portrait",
@@ -262,7 +283,10 @@
         "pdfSha256": "ae8fb6da0840359345c6f4c68881c2233572d5aba785bb5a91d5e40dddbe1d6f",
         "pdfPage": 8
       },
-      "expectedSha256": "a3546025f9a2e06d0961d18e2a18a9cfc0181004e093d20c769b7e701f91f544"
+      "expectedSha256": "a3546025f9a2e06d0961d18e2a18a9cfc0181004e093d20c769b7e701f91f544",
+      "workId": "portrait",
+      "language": "ru",
+      "originalLanguage": "ru"
     },
     {
       "id": "diary-of-madman",
@@ -293,7 +317,10 @@
         "pdfSha256": "7c3d8b3c6e6331571d708ddafa3cc28fe816cc661dddae10c0f79e00818d4c0f",
         "pdfPage": 10
       },
-      "expectedSha256": "1ad45627199293511ef7e874caf335eac9d8dc46cea2140ed19c83edb794b0e4"
+      "expectedSha256": "1ad45627199293511ef7e874caf335eac9d8dc46cea2140ed19c83edb794b0e4",
+      "workId": "diary-of-madman",
+      "language": "ru",
+      "originalLanguage": "ru"
     },
     {
       "id": "asya",
@@ -322,7 +349,10 @@
         "rightsBasis": "Печатная обложка «Аси», типография Глазунова, 1911. Wikimedia Commons: PD-RusEmpire. Это другое издание, чем источник русского текста. Изображение не изменено.",
         "sha256": "409354666083bc191143b48d8ad7bf40c02711690d46ae765ac8f918f42b61da"
       },
-      "expectedSha256": "4ff866fe9afb2b730eac919ddc64559c8aa7bf637e2e172e4ba55b9a1aad4c1e"
+      "expectedSha256": "4ff866fe9afb2b730eac919ddc64559c8aa7bf637e2e172e4ba55b9a1aad4c1e",
+      "workId": "asya",
+      "language": "ru",
+      "originalLanguage": "ru"
     },
     {
       "id": "first-love",
@@ -352,7 +382,10 @@
         "sha256": "7cca6c3a8dcdddb74593e68cb0f6da325ece715d77c8ca62cadf14c7af84f9f7",
         "page": 9
       },
-      "expectedSha256": "201d185cbc4fed8d4613fc7bdcec271bf4621f26280c3c41f92b9e4e3b05509f"
+      "expectedSha256": "201d185cbc4fed8d4613fc7bdcec271bf4621f26280c3c41f92b9e4e3b05509f",
+      "workId": "first-love",
+      "language": "ru",
+      "originalLanguage": "ru"
     },
     {
       "id": "mumu",
@@ -386,7 +419,10 @@
           "transformation": "sips -s format jpeg -s formatOptions 95 SOURCE.png --out content/covers/mumu-1854.jpg"
         }
       },
-      "expectedSha256": "c6ce23bac77ce9b489611d32759725c99367bf99ee20593c5861fbcef2c93c00"
+      "expectedSha256": "c6ce23bac77ce9b489611d32759725c99367bf99ee20593c5861fbcef2c93c00",
+      "workId": "mumu",
+      "language": "ru",
+      "originalLanguage": "ru"
     },
     {
       "id": "death-of-ivan-ilyich",
@@ -415,7 +451,10 @@
         "rightsBasis": "Титульный лист русского печатного издания «Смерть Ивана Ильича», 1895. Wikimedia Commons: PD-Art / PD-old-70. Это другое издание, чем источник русского текста. Изображение не изменено.",
         "sha256": "16dd9887315b9aac70c74bee1fe1edb7196db7b0c0bab21203d5c6e60f22496b"
       },
-      "expectedSha256": "bffa777c7722249eef5d37e2e231c4062b5cfb110014192b68bf37391dbc1731"
+      "expectedSha256": "bffa777c7722249eef5d37e2e231c4062b5cfb110014192b68bf37391dbc1731",
+      "workId": "death-of-ivan-ilyich",
+      "language": "ru",
+      "originalLanguage": "ru"
     },
     {
       "id": "kreutzer-sonata",
@@ -445,7 +484,10 @@
         "sha256": "96f884a2c92e20d447056d2e4410bc41ce19c5527c5ae442f90728f4c97d5f6d",
         "page": 7
       },
-      "expectedSha256": "f818e7c112d2c7f60f26a60008381a2241e5613cbf02a96f6981dddfa274a575"
+      "expectedSha256": "f818e7c112d2c7f60f26a60008381a2241e5613cbf02a96f6981dddfa274a575",
+      "workId": "kreutzer-sonata",
+      "language": "ru",
+      "originalLanguage": "ru"
     },
     {
       "id": "after-the-ball",
@@ -474,7 +516,10 @@
         "rightsBasis": "Печатное издание «После бала», «Посредник», 1912, скан из НЭБ (003797786). Wikimedia Commons: PD-old-100. Это другое издание, чем источник русского текста. Изображение не изменено.",
         "sha256": "7df58ffc16638120bfd81f1f9590c5475ef0d04e4908498875e134d2e451c1fe"
       },
-      "expectedSha256": "6c685e1062031f51fc6a9cd554722b93948373876b127795e4fc5e5ce6d94eaa"
+      "expectedSha256": "6c685e1062031f51fc6a9cd554722b93948373876b127795e4fc5e5ce6d94eaa",
+      "workId": "after-the-ball",
+      "language": "ru",
+      "originalLanguage": "ru"
     },
     {
       "id": "prisoner-of-caucasus",
@@ -504,7 +549,10 @@
         "sha256": "74a1688abad69f01b38f60825f53ceeaa6903c3711983bc5b28a14ac264a7bb8",
         "page": 4
       },
-      "expectedSha256": "c7594be87a21972ccd964350a318b1936f8cfe592c9eacfbb631f8d083216013"
+      "expectedSha256": "c7594be87a21972ccd964350a318b1936f8cfe592c9eacfbb631f8d083216013",
+      "workId": "prisoner-of-caucasus",
+      "language": "ru",
+      "originalLanguage": "ru"
     },
     {
       "id": "gambler",
@@ -533,7 +581,10 @@
         "rightsBasis": "Титульный лист русского печатного издания «Игрок», Ф. Стелловский, Санкт-Петербург, 1866. Wikimedia Commons, Public Domain; изображение не изменено. Другое издание, чем источник текста.",
         "sha256": "2a5fff9cf98bab452ea2fbb6d7e7335dae1840c90290ca3087aa772c7a8279f9"
       },
-      "expectedSha256": "98df83cd537059e328a4f21bf32ef07e51ffcab26afaae75412c18b0feda6c1d"
+      "expectedSha256": "98df83cd537059e328a4f21bf32ef07e51ffcab26afaae75412c18b0feda6c1d",
+      "workId": "gambler",
+      "language": "ru",
+      "originalLanguage": "ru"
     },
     {
       "id": "lady-with-dog",
@@ -563,7 +614,10 @@
         "sha256": "31207342179cd4cce76132da8e3ad13af47e6774d0b5c28558f0ce0ac8997d44",
         "page": 7
       },
-      "expectedSha256": "4cdaab51a1685557f34559dde9fd875e81f7a8e1344494d89bc2ec8a425622a9"
+      "expectedSha256": "4cdaab51a1685557f34559dde9fd875e81f7a8e1344494d89bc2ec8a425622a9",
+      "workId": "lady-with-dog",
+      "language": "ru",
+      "originalLanguage": "ru"
     },
     {
       "id": "ionych",
@@ -593,7 +647,10 @@
         "sha256": "31207342179cd4cce76132da8e3ad13af47e6774d0b5c28558f0ce0ac8997d44",
         "page": 7
       },
-      "expectedSha256": "7107857356003fc3ad61f41ea8b9126afc82dfe3055cf8a03609bf1f613c3f8d"
+      "expectedSha256": "7107857356003fc3ad61f41ea8b9126afc82dfe3055cf8a03609bf1f613c3f8d",
+      "workId": "ionych",
+      "language": "ru",
+      "originalLanguage": "ru"
     }
   ]
 }

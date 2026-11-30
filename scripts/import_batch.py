@@ -316,6 +316,16 @@ def blockers(book):
         missing.append('rights-review')
     if not review.get('description', '').strip():
         missing.append('description')
+    if book.get('workId') is not None and not ID.fullmatch(str(book['workId'])):
+        missing.append('work-identity')
+    for key in ('language', 'originalLanguage'):
+        if book.get(key) is not None and not re.fullmatch(r'[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*', str(book[key])):
+            missing.append('edition-language')
+    if book.get('originalLanguage') and not book.get('language'):
+        missing.append('edition-language')
+    if (book.get('language') and book.get('originalLanguage')
+            and book['language'] != book['originalLanguage'] and not book.get('translator', '').strip()):
+        missing.append('translator-metadata')
     cover = book.get('cover') or {}
     if (cover.get('approved') is not True or not isinstance(cover.get('id'), int)
             or isinstance(cover.get('id'), bool) or cover['id'] < 6
@@ -372,6 +382,9 @@ def clearance_blockers(value, book, registry=None):
         missing.append('rights-translation-unknown')
     elif refs['translation'] is not None:
         approved('translation', 'translation')
+    elif (book.get('language') and book.get('originalLanguage')
+            and book['language'] != book['originalLanguage']):
+        missing.append('rights-translation')
     edition = approved('edition', 'edition')
     if edition and (edition.get('sourceFingerprint') != fingerprint(book['source'])
                     or edition.get('textSha256') != book.get('expectedSha256')
@@ -531,6 +544,7 @@ def publish(value, bundle, migration, downloader, root=ROOT, registry=None):
             raise ValueError('Cover number collision')
         cover_hashes[cover_path] = digest(cover_raw)
         manifest = {k: book[k] for k in ('id', 'title', 'author', 'genre', 'year', 'version')}
+        manifest.update({k: book[k] for k in ('workId', 'language', 'originalLanguage', 'translator') if k in book})
         manifest.update(cover=cover['id'], description=book['review']['description'], kind='full',
                         url=f'/books/{book["id"]}.json', sha256=digest(raw), bytes=len(raw),
                         rights=book['review']['rightsBasis'] + ' Обложка: ' + cover['rightsBasis'],

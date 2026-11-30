@@ -20,3 +20,8 @@ a.downloads { display:flex; align-items:center; gap:9px; margin-top:12px; paddin
 .empty p { color:var(--muted); font-size:12px; line-height:1.8; }
 .empty button { width:100%; }
 .results { padding-bottom:12px; }
+.language { display:grid; gap:8px; margin-top:16px; color:var(--muted); font-size:12px; }
+.language select { width:100%; padding:12px; border:1px solid var(--line); border-radius:12px; background:var(--surface); color:var(--ink); font:inherit; }
+.editions { display:flex; flex-wrap:wrap; gap:8px; }
+.editions a { white-space:normal; overflow-wrap:anywhere; text-align:center; }
+.editions a[aria-current="page"] { background:var(--ink); color:var(--surface); }

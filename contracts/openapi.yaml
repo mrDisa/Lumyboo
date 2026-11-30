@@ -924,6 +924,10 @@ components:
         sourceUrl: { type: string, format: uri }
         licenseUrl: { type: string, format: uri }
         coverSourceUrl: { type: string, format: uri }
+        workId: { type: string, description: Stable literary work shared by full language editions. }
+        language: { type: string, description: Language of this text edition. }
+        originalLanguage: { type: string, description: Verified original language of the literary work. }
+        translator: { type: string, description: Translator of this edition when applicable. }
     Error:
       type: object
       required: [error]

@@ -145,7 +145,10 @@
         "number": 4,
         "checkedAt": "2026-11-16",
         "note": "Библиография и заявление сайта об общественном достоянии не являются допуском к публикации."
-      }
+      },
+      "workId": "stationmaster",
+      "language": "ru",
+      "originalLanguage": "ru"
     },
     {
       "id": "blizzard",
@@ -186,7 +189,10 @@
         "number": 5,
         "checkedAt": "2026-11-16",
         "note": "Библиография и заявление сайта об общественном достоянии не являются допуском к публикации."
-      }
+      },
+      "workId": "blizzard",
+      "language": "ru",
+      "originalLanguage": "ru"
     },
     {
       "id": "shot",
@@ -227,7 +233,10 @@
         "number": 6,
         "checkedAt": "2026-11-16",
         "note": "Библиография и заявление сайта об общественном достоянии не являются допуском к публикации."
-      }
+      },
+      "workId": "shot",
+      "language": "ru",
+      "originalLanguage": "ru"
     },
     {
       "id": "squires-daughter",
@@ -268,7 +277,10 @@
         "number": 7,
         "checkedAt": "2026-11-16",
         "note": "Библиография и заявление сайта об общественном достоянии не являются допуском к публикации."
-      }
+      },
+      "workId": "squires-daughter",
+      "language": "ru",
+      "originalLanguage": "ru"
     },
     {
       "id": "overcoat",
@@ -311,7 +323,10 @@
         "number": 8,
         "checkedAt": "2026-11-16",
         "note": "Библиография и заявление сайта об общественном достоянии не являются допуском к публикации."
-      }
+      },
+      "workId": "overcoat",
+      "language": "ru",
+      "originalLanguage": "ru"
     },
     {
       "id": "nose",
@@ -354,7 +369,10 @@
         "number": 9,
         "checkedAt": "2026-11-16",
         "note": "Библиография и заявление сайта об общественном достоянии не являются допуском к публикации."
-      }
+      },
+      "workId": "nose",
+      "language": "ru",
+      "originalLanguage": "ru"
     },
     {
       "id": "nevsky-prospect",
@@ -397,7 +415,10 @@
         "number": 10,
         "checkedAt": "2026-11-16",
         "note": "Библиография и заявление сайта об общественном достоянии не являются допуском к публикации."
-      }
+      },
+      "workId": "nevsky-prospect",
+      "language": "ru",
+      "originalLanguage": "ru"
     },
     {
       "id": "portrait",
@@ -440,7 +461,10 @@
         "number": 11,
         "checkedAt": "2026-11-16",
         "note": "Библиография и заявление сайта об общественном достоянии не являются допуском к публикации."
-      }
+      },
+      "workId": "portrait",
+      "language": "ru",
+      "originalLanguage": "ru"
     },
     {
       "id": "diary-of-madman",
@@ -483,7 +507,10 @@
         "number": 12,
         "checkedAt": "2026-11-16",
         "note": "Библиография и заявление сайта об общественном достоянии не являются допуском к публикации."
-      }
+      },
+      "workId": "diary-of-madman",
+      "language": "ru",
+      "originalLanguage": "ru"
     },
     {
       "id": "classic-13",
@@ -689,7 +716,10 @@
         "number": 18,
         "checkedAt": "2026-11-16",
         "note": "Библиография и заявление сайта об общественном достоянии не являются допуском к публикации."
-      }
+      },
+      "workId": "asya",
+      "language": "ru",
+      "originalLanguage": "ru"
     },
     {
       "id": "first-love",
@@ -731,7 +761,10 @@
         "number": 19,
         "checkedAt": "2026-11-16",
         "note": "Библиография и заявление сайта об общественном достоянии не являются допуском к публикации."
-      }
+      },
+      "workId": "first-love",
+      "language": "ru",
+      "originalLanguage": "ru"
     },
     {
       "id": "mumu",
@@ -777,7 +810,10 @@
         "number": 20,
         "checkedAt": "2026-11-16",
         "note": "Библиография и заявление сайта об общественном достоянии не являются допуском к публикации."
-      }
+      },
+      "workId": "mumu",
+      "language": "ru",
+      "originalLanguage": "ru"
     },
     {
       "id": "classic-21",
@@ -950,7 +986,10 @@
         "number": 25,
         "checkedAt": "2026-11-16",
         "note": "Библиография и заявление сайта об общественном достоянии не являются допуском к публикации."
-      }
+      },
+      "workId": "death-of-ivan-ilyich",
+      "language": "ru",
+      "originalLanguage": "ru"
     },
     {
       "id": "kreutzer-sonata",
@@ -992,7 +1031,10 @@
         "number": 26,
         "checkedAt": "2026-11-16",
         "note": "Библиография и заявление сайта об общественном достоянии не являются допуском к публикации."
-      }
+      },
+      "workId": "kreutzer-sonata",
+      "language": "ru",
+      "originalLanguage": "ru"
     },
     {
       "id": "after-the-ball",
@@ -1033,7 +1075,10 @@
         "number": 27,
         "checkedAt": "2026-11-16",
         "note": "Библиография и заявление сайта об общественном достоянии не являются допуском к публикации."
-      }
+      },
+      "workId": "after-the-ball",
+      "language": "ru",
+      "originalLanguage": "ru"
     },
     {
       "id": "prisoner-of-caucasus",
@@ -1075,7 +1120,10 @@
         "number": 28,
         "checkedAt": "2026-11-16",
         "note": "Библиография и заявление сайта об общественном достоянии не являются допуском к публикации."
-      }
+      },
+      "workId": "prisoner-of-caucasus",
+      "language": "ru",
+      "originalLanguage": "ru"
     },
     {
       "id": "classic-29",
@@ -1281,7 +1329,10 @@
         "number": 34,
         "checkedAt": "2026-11-16",
         "note": "Библиография и заявление сайта об общественном достоянии не являются допуском к публикации."
-      }
+      },
+      "workId": "gambler",
+      "language": "ru",
+      "originalLanguage": "ru"
     },
     {
       "id": "classic-35",
@@ -1356,7 +1407,10 @@
         "number": 36,
         "checkedAt": "2026-11-16",
         "note": "Библиография и заявление сайта об общественном достоянии не являются допуском к публикации."
-      }
+      },
+      "workId": "lady-with-dog",
+      "language": "ru",
+      "originalLanguage": "ru"
     },
     {
       "id": "classic-37",
@@ -1431,7 +1485,10 @@
         "number": 38,
         "checkedAt": "2026-11-16",
         "note": "Библиография и заявление сайта об общественном достоянии не являются допуском к публикации."
-      }
+      },
+      "workId": "ionych",
+      "language": "ru",
+      "originalLanguage": "ru"
     },
     {
       "id": "classic-39",

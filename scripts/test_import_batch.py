@@ -33,6 +33,21 @@ class Download:
 
 
 class BatchTests(unittest.TestCase):
+    def test_language_editions_keep_distinct_content_and_storage_ids(self):
+        first, second = book('work-ru'), book('work-en', 20)
+        first.update(workId='same-work', language='ru', originalLanguage='ru')
+        second.update(workId='same-work', language='en', originalLanguage='ru', translator='Reviewed translator')
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            value, bundle, downloader = self.setup_bundle(root, [first, second])
+            self.assertEqual(publish(value, bundle, '020_languages', downloader, root), 2)
+            rows = json.loads((root / 'apps/web/src/data/catalog.json').read_text())
+            self.assertEqual([b['id'] for b in rows], ['work-ru', 'work-en'])
+            self.assertEqual([b['workId'] for b in rows], ['same-work', 'same-work'])
+            self.assertEqual([b['language'] for b in rows], ['ru', 'en'])
+            self.assertNotEqual(rows[0]['url'], rows[1]['url'])
+            self.assertEqual(publish(value, bundle, '021_repeat', downloader, root), 0)
+
     def test_collects_all_pages_and_keeps_epigraph_and_its_author(self):
         b = book()
         first = '<div class="epigraf"><div style="text-align:right">Стрелялись мы.</div><div class="epigraf_author">Баратынский.</div><z>Эпиграф.</z><div class="epigraf_source">Имя автора</div></div><h2>I</h2><z>Один<sup>1</sup>.</z>'

@@ -675,6 +675,14 @@ export interface components {
             licenseUrl?: string;
             /** Format: uri */
             coverSourceUrl?: string;
+            /** @description Stable literary work shared by full language editions. */
+            workId?: string;
+            /** @description Language of this text edition. */
+            language?: string;
+            /** @description Verified original language of the literary work. */
+            originalLanguage?: string;
+            /** @description Translator of this edition when applicable. */
+            translator?: string;
         };
         Error: {
             error: {
