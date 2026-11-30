@@ -25,6 +25,16 @@ function mockCache() {
   return { entries, cache, open };
 }
 afterEach(async () => { vi.restoreAllMocks(); vi.unstubAllGlobals(); await db.downloads.clear(); });
+it('requires the source notice and complete usable license in a licensed edition', async () => {
+ const sourceLicense = { notice: 'Required notice', terms: 'Full terms', originalUrl: 'https://example.org/original.txt' };
+ const valid = await fixture({ ...content, sourceLicense });
+ await expect(verifiedResponse({ ...valid.book, sourceNotice: sourceLicense.notice }, new Response(valid.raw))).resolves.toBeInstanceOf(Response);
+ for (const value of [content, { ...content, sourceLicense: { ...sourceLicense, terms: '' } },
+  { ...content, sourceLicense: { ...sourceLicense, originalUrl: 'javascript:alert(1)' } }]) {
+  const data = await fixture(value);
+  await expect(verifiedResponse({ ...data.book, sourceNotice: sourceLicense.notice }, new Response(data.raw))).rejects.toThrow('формат');
+ }
+});
 it('rejects corrupt, truncated and substituted content', async () => {
   const { raw, book } = await fixture();
   await expect(verifiedResponse(book, new Response(raw.replace('вечер', 'ветер')))).rejects.toThrow('проверку');

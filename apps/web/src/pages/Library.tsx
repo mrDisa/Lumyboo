@@ -7,6 +7,7 @@ import { accountDatabase } from '../lib/account-reading';
 import { db, toggleShelf } from '../lib/db';
 import { type Book, downloadBook, removeDownload } from '../lib/books';
 import { catalogWorks, editionsOf, editionLabel, languageName, workKey } from '../lib/book-editions';
+import { assetUrl } from '../lib/hosting';
 import { useApp } from '../lib/context';
 import { Cover, Empty, Icon, Modal, Sculpture } from '../components/ui';
 import { DailyGoalCard } from '../components/DailyGoal';
@@ -108,6 +109,7 @@ function BookDetailEdition({ bookId }: { bookId?: string }) {
       <div className="book-presentation-title"><span className="eyebrow muted">{book.genre} · {book.year}</span><h1>{book.title}</h1><p>{book.author}</p></div>
       {book.language && <p className="book-resume">{editionLabel(book)}{book.translator && ` · ${book.translator}`}</p>}
       {editionsOf(book, books).length > 1 && <nav className={styles.editions} aria-label="Язык книги">{editionsOf(book, books).map(edition => <Link key={edition.id} to="/book/$bookId" params={{ bookId: edition.id }} className="pill" aria-current={edition.id === book.id ? 'page' : undefined}>{editionLabel(edition)}{edition.translator && ` · ${edition.translator}`}</Link>)}</nav>}
+      {book.sourceNotice && <section className="source-license" aria-label="Условия источника"><p>{book.sourceNotice}</p>{book.licenseUrl && <a href={book.licenseUrl.startsWith('/') ? assetUrl(book.licenseUrl) : book.licenseUrl} target="_blank" rel="noreferrer">Project Gutenberg · полные условия ↗</a>}</section>}
       <ReadingEntry entry={reading} bookId={book.id} label={reading.accountMode ? 'Читать в аккаунте' : continuing ? 'Продолжить чтение' : 'Читать'} />
       {continuing && <p className="book-resume" role="status">{reading.accountMode ? 'Место аккаунта на устройстве' : 'Гостевое место на устройстве'} · глава {position.chapter + 1}</p>}
       <button className="secondary book-shelf" aria-pressed={!!saved} onClick={() => void act(() => toggleShelf(book.id))}><Icon name="books" />{saved ? 'На полке · убрать' : 'Добавить на полку'}</button>
@@ -120,7 +122,7 @@ function BookDetailEdition({ bookId }: { bookId?: string }) {
       <p className="reader-note book-download-status" role="status">{downloaded ? 'Сохранено на устройстве' : busy ? 'Сохраняем текст…' : 'Скачай, пока есть сеть'}</p>
       <details className="goal-details"><summary>Как хранится книга</summary><p className="description">Браузер может освободить место — наличие текста проверяется при запуске. Удаление загрузки оставляет позиции и закладки на устройстве.</p></details>
     </section>
-    <details className="goal-details book-edition section"><summary>Об издании и источниках</summary><p className="description">{book.rights}</p><div className="book-source-links">{book.sourceUrl && <a href={book.sourceUrl} target="_blank" rel="noreferrer">Источник текста ↗</a>}{book.licenseUrl && <a href={book.licenseUrl} target="_blank" rel="noreferrer">Условия использования ↗</a>}{book.coverSourceUrl && <a href={book.coverSourceUrl} target="_blank" rel="noreferrer">Печатное издание ↗</a>}</div></details>
+    <details className="goal-details book-edition section"><summary>Об издании и источниках</summary><p className="description">{book.rights}</p><div className="book-source-links">{book.sourceUrl && <a href={book.sourceUrl} target="_blank" rel="noreferrer">Источник текста ↗</a>}{book.licenseUrl && <a href={book.licenseUrl.startsWith('/') ? assetUrl(book.licenseUrl) : book.licenseUrl} target="_blank" rel="noreferrer">Условия использования ↗</a>}{book.coverSourceUrl && <a href={book.coverSourceUrl} target="_blank" rel="noreferrer">Печатное издание ↗</a>}</div></details>
     {removing && <Modal title="Удалить загрузку?" close={() => { if (!busy) setRemoving(false); }}><h3>{book.title}</h3><p className="description section">Текст придётся скачать заново. Позиция и закладки останутся на устройстве.</p><button className="primary section" disabled={busy} onClick={() => void remove()}>{busy ? 'Удаляем…' : 'Удалить загрузку'}</button><button className="secondary section" disabled={busy} onClick={() => setRemoving(false)}>Оставить книгу</button></Modal>}
   </>;
 }

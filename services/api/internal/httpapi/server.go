@@ -37,6 +37,7 @@ type Book struct {
 	Language         string `json:"language,omitempty"`
 	OriginalLanguage string `json:"originalLanguage,omitempty"`
 	Translator       string `json:"translator,omitempty"`
+	SourceNotice     string `json:"sourceNotice,omitempty"`
 }
 
 type Pinger interface{ Ping(context.Context) error }

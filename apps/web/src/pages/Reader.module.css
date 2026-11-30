@@ -110,3 +110,4 @@
 .positionOptions small { color:var(--muted); font-size:10px; line-height:1.7; }
 .positionOptions button { display:flex; align-items:center; justify-content:space-between; gap:12px; }
 .positionOptions button svg, .recoveryBody button svg { flex-shrink:0; }
+.text p { white-space:pre-line; }

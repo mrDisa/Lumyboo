@@ -33,9 +33,21 @@ class Download:
 
 
 class BatchTests(unittest.TestCase):
+    def test_letters_play_roles_and_excerpt_controls_preserve_literary_text(self):
+        b = book(); b['source']['preserveVerse'] = True
+        raw = page(body='<eh><h1>Редакторское название</h1><a class="ex_sref">показать весь текст</a></eh>'
+                   '<h5>Действующие лица</h5><div class="brc">}</div><st>Городничий и судья.</st>'
+                   '<div class="letter"><div style="text-align:right">По секрету.</div><z>Письмо.</z></div>'
+                   '<z><v>Первая строка</v><c></c><v>Вторая строка</v></z>'
+                   '<div class="right_textsignature"><i>Издатель.</i></div><cr>19 октября.</cr>')
+        content, _ = import_book(b, Download({b['source']['url']: raw}))
+        texts = [p['text'] for c in content['chapters'] for p in c['paragraphs']]
+        self.assertEqual(texts, ['Городничий и судья.', 'По секрету.', 'Письмо.',
+                                'Первая строка\nВторая строка', 'Издатель.', '19 октября.'])
+
     def test_language_editions_keep_distinct_content_and_storage_ids(self):
         first, second = book('work-ru'), book('work-en', 20)
-        first.update(workId='same-work', language='ru', originalLanguage='ru')
+        first.update(workId='same-work', language='ru', originalLanguage='ru', licenseUrl='https://example.org/terms')
         second.update(workId='same-work', language='en', originalLanguage='ru', translator='Reviewed translator')
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -46,6 +58,7 @@ class BatchTests(unittest.TestCase):
             self.assertEqual([b['workId'] for b in rows], ['same-work', 'same-work'])
             self.assertEqual([b['language'] for b in rows], ['ru', 'en'])
             self.assertNotEqual(rows[0]['url'], rows[1]['url'])
+            self.assertEqual(rows[0]['licenseUrl'], 'https://example.org/terms')
             self.assertEqual(publish(value, bundle, '021_repeat', downloader, root), 0)
 
     def test_collects_all_pages_and_keeps_epigraph_and_its_author(self):

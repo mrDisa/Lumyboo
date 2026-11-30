@@ -922,7 +922,8 @@ components:
         description: { type: string }
         cover: { type: integer }
         sourceUrl: { type: string, format: uri }
-        licenseUrl: { type: string, format: uri }
+        licenseUrl: { type: string, format: uri-reference }
+        sourceNotice: { type: string, description: Required redistribution notice shown with the edition. }
         coverSourceUrl: { type: string, format: uri }
         workId: { type: string, description: Stable literary work shared by full language editions. }
         language: { type: string, description: Language of this text edition. }

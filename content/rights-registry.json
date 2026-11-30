@@ -1680,6 +1680,320 @@
       "basis": "Нужно выбрать печатную обложку или страницу издания и проверить права.",
       "evidence": [],
       "coverFingerprint": null
+    },
+    "original-jane-austen": {
+      "status": "approved",
+      "territories": [
+        "RU"
+      ],
+      "reviewer": "source-and-printed-edition-review",
+      "reviewedAt": "2026-11-30",
+      "kind": "original",
+      "author": "Jane Austen",
+      "basis": "Оригинальные англоязычные произведения Jane Austen; дата смерти автора 1817. Для этой партии проверены прижизненная публикация до 1931 года, отсутствие современного перевода и состав конкретного издания; допуск не распространяется автоматически на другие издания и посмертные публикации. Срок охраны русского распространения оценён по статьям 1281–1282 ГК РФ, источник относит выбранный текст к public domain в США.",
+      "evidence": [
+        "https://www.gutenberg.org/ebooks/1342",
+        "https://rospatent.gov.ru/ru/documents/grazhdanskiy-kodeks-rossiyskoy-federacii-chast-chetvertaya/download"
+      ]
+    },
+    "edition-pg-1342": {
+      "status": "approved",
+      "territories": [
+        "RU"
+      ],
+      "reviewer": "source-and-printed-edition-review",
+      "reviewedAt": "2026-11-30",
+      "kind": "edition",
+      "basis": "Английский оригинал Jane Austen, первая прижизненная публикация 1813; автор умер в 1817. Общественное достояние в RU; источник — Project Gutenberg 1342, public domain в США. Полный литературный текст, авторские примечания и порядок разделов сохранены; иллюстрации не включены. Полные условия Project Gutenberg сохранены вместе с текстом. Предисловие George Saintsbury (1845–1933), впервые опубликованное в 1894 году, включено; его срок охраны также истёк.",
+      "evidence": [
+        "https://www.gutenberg.org/ebooks/1342",
+        "https://mirrors.xmission.com/gutenberg/1/3/4/1342/1342-0.txt",
+        "https://gutenberg.pglaf.org/2/1/9/2197/2197-h/2197-h.htm"
+      ],
+      "sourceFingerprint": "a6402959c88212a38531106425d9a6c47234ee9ad5f5b99372cc2e7c803c1ec8",
+      "textSha256": "0497c0c8798f2388fbaa7aeef6fa59a2a97a497b2ae8537de12fa4ac7050fd08",
+      "contributors": [
+        "original-jane-austen",
+        null
+      ]
+    },
+    "cover-pg-1342": {
+      "status": "approved",
+      "territories": [
+        "RU"
+      ],
+      "reviewer": "source-and-printed-edition-review",
+      "reviewedAt": "2026-11-30",
+      "kind": "printed-cover",
+      "basis": "Печатная обложка Jane Austen, Pride and Prejudice, London: George Allen, 1894; оформление Hugh Thomson (1860–1920). Предисловие George Saintsbury (1845–1933). Изображение обложки сохранено без изменений; английский текст включает предисловие этого издания. Общественное достояние для RU; факсимильное изображение исторического печатного издания.",
+      "evidence": [
+        "https://mirrors.xmission.com/gutenberg/1/3/4/1342/1342-h/1342-h.htm",
+        "https://mirrors.xmission.com/gutenberg/1/3/4/1342/1342-h/images/cover.jpg"
+      ],
+      "coverFingerprint": "75bb6f4ee2bd893763a1060559b0a3f294d8275a8f229b0d6144a78e3716b52c"
+    },
+    "edition-pg-161": {
+      "status": "approved",
+      "territories": [
+        "RU"
+      ],
+      "reviewer": "source-and-printed-edition-review",
+      "reviewedAt": "2026-11-30",
+      "kind": "edition",
+      "basis": "Английский оригинал Jane Austen, первая прижизненная публикация 1811; автор умер в 1817. Общественное достояние в RU; источник — Project Gutenberg 161, public domain в США. Полный литературный текст, авторские примечания и порядок разделов сохранены; иллюстрации не включены. Полные условия Project Gutenberg сохранены вместе с текстом.",
+      "evidence": [
+        "https://www.gutenberg.org/ebooks/161",
+        "https://mirrors.xmission.com/gutenberg/1/6/161/161-0.txt",
+        "https://gutenberg.pglaf.org/2/1/9/2197/2197-h/2197-h.htm"
+      ],
+      "sourceFingerprint": "2a4415d30e1d2300dbbf8c255d15e136860cfd5fad929c14b4b410165b154670",
+      "textSha256": "671eb202bf0f5fa42220e8bc3e53da1e604f80b574055b9f8e6c7ea0ffcaa7da",
+      "contributors": [
+        "original-jane-austen",
+        null
+      ]
+    },
+    "cover-pg-161": {
+      "status": "approved",
+      "territories": [
+        "RU"
+      ],
+      "reviewer": "source-and-printed-edition-review",
+      "reviewedAt": "2026-11-30",
+      "kind": "printed-cover",
+      "basis": "Печатная зелёная обложка Sense and Sensibility, London: Macmillan, 1896, оформление Hugh Thomson (1860–1920). Это отдельное печатное издание того же произведения; иллюстрации в текстовую версию не включены. Общественное достояние для RU; факсимильное изображение исторического печатного издания.",
+      "evidence": [
+        "https://mirrors.xmission.com/gutenberg/1/6/161/161-h/161-h.htm",
+        "https://mirrors.xmission.com/gutenberg/1/6/161/161-h/images/cover.jpg"
+      ],
+      "coverFingerprint": "638faef237242e638136b703a52a6fc86a9fa2700a6dd520459e8566a4669a19"
+    },
+    "original-arthur-conan-doyle": {
+      "status": "approved",
+      "territories": [
+        "RU"
+      ],
+      "reviewer": "source-and-printed-edition-review",
+      "reviewedAt": "2026-11-30",
+      "kind": "original",
+      "author": "Arthur Conan Doyle",
+      "basis": "Оригинальные англоязычные произведения Arthur Conan Doyle; дата смерти автора 1930. Для этой партии проверены прижизненная публикация до 1931 года, отсутствие современного перевода и состав конкретного издания; допуск не распространяется автоматически на другие издания и посмертные публикации. Срок охраны русского распространения оценён по статьям 1281–1282 ГК РФ, источник относит выбранный текст к public domain в США.",
+      "evidence": [
+        "https://www.gutenberg.org/ebooks/244",
+        "https://rospatent.gov.ru/ru/documents/grazhdanskiy-kodeks-rossiyskoy-federacii-chast-chetvertaya/download"
+      ]
+    },
+    "edition-pg-244": {
+      "status": "approved",
+      "territories": [
+        "RU"
+      ],
+      "reviewer": "source-and-printed-edition-review",
+      "reviewedAt": "2026-11-30",
+      "kind": "edition",
+      "basis": "Английский оригинал Arthur Conan Doyle, первая прижизненная публикация 1887; автор умер в 1930. Общественное достояние в RU; источник — Project Gutenberg 244, public domain в США. Полный литературный текст, авторские примечания и порядок разделов сохранены; иллюстрации не включены. Полные условия Project Gutenberg сохранены вместе с текстом.",
+      "evidence": [
+        "https://www.gutenberg.org/ebooks/244",
+        "https://gutenberg.pglaf.org/2/4/244/244-0.txt",
+        "https://gutenberg.pglaf.org/2/1/9/2197/2197-h/2197-h.htm"
+      ],
+      "sourceFingerprint": "060b7e0d59b811b468fbbd39e9e69f0a6887a9a524307fb613b8a80fa31fb20f",
+      "textSha256": "3b33fd30c1c21581df9e8b48ea47b8b3ea43b8628bca4868cf4eb439009f9906",
+      "contributors": [
+        "original-arthur-conan-doyle",
+        null
+      ]
+    },
+    "cover-pg-244": {
+      "status": "approved",
+      "territories": [
+        "RU"
+      ],
+      "reviewer": "source-and-printed-edition-review",
+      "reviewedAt": "2026-11-30",
+      "kind": "printed-cover",
+      "basis": "Печатная типографская обложка первого отдельного книжного издания A Study in Scarlet, Ward, Lock & Co., 1888. Анонимное оформление опубликовано в XIX веке; изображение не изменено. Общественное достояние для RU; факсимильное изображение исторического печатного издания.",
+      "evidence": [
+        "https://mirrors.xmission.com/gutenberg/2/4/244/244-h/244-h.htm",
+        "https://mirrors.xmission.com/gutenberg/2/4/244/244-h/images/cover.jpg"
+      ],
+      "coverFingerprint": "2a1f1a3cf0adf3f2968055b3fdaeb7e9078da9b52e8e8494d506b5e6f4fc2199"
+    },
+    "original-g-k-chesterton": {
+      "status": "approved",
+      "territories": [
+        "RU"
+      ],
+      "reviewer": "source-and-printed-edition-review",
+      "reviewedAt": "2026-11-30",
+      "kind": "original",
+      "author": "G. K. Chesterton",
+      "basis": "Оригинальные англоязычные произведения G. K. Chesterton; дата смерти автора 1936. Для этой партии проверены прижизненная публикация до 1931 года, отсутствие современного перевода и состав конкретного издания; допуск не распространяется автоматически на другие издания и посмертные публикации. Срок охраны русского распространения оценён по статьям 1281–1282 ГК РФ, источник относит выбранный текст к public domain в США.",
+      "evidence": [
+        "https://www.gutenberg.org/ebooks/1695",
+        "https://rospatent.gov.ru/ru/documents/grazhdanskiy-kodeks-rossiyskoy-federacii-chast-chetvertaya/download"
+      ]
+    },
+    "edition-pg-1695": {
+      "status": "approved",
+      "territories": [
+        "RU"
+      ],
+      "reviewer": "source-and-printed-edition-review",
+      "reviewedAt": "2026-11-30",
+      "kind": "edition",
+      "basis": "Английский оригинал G. K. Chesterton, первая прижизненная публикация 1908; автор умер в 1936. Общественное достояние в RU; источник — Project Gutenberg 1695, public domain в США. Полный литературный текст, авторские примечания и порядок разделов сохранены; иллюстрации не включены. Полные условия Project Gutenberg сохранены вместе с текстом.",
+      "evidence": [
+        "https://www.gutenberg.org/ebooks/1695",
+        "https://mirrors.xmission.com/gutenberg/1/6/9/1695/1695-0.txt",
+        "https://gutenberg.pglaf.org/2/1/9/2197/2197-h/2197-h.htm"
+      ],
+      "sourceFingerprint": "d6b1fada6c9fab2f4afa2fdc232610ba0b2bb30fed3df774f88ccce1cef19720",
+      "textSha256": "3593ba186a5d3af3551e29c5613b2c95fbe999613863a77d4565c5c1b38d998d",
+      "contributors": [
+        "original-g-k-chesterton",
+        null
+      ]
+    },
+    "cover-pg-1695": {
+      "status": "approved",
+      "territories": [
+        "RU"
+      ],
+      "reviewer": "source-and-printed-edition-review",
+      "reviewedAt": "2026-11-30",
+      "kind": "printed-cover",
+      "basis": "Печатная красная обложка The Man Who Was Thursday, J. W. Arrowsmith, 1908. Историческое анонимное типографское оформление. Современное вступление из HTML-публикации не включено: выбран отдельный полный текстовый файл оригинала. Общественное достояние для RU; факсимильное изображение исторического печатного издания.",
+      "evidence": [
+        "https://mirrors.xmission.com/gutenberg/1/6/9/1695/1695-h/1695-h.htm",
+        "https://mirrors.xmission.com/gutenberg/1/6/9/1695/1695-h/images/cover.jpg",
+        "https://commons.wikimedia.org/wiki/File:Chesterton_-_The_Man_Who_Was_Thursday.djvu"
+      ],
+      "coverFingerprint": "067fce6cb0a5911fbd514f5e7b1b55ada695ca79cae31f4fb62c409b7c6c5e52"
+    },
+    "original-william-james": {
+      "status": "approved",
+      "territories": [
+        "RU"
+      ],
+      "reviewer": "source-and-printed-edition-review",
+      "reviewedAt": "2026-11-30",
+      "kind": "original",
+      "author": "William James",
+      "basis": "Оригинальные англоязычные произведения William James; дата смерти автора 1910. Для этой партии проверены прижизненная публикация до 1931 года, отсутствие современного перевода и состав конкретного издания; допуск не распространяется автоматически на другие издания и посмертные публикации. Срок охраны русского распространения оценён по статьям 1281–1282 ГК РФ, источник относит выбранный текст к public domain в США.",
+      "evidence": [
+        "https://www.gutenberg.org/ebooks/621",
+        "https://rospatent.gov.ru/ru/documents/grazhdanskiy-kodeks-rossiyskoy-federacii-chast-chetvertaya/download"
+      ]
+    },
+    "edition-pg-621": {
+      "status": "approved",
+      "territories": [
+        "RU"
+      ],
+      "reviewer": "source-and-printed-edition-review",
+      "reviewedAt": "2026-11-30",
+      "kind": "edition",
+      "basis": "Английский оригинал William James, первая прижизненная публикация 1902; автор умер в 1910. Общественное достояние в RU; источник — Project Gutenberg 621, public domain в США. Полный литературный текст, авторские примечания и порядок разделов сохранены; иллюстрации не включены. Полные условия Project Gutenberg сохранены вместе с текстом.",
+      "evidence": [
+        "https://www.gutenberg.org/ebooks/621",
+        "https://mirrors.xmission.com/gutenberg/6/2/621/621-0.txt",
+        "https://gutenberg.pglaf.org/2/1/9/2197/2197-h/2197-h.htm"
+      ],
+      "sourceFingerprint": "c83dbd2e8f18dcd4afd5da94bf23e8455297f0d8ea41f34ae4330fccffc17f5e",
+      "textSha256": "7dc4332675e7372ec802392def6a5e724608205fd220a96daf31d1fc926ad3f1",
+      "contributors": [
+        "original-william-james",
+        null
+      ]
+    },
+    "cover-pg-621": {
+      "status": "approved",
+      "territories": [
+        "RU"
+      ],
+      "reviewer": "source-and-printed-edition-review",
+      "reviewedAt": "2026-11-30",
+      "kind": "printed-cover",
+      "basis": "Печатный титульный лист The Varieties of Religious Experience, двадцать восьмая печать, Longmans, Green and Co., New York, 1917; дата и издатель видны на странице. Это издание указано и в самом текстовом источнике. Общественное достояние для RU; факсимильное изображение исторического печатного издания.",
+      "evidence": [
+        "https://mirrors.xmission.com/gutenberg/6/2/621/621-h/621-h.html",
+        "https://mirrors.xmission.com/gutenberg/6/2/621/621-h/images/cover.jpg"
+      ],
+      "coverFingerprint": "10c5544f68d7a9c48385417d8fce186659baea218aaec8f97a18d727246654c6"
+    },
+    "edition-pg-1661": {
+      "status": "approved",
+      "territories": [
+        "RU"
+      ],
+      "reviewer": "source-and-printed-edition-review",
+      "reviewedAt": "2026-11-30",
+      "kind": "edition",
+      "basis": "Английский оригинал Arthur Conan Doyle, первая прижизненная публикация 1892; автор умер в 1930. Общественное достояние в RU; источник — Project Gutenberg 1661, public domain в США. Полный литературный текст, авторские примечания и порядок разделов сохранены; иллюстрации не включены. Полные условия Project Gutenberg сохранены вместе с текстом.",
+      "evidence": [
+        "https://www.gutenberg.org/ebooks/1661",
+        "https://mirrors.xmission.com/gutenberg/1/6/6/1661/1661-0.txt",
+        "https://gutenberg.pglaf.org/2/1/9/2197/2197-h/2197-h.htm"
+      ],
+      "sourceFingerprint": "c434862aad8eb8ce868246da718a501b013214a87bddf385b79b71d1089dcafa",
+      "textSha256": "d0468500f9e7502a9f6a31ff5fa3acea0e486c341b5c5bcbba2c6d4a90ffeb3b",
+      "contributors": [
+        "original-arthur-conan-doyle",
+        null
+      ]
+    },
+    "cover-pg-1661": {
+      "status": "approved",
+      "territories": [
+        "RU"
+      ],
+      "reviewer": "source-and-printed-edition-review",
+      "reviewedAt": "2026-11-30",
+      "kind": "printed-cover",
+      "basis": "Печатная синяя обложка первого издания The Adventures of Sherlock Holmes, 1892. Историческое анонимное оформление; соответствующее издание и его обложка описаны на Commons. Иллюстрации Sidney Paget (1860–1908) в текстовую версию не включены. Общественное достояние для RU; факсимильное изображение исторического печатного издания.",
+      "evidence": [
+        "https://mirrors.xmission.com/gutenberg/1/6/6/1661/1661-h/1661-h.htm",
+        "https://mirrors.xmission.com/gutenberg/1/6/6/1661/1661-h/images/cover.jpg",
+        "https://commons.wikimedia.org/wiki/File:Adventures_of_sherlock_holmes.jpg"
+      ],
+      "coverFingerprint": "13dfdfd0a18cc7c50725f56a86ae2308674f6ed05bcafbb68bed7d51043f16d6"
+    },
+    "edition-pg-3289": {
+      "status": "approved",
+      "territories": [
+        "RU"
+      ],
+      "reviewer": "source-and-printed-edition-review",
+      "reviewedAt": "2026-11-30",
+      "kind": "edition",
+      "basis": "Английский оригинал Arthur Conan Doyle, первая прижизненная публикация 1915; автор умер в 1930. Общественное достояние в RU; источник — Project Gutenberg 3289, public domain в США. Полный литературный текст, авторские примечания и порядок разделов сохранены; иллюстрации не включены. Полные условия Project Gutenberg сохранены вместе с текстом.",
+      "evidence": [
+        "https://www.gutenberg.org/ebooks/3289",
+        "https://mirrors.xmission.com/gutenberg/3/2/8/3289/3289-0.txt",
+        "https://gutenberg.pglaf.org/2/1/9/2197/2197-h/2197-h.htm"
+      ],
+      "sourceFingerprint": "ae75eaf2ef88725d230ccd7421e614b7d824db6462335c6e1f3e4a691ee88dd3",
+      "textSha256": "a1bbc6a0ea5c0274eb3598e4ff6e8982d62bccc2979a234a16c33534a4658a8f",
+      "contributors": [
+        "original-arthur-conan-doyle",
+        null
+      ]
+    },
+    "cover-pg-3289": {
+      "status": "approved",
+      "territories": [
+        "RU"
+      ],
+      "reviewer": "source-and-printed-edition-review",
+      "reviewedAt": "2026-11-30",
+      "kind": "printed-cover",
+      "basis": "Печатная красная обложка первого британского издания The Valley of Fear, Smith, Elder & Co., 1915. Анонимное типографское оформление исторического издания; изображение сохранено без изменений. Общественное достояние для RU; факсимильное изображение исторического печатного издания.",
+      "evidence": [
+        "https://mirrors.xmission.com/gutenberg/3/2/8/3289/3289-h/3289-h.htm",
+        "https://mirrors.xmission.com/gutenberg/3/2/8/3289/3289-h/images/cover.jpg"
+      ],
+      "coverFingerprint": "fe2a63109d81f210add65609c18065c0a8b60d8df87423812f80cd408c38267d"
     }
   }
 }

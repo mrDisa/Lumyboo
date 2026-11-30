@@ -23,6 +23,7 @@ from xml.etree.ElementTree import ParseError
 from zipfile import BadZipFile
 
 from import_epub import normalize, MAX_ARCHIVE
+from import_gutenberg import normalize as normalize_gutenberg
 
 ROOT = Path(__file__).resolve().parents[1]
 ID = re.compile(r'[a-z0-9][a-z0-9-]{0,79}')
@@ -104,7 +105,7 @@ class MissingPagination(ValueError):
     pass
 
 
-def ilibrary_page(raw, single_page=False):
+def ilibrary_page(raw, single_page=False, preserve_verse=False):
     source = raw.decode('cp1251')
     document = Document(source).root
     roots = [n for n in document.walk() if n.attrs.get('id') == 'text']
@@ -112,25 +113,31 @@ def ilibrary_page(raw, single_page=False):
         raise ValueError('Expected one ilibrary text region')
     blocks = []
 
-    def visit(node, epigraph=False):
+    def visit(node, epigraph=False, in_letter=False):
         classes = node.attrs.get('class', '').split()
-        if node.tag in {'script', 'style', 'sup', 'fnb', 'iframe'} or set(classes) & {'fns', 'author', 'title', 'thdr', 'bnvin'}:
+        if node.tag in {'script', 'style', 'sup', 'fnb', 'iframe', 'eh'} or set(classes) & {'fns', 'author', 'title', 'thdr', 'bnvin', 'ex_sref'}:
             return
+        if 'brc' in classes and plain(node.text()) == '}':
+            return  # Printed brace grouping dramatis personae, not literary text.
         if node.tag == 'span' and plain(node.text()) == '✦':
             return  # The source's end-of-text ornament, outside the literary body.
         epigraph = epigraph or 'epigraf' in classes
+        in_letter = in_letter or 'letter' in classes
         leaf_epigraph = epigraph and node.tag == 'div' and not any(
             isinstance(c, Node) and c.tag in {'div', 'z', 'pms', 'pm'} for c in node.children)
-        letter = set(classes) & {'letter_presignature', 'letter_signature', 'letter_date', 'letter_formaddress'}
+        letter = set(classes) & {'letter_presignature', 'letter_signature', 'letter_date', 'letter_formaddress', 'right_textsignature', 'citation_author'}
+        leaf_letter = in_letter and node.tag == 'div' and not any(
+            isinstance(c, Node) and c.tag in {'div', 'z', 'pms', 'pm'} for c in node.children)
         date = 'notes_date' in classes
-        if node.tag in {'h2', 'h3', 'h4', 'z'} or leaf_epigraph or letter or date:
-            text = plain(node.text())
+        if node.tag in {'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'z', 'cr', 'st'} or leaf_epigraph or leaf_letter or letter or date:
+            verse = preserve_verse and any(n.tag == 'v' for n in node.walk())
+            text = '\n'.join(plain(line) for line in node.text().strip().splitlines()) if verse else plain(node.text())
             if text:
                 blocks.append(('heading' if node.tag.startswith('h') or date else 'paragraph', text))
             return
         for child in node.children:
             if isinstance(child, Node):
-                visit(child, epigraph)
+                visit(child, epigraph, in_letter)
             elif child.strip():
                 if epigraph:
                     blocks.append(('paragraph', plain(child)))
@@ -205,7 +212,7 @@ class Downloader:
             with tempfile.NamedTemporaryFile(dir=self.cache) as temporary:
                 subprocess.run(['curl', '--fail', '--location', '--silent', '--show-error',
                                 '--proto', '=https', '--proto-redir', '=https',
-                                '--retry', '2', '--retry-delay', '5', '--max-time', '60',
+                                '--connect-timeout', '12', '--retry', '1', '--retry-delay', '3', '--max-time', '60',
                                 '--max-filesize', str(limit), '--output', temporary.name, url], check=True)
                 self.last_request = time.monotonic()
                 raw = Path(temporary.name).read_bytes()
@@ -235,6 +242,20 @@ def import_book(book, downloader):
             Path(temporary.name).write_bytes(raw)
             content = normalize(temporary.name, book['id'], book['version'])
         records.append({'url': source['url'], 'sha256': digest(raw)})
+    elif source['type'] == 'gutenberg-text':
+        raw = downloader.get(source['url'])
+        license_raw = downloader.get(source['licenseSourceUrl'])
+        if digest(license_raw) != source['licenseSourceSha256']:
+            raise ValueError('License source changed')
+        document = Document(license_raw.decode('utf-8-sig')).root
+        licenses = [n.text() for n in document.walk() if n.tag == 'pre' and 'THE FULL PROJECT GUTENBERG LICENSE' in n.text()]
+        if len(licenses) != 1:
+            raise ValueError('Missing full Gutenberg license')
+        license_text = licenses[0].split('THE FULL PROJECT GUTENBERG LICENSE', 1)[1].strip()
+        license_text = 'THE FULL PROJECT GUTENBERG LICENSE' + '\n' + license_text
+        content = normalize_gutenberg(raw, book, source, license_text)
+        records.extend([{'url': source['url'], 'sha256': digest(raw)},
+                        {'url': source['licenseSourceUrl'], 'sha256': digest(license_raw), 'role': 'redistribution-license'}])
     elif source['type'] == 'ilibrary':
         url = source['url']
         match = re.fullmatch(r'https://ilibrary.ru/text/(\d+)/p\.(\d+)/index.html', url)
@@ -260,7 +281,7 @@ def import_book(book, downloader):
                 raise ValueError('Pagination loop')
             raw = downloader.get(url)
             try:
-                blocks, current, pages, next_url, public_domain = ilibrary_page(raw)
+                blocks, current, pages, next_url, public_domain = ilibrary_page(raw, preserve_verse=source.get('preserveVerse', False))
             except MissingPagination:
                 index_url = f'https://ilibrary.ru/text/{work_id}/index.html'
                 index_raw = downloader.get(index_url)
@@ -269,7 +290,7 @@ def import_book(book, downloader):
                               if n.tag == 'a' and re.search(r'/p\.\d+/index\.html$', n.attrs.get('href', ''))}
                 if page_links != {source['url']} or source['scope'] != 'work' or first_page != '1':
                     raise ValueError('Cannot establish single-page completeness from source index')
-                blocks, current, pages, next_url, public_domain = ilibrary_page(raw, single_page=True)
+                blocks, current, pages, next_url, public_domain = ilibrary_page(raw, single_page=True, preserve_verse=source.get('preserveVerse', False))
                 extra_sources.append({'url': index_url, 'sha256': digest(index_raw), 'role': 'single-page-index'})
             if total is not None and total != pages:
                 raise ValueError('Page count changed during import')
@@ -316,6 +337,11 @@ def blockers(book):
         missing.append('rights-review')
     if not review.get('description', '').strip():
         missing.append('description')
+    if book.get('source', {}).get('type') == 'gutenberg-text':
+        if book.get('sourceNotice') != book['source'].get('notice') or not book.get('sourceNotice'):
+            missing.append('redistribution-notice')
+        if book.get('licenseUrl') != '/licenses/project-gutenberg.txt':
+            missing.append('redistribution-license')
     if book.get('workId') is not None and not ID.fullmatch(str(book['workId'])):
         missing.append('work-identity')
     for key in ('language', 'originalLanguage'):
@@ -539,12 +565,16 @@ def publish(value, bundle, migration, downloader, root=ROOT, registry=None):
             raise ValueError(f'Source selection changed: {book["id"]}')
         cover = book['cover']
         cover_raw = reviewed_cover_bytes(cover, downloader, root)
+        if book['source']['type'] == 'gutenberg-text':
+            license_path = root / 'apps/web/public/licenses/project-gutenberg.txt'
+            if (not license_path.is_file() or digest(license_path.read_bytes().rstrip(b'\n')) != book['source']['licenseSha256']):
+                raise ValueError('Missing or changed public redistribution license')
         cover_path = root / f'apps/web/public/assets/cover-{cover["id"]}.jpg'
         if (cover_path in cover_hashes and cover_hashes[cover_path] != digest(cover_raw)) or (cover_path.exists() and cover_path.read_bytes() != cover_raw):
             raise ValueError('Cover number collision')
         cover_hashes[cover_path] = digest(cover_raw)
         manifest = {k: book[k] for k in ('id', 'title', 'author', 'genre', 'year', 'version')}
-        manifest.update({k: book[k] for k in ('workId', 'language', 'originalLanguage', 'translator') if k in book})
+        manifest.update({k: book[k] for k in ('workId', 'language', 'originalLanguage', 'translator', 'sourceNotice', 'licenseUrl') if k in book})
         manifest.update(cover=cover['id'], description=book['review']['description'], kind='full',
                         url=f'/books/{book["id"]}.json', sha256=digest(raw), bytes=len(raw),
                         rights=book['review']['rightsBasis'] + ' Обложка: ' + cover['rightsBasis'],
@@ -688,6 +718,10 @@ def approved_catalog(root=ROOT):
             path = root / f'apps/web/public/assets/cover-{item["cover"]}.jpg'
             if item['cover'] != cover['id'] or digest(path.read_bytes()) != expected_cover:
                 raise ValueError(f'Published cover differs from its review: {item["id"]}')
+            if book['source']['type'] == 'gutenberg-text':
+                license_path = root / 'apps/web/public/licenses/project-gutenberg.txt'
+                if not license_path.is_file() or digest(license_path.read_bytes().rstrip(b'\n')) != book['source']['licenseSha256']:
+                    raise ValueError(f'Published redistribution license differs from review: {item["id"]}')
         approved.append(item)
     return approved
 

@@ -3,7 +3,7 @@ import { db } from './db';
 import type { components } from './api.generated';
 export type Book = components['schemas']['Book'];
 export interface Chapter { id: string; title: string; paragraphs: { id: string; text: string }[] }
-export interface BookContent { id: string; version: string; chapters: Chapter[] }
+export interface BookContent { id: string; version: string; chapters: Chapter[]; sourceLicense?: { notice: string; terms: string; originalUrl: string } }
 export const BOOK_CACHE = 'lumyboo-books-v1';
 const secureBookMessage = 'Для чтения и загрузки книг открой Lumyboo по HTTPS. Адрес HTTP в локальной сети подходит только для просмотра интерфейса.';
 function requireBookStorage() {
@@ -15,6 +15,10 @@ function isBookContent(value: unknown, book: Book): value is BookContent {
   if (!value || typeof value !== 'object') return false;
   const content = value as Partial<BookContent>;
   if (content.id !== book.id || content.version !== book.version || !Array.isArray(content.chapters) || !content.chapters.length) return false;
+  if (book.sourceNotice && content.sourceLicense?.notice !== book.sourceNotice) return false;
+  if (content.sourceLicense && (typeof content.sourceLicense.notice !== 'string' || !content.sourceLicense.notice
+      || typeof content.sourceLicense.terms !== 'string' || !content.sourceLicense.terms
+      || typeof content.sourceLicense.originalUrl !== 'string' || !/^https:\/\//.test(content.sourceLicense.originalUrl))) return false;
   const ids = new Set<string>();
   for (const chapter of content.chapters) {
     if (!chapter || typeof chapter.id !== 'string' || !chapter.id || ids.has(chapter.id) || typeof chapter.title !== 'string' || !Array.isArray(chapter.paragraphs) || !chapter.paragraphs.length) return false;

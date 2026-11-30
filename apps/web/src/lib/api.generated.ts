@@ -671,8 +671,10 @@ export interface components {
             cover: number;
             /** Format: uri */
             sourceUrl?: string;
-            /** Format: uri */
+            /** Format: uri-reference */
             licenseUrl?: string;
+            /** @description Required redistribution notice shown with the edition. */
+            sourceNotice?: string;
             /** Format: uri */
             coverSourceUrl?: string;
             /** @description Stable literary work shared by full language editions. */
