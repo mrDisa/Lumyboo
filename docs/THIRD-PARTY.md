@@ -114,4 +114,14 @@ Manrope, Literata и Unbounded используются локально, без
 - `cover-18.jpg` — «После бала», «Посредник», 1912, скан НЭБ 003797786, Commons `File:After The Ball Posrednik.jpg` (PD-old-100).
 - `cover-19.jpg` — шмуцтитул «The Lady with the Dog and Other Stories», The Tales of Chekhov, vol. III, New York: Wiley, 1917, страница 7 скана Internet Archive chekhovstories00chekrich (PD-US-expired). В составе сборника есть The Lady with the Dog и Ionitch. Переводчик Констанс Гарнетт умерла в 1946 году; английские переводы в приложение не включены.
 
+`cover-20.jpg` — печатный титульный лист тома 21 полного собрания сочинений
+Л. Н. Толстого (Москва, 1957), содержащего «Кавказского пленника»: страница 4
+[PDF на Commons](https://commons.wikimedia.org/wiki/File:L._N._Tolstoy._All_in_90_volumes._Volume_21.pdf).
+В [предисловии к юбилейному изданию](https://ru.wikisource.org/w/index.php?title=Страница:L._N._Tolstoy._All_in_90_volumes._Volume_1.pdf/9&oldid=3938542)
+заявлена свобода воспроизведения содержания, включая работу редакторов.
+Электронные служебные страницы PDF не включены. Это соответствует изданию,
+указанному [источником транскрипции](https://ilibrary.ru/text/1846/index.html).
+Точные исходные URL и контрольные суммы текста и титула закреплены в
+[происхождении pilot-50](content-batches/pilot-50.json) и реестре прав.
+
 Полученные в JPEG изображения сохранены без изменений; для PNG «Муму» выше описано перекодирование. Точные URL, страницы сканов, основания использования и SHA-256 каждого изображения находятся в файле происхождения партии. Современные комментарии из указанных собраний сочинений не публикуются.

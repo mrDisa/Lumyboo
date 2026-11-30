@@ -1,0 +1,69 @@
+[
+  {
+    "id": "prisoner-of-caucasus",
+    "version": "1",
+    "title": "Кавказский пленник",
+    "author": "Лев Толстой",
+    "source": {
+      "type": "ilibrary",
+      "url": "https://ilibrary.ru/text/1846/p.1/index.html",
+      "scope": "work",
+      "edition": "Толстой Л. Н. Полное собрание сочинений: В 90 т. Юбилейное издание (1828—1928). Серия 1: Произведения. Т. 21. — М.; Л.: Гослитиздат, 1957"
+    },
+    "sourceFiles": [
+      {
+        "url": "https://ilibrary.ru/text/1846/p.1/index.html",
+        "sha256": "9c850d644fc7f6486dc46f51a2b1b2d27e112b71cb58355faef390c9e07a58af",
+        "page": 1,
+        "totalPages": 6,
+        "sourceDeclaresPublicDomain": true
+      },
+      {
+        "url": "https://ilibrary.ru/text/1846/p.2/index.html",
+        "sha256": "4bb3fae52fd7a628caac58bed7f62c9f52a81daaac90a61864ac0096bcf26215",
+        "page": 2,
+        "totalPages": 6,
+        "sourceDeclaresPublicDomain": true
+      },
+      {
+        "url": "https://ilibrary.ru/text/1846/p.3/index.html",
+        "sha256": "27c2b8e61e414c47f46130eff5691aa3703311e451c14843ecbb1e5ecaf534df",
+        "page": 3,
+        "totalPages": 6,
+        "sourceDeclaresPublicDomain": true
+      },
+      {
+        "url": "https://ilibrary.ru/text/1846/p.4/index.html",
+        "sha256": "39117707f97ec0769d9991269a863fcb8f29401711331fffa726239c2169275f",
+        "page": 4,
+        "totalPages": 6,
+        "sourceDeclaresPublicDomain": true
+      },
+      {
+        "url": "https://ilibrary.ru/text/1846/p.5/index.html",
+        "sha256": "9d49cb1834c57fdda6e86f58bb58e0a4976f8cffe46cd64423501be40a15f315",
+        "page": 5,
+        "totalPages": 6,
+        "sourceDeclaresPublicDomain": true
+      },
+      {
+        "url": "https://ilibrary.ru/text/1846/p.6/index.html",
+        "sha256": "9acb792cb23268f3bea1d7570fda55a4075fd70a9654843dcc2f2efe55a915fe",
+        "page": 6,
+        "totalPages": 6,
+        "sourceDeclaresPublicDomain": true
+      }
+    ],
+    "textSha256": "c7594be87a21972ccd964350a318b1936f8cfe592c9eacfbb631f8d083216013",
+    "rightsBasis": "Русский оригинал Л. Н. Толстого, впервые опубликованный при жизни автора в 1872 году, — общественное достояние. Текст: Полное собрание сочинений в 90 томах, том 21, 1957, электронная публикация Интернет-библиотеки Алексея Комарова. Предисловие к юбилейному изданию разрешает воспроизведение содержания, включая редакторские материалы; здесь включён только рассказ из шести глав, без оформления сайта и комментариев. Перевода нет.",
+    "cover": {
+      "approved": true,
+      "id": 20,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/L._N._Tolstoy._All_in_90_volumes._Volume_21.pdf/page4-500px-L._N._Tolstoy._All_in_90_volumes._Volume_21.pdf.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:L._N._Tolstoy._All_in_90_volumes._Volume_21.pdf",
+      "rightsBasis": "Печатный титульный лист полного собрания сочинений Л. Н. Толстого, том 21, Москва, Государственное издательство художественной литературы, 1957; страница 4 PDF. Том включает «Кавказского пленника». Wikimedia Commons: Public Domain по заявлению в предисловии к юбилейному изданию; это же издание указано источником русского текста. JPEG сохранён без изменений.",
+      "sha256": "74a1688abad69f01b38f60825f53ceeaa6903c3711983bc5b28a14ac264a7bb8",
+      "page": 4
+    }
+  }
+]

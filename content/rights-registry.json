@@ -990,15 +990,24 @@
       "coverFingerprint": "8ae35cbdeb9f98e89385b3aeea10d59de88628d06e442a6646f905fa63dfc8bd"
     },
     "edition-prisoner-of-caucasus": {
-      "status": "pending",
+      "status": "approved",
       "territories": [
         "RU"
       ],
-      "reviewer": "",
-      "reviewedAt": null,
+      "reviewer": "codex-source-review",
+      "reviewedAt": "2026-11-30",
       "kind": "edition",
-      "basis": "Издание, состав вкладов и полный текст требуют проверки.",
-      "evidence": [],
+      "basis": "Русский оригинал Л. Н. Толстого, впервые опубликованный при жизни автора в 1872 году, — общественное достояние. Текст: Полное собрание сочинений в 90 томах, том 21, 1957, электронная публикация Интернет-библиотеки Алексея Комарова. Предисловие к юбилейному изданию разрешает воспроизведение содержания, включая редакторские материалы; здесь включён только рассказ из шести глав, без оформления сайта и комментариев. Перевода нет. Сверены шесть последовательных исходных страниц, границы глав, начало и окончание; нормализованный текст совпадает с ранее подготовленным SHA-256. Полная построчная сверка с печатным томом не проводилась.",
+      "evidence": [
+        "https://ilibrary.ru/text/1846/index.html",
+        "https://ru.wikisource.org/w/index.php?title=Страница:L._N._Tolstoy._All_in_90_volumes._Volume_1.pdf/9&oldid=3938542",
+        "https://ilibrary.ru/text/1846/p.1/index.html",
+        "https://ilibrary.ru/text/1846/p.2/index.html",
+        "https://ilibrary.ru/text/1846/p.3/index.html",
+        "https://ilibrary.ru/text/1846/p.4/index.html",
+        "https://ilibrary.ru/text/1846/p.5/index.html",
+        "https://ilibrary.ru/text/1846/p.6/index.html"
+      ],
       "sourceFingerprint": "2e077e466ce38ef45e183ef3d00ab8ed43c70efcc00ef82bb59106cdb4dcef9a",
       "textSha256": "c7594be87a21972ccd964350a318b1936f8cfe592c9eacfbb631f8d083216013",
       "contributors": [
@@ -1007,16 +1016,20 @@
       ]
     },
     "cover-prisoner-of-caucasus": {
-      "status": "pending",
+      "status": "approved",
       "territories": [
         "RU"
       ],
-      "reviewer": "",
-      "reviewedAt": null,
+      "reviewer": "codex-source-review",
+      "reviewedAt": "2026-11-30",
       "kind": "printed-cover",
-      "basis": "Нужно выбрать печатную обложку или страницу издания и проверить права.",
-      "evidence": [],
-      "coverFingerprint": null
+      "basis": "Печатный титульный лист полного собрания сочинений Л. Н. Толстого, том 21, Москва, Государственное издательство художественной литературы, 1957; страница 4 PDF. Том включает «Кавказского пленника». Wikimedia Commons: Public Domain по заявлению в предисловии к юбилейному изданию; это же издание указано источником русского текста. JPEG сохранён без изменений. Визуально проверен печатный титул, электронные служебные страницы 1–3 не используются.",
+      "evidence": [
+        "https://commons.wikimedia.org/wiki/File:L._N._Tolstoy._All_in_90_volumes._Volume_21.pdf",
+        "https://ru.wikisource.org/w/index.php?title=Страница:L._N._Tolstoy._All_in_90_volumes._Volume_1.pdf/9&oldid=3938542",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/L._N._Tolstoy._All_in_90_volumes._Volume_21.pdf/page4-500px-L._N._Tolstoy._All_in_90_volumes._Volume_21.pdf.jpg"
+      ],
+      "coverFingerprint": "c9f98ec1cf1821f0c7e5b3b14d8d1c697b955d3ad8722b78d3a11db17fcbcb8b"
     },
     "edition-classic-29": {
       "status": "pending",
