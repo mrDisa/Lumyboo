@@ -42,12 +42,12 @@ function LocalReadingTime({ store, guest, showGoal = true }: { store: LocalDatab
   return () => subscription.unsubscribe();
  }, [store, day, attempt]);
  const historyId = guest ? 'guest-reading-days' : 'account-local-reading-days';
- return <section className="section" aria-label={guest ? 'Гостевое время чтения' : 'Время аккаунта на этом устройстве'}>
+ return <section className="reading-overview section" aria-label={guest ? 'Гостевое время чтения' : 'Время аккаунта на этом устройстве'}>
   {showGoal && <DailyGoalCard store={store} />}
   {!guest && <h3>На этом устройстве</h3>}
   {state.error ? <p className="description" role="alert">Не удалось загрузить статистику. <button className="text-button" onClick={() => setAttempt(value => value + 1)}>Повторить</button></p> : !state.value ? <p className="description" role="status">Загружаем статистику…</p> : <>
    <div className={guest ? 'stats' : 'stats stats-time'}><div><b>{Math.floor(state.value.total / 60)}</b><small>минут за текстом</small></div><div><b>{Math.floor(state.value.today / 60)}</b><small>минут сегодня</small></div>{guest && <div><b>{state.value.bookmarks}</b><small>закладок</small></div>}</div>
-   <button className="text-button section" aria-expanded={expanded} aria-controls={historyId} onClick={() => { setExpanded(!expanded); setLimit(20); }}>История чтения по дням</button>
+   <button className="app-list-row history-row" aria-expanded={expanded} aria-controls={historyId} onClick={() => { setExpanded(!expanded); setLimit(20); }}><Icon name="clock" /><span>История чтения<small>Книги и время по дням</small></span><Icon name="chevron" /></button>
    {expanded && <div id={historyId}>
     <p className="transfer-notice">На этом устройстве · {guest ? 'гостевое чтение' : 'этот аккаунт'}</p>
     {state.value.days.length ? <>
@@ -56,7 +56,7 @@ function LocalReadingTime({ store, guest, showGoal = true }: { store: LocalDatab
     </> : <p className="description section">{guest ? 'Пока нет сохранённого гостевого времени. Открой книгу и начни читать.' : 'Пока нет сохранённого времени этого аккаунта на устройстве. Открой книгу из полки аккаунта и начни читать.'}</p>}
    </div>}
   </>}
-  <details className="day-details section"><summary>Как считается время на устройстве</summary><p className="description">Дни сохраняются в часовом поясе чтения; старые записи сохраняют исходную дату.</p><p className="description">{guest ? 'Здесь только гостевое чтение на этом устройстве. Время аккаунта показано отдельно.' : 'Здесь только чтение этого аккаунта на устройстве, включая ещё не отправленное время. Гостевое время и серверная история сюда не прибавляются.'}</p></details>
+  <details className="day-details reading-info"><summary>О времени чтения</summary><p className="description">Дни сохраняются в часовом поясе чтения; старые записи сохраняют исходную дату.</p><p className="description">{guest ? 'Здесь только гостевое чтение на этом устройстве. Время аккаунта показано отдельно.' : 'Здесь только чтение этого аккаунта на устройстве, включая ещё не отправленное время. Гостевое время и серверная история сюда не прибавляются.'}</p></details>
   {selectedDay && <LocalReadingDay key={selectedDay} store={store} day={selectedDay} close={() => setSelectedDay(null)} />}
  </section>;
 }

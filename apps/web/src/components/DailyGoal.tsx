@@ -1,3 +1,4 @@
+import { Icon, Modal } from './ui';
 import { DayProgress } from './DayProgress';
 import { GuestGoalImport } from './GuestGoalImport';
 import { useEffect, useState } from 'react';
@@ -14,6 +15,7 @@ export function DailyGoalCard({ store }: { store: LocalDatabase }) {
  const { act } = useApp();
  const [now, setNow] = useState(() => new Date());
  const [editing, setEditing] = useState(false);
+ const [explaining, setExplaining] = useState(false);
  const [busy, setBusy] = useState(false);
  const [confirmed, setConfirmed] = useState<GoalSnapshot>();
  const [remoteError, setRemoteError] = useState('');
@@ -56,19 +58,19 @@ export function DailyGoalCard({ store }: { store: LocalDatabase }) {
   finally { setBusy(false); }
  }
  return <section className="daily-goal section" aria-label={store.scope === 'guest' ? 'Дневная цель гостя' : 'Дневная цель аккаунта'}>
-  <span className="eyebrow">{store.scope === 'guest' ? 'Твой день · гость' : 'Твой день · аккаунт'}</span>
+  <div className="goal-heading"><div><span className="eyebrow">Ежедневная привычка</span><h2>Цель чтения</h2></div><button className="circle goal-info" aria-label="Как считается день" onClick={() => setExplaining(true)}><Icon name="info" /></button></div>
   {error ? <p role="alert">Не удалось загрузить цель. <button className="text-button" onClick={retry}>Повторить</button></p> : !goal || progress === undefined ? <p role="status">Загружаем цель…</p> : progress === null ? <p role="alert">Не удалось загрузить время. <button className="text-button" onClick={retry}>Повторить</button></p> : <>
    <DayProgress milliseconds={accepted ? accepted.milliseconds : progress.seconds * 1000} minutes={progress.minutes} complete={accepted?.complete ?? progress.complete} label={store.scope === 'guest' ? 'На этом устройстве' : accepted ? 'Подтверждено аккаунтом' : 'На устройстве · предварительно'} progressLabel="Прогресс дневной цели" />
    <div className="day-streak"><span>Дней подряд · <strong>{accepted?.streak ?? progress.streak}</strong></span><span>{day.split('-').reverse().join('.')}</span></div>
    {tomorrow !== progress.minutes && <p className="description section">С завтрашнего дня — {tomorrow} мин.</p>}
-   <button className="text-button section" aria-expanded={editing} onClick={() => setEditing(!editing)}>Изменить цель</button>
-   {editing && <><p className="reader-note section">С завтрашнего дня · история сохраняется</p><div className="choice-row goal-options" aria-label="Цель на завтра">{goalOptions.map(minutes => <button className={`pill ${tomorrow === minutes ? 'active' : ''}`} aria-pressed={tomorrow === minutes} key={minutes} disabled={busy} onClick={() => void choose(minutes)}>{minutes} мин</button>)}</div></>}
-   <details className="day-details section"><summary>Как считается день</summary>
-    <p className="reader-note section">Выполняй цель каждый день, чтобы продолжать серию. Пропущенный день сбрасывает её; сегодня ещё можно успеть.</p>
-    <p className="reader-note">Часовой пояс · {goal.timeZone}. Новая цель действует с завтрашнего дня; сегодняшний план и прошлые дни сохраняются.</p>
+   <button className="app-list-row goal-edit" onClick={() => setEditing(true)} aria-haspopup="dialog"><Icon name="settings" /><span>Дневная цель<small>{tomorrow} минут · на завтра</small></span><Icon name="chevron" /></button>
+   {editing && <Modal title="Твой ритм чтения" close={() => setEditing(false)}><p className="description section">Сколько минут хочешь читать каждый день?</p><div className="goal-picker" aria-label="Цель на завтра">{goalOptions.map(minutes => <button className={tomorrow === minutes ? 'selected' : ''} aria-pressed={tomorrow === minutes} key={minutes} disabled={busy} onClick={() => void choose(minutes)}><strong>{minutes}</strong><small>мин</small></button>)}</div><p className="reader-note section">Новая цель — с завтрашнего дня. Сегодняшний результат и история сохранятся.</p><button className="primary section" disabled={busy} onClick={() => setEditing(false)}>Готово</button></Modal>}
+   {explaining && <Modal title="Каждый день понемногу" close={() => setExplaining(false)}>
+    <p className="description section">Выполняй цель каждый день, чтобы продолжать серию. Пропущенный день сбрасывает её; сегодня ещё можно успеть.</p>
+    <p className="description section">Часовой пояс · {goal.timeZone}. Новая цель действует с завтрашнего дня; сегодняшний план и прошлые дни сохраняются.</p>
     <p className="reader-note section">{store.scope === 'guest' ? 'Цель и результат на этом устройстве. Учитывается только гостевое чтение.' : accepted ? 'Подтверждено аккаунтом · время с подключённых устройств на момент обновления.' : 'Предварительный результат: чтение этого аккаунта на устройстве.'}</p>
-    {store.scope !== 'guest' && <p className="reader-note">На этом устройстве — {readingDuration(progress.seconds * 1000)}. Это время может уже входить в подтверждённый итог; значения не складываются. Неотправленные записи сохраняются до подключения.</p>}
-   </details>
+    {store.scope !== 'guest' && <p className="reader-note section">На этом устройстве — {readingDuration(progress.seconds * 1000)}. Это время может уже входить в подтверждённый итог; значения не складываются. Неотправленные записи сохраняются до подключения.</p>}
+   </Modal>}
    {store.scope !== 'guest' && <><GuestGoalImport store={store} saved={value => { setConfirmed(value); setRemoteError(''); }} />{remoteError && <p className="description" role="alert">{remoteError}</p>}<button className="text-button section" disabled={busy} onClick={() => setRefresh(value => value + 1)}>Обновить цель и итог аккаунта</button></>}
   </>}
  </section>;

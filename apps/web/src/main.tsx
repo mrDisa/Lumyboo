@@ -7,6 +7,7 @@ import { MissingPage, OpeningScreen, RecoveryScreen } from './components/AppStat
 import { Home, Catalog, BookDetail } from './pages/Library';
 import './styles/prototype.css';
 import './styles/app.css';
+import './styles/reading-comfort.css';
 import { startTelegram } from './lib/telegram';
 import { applicationEntry, staticHost } from './lib/hosting';
 const Landing = lazy(() => import('./pages/Landing').then(m => ({ default: m.Landing })));

@@ -20,7 +20,7 @@ export function SettingsPage() {
   return <><h1>В своём ритме.</h1>
     <section className="settings-appearance section" aria-labelledby="appearance-title">
       <span className="eyebrow muted">Твоё пространство</span><h2 id="appearance-title">Оформление</h2>
-      <div className="theme-options">{(['light', 'dark', 'system'] as const).map((theme, i) => <button className={`theme-option ${settings.theme === theme ? 'active' : ''}`} key={theme} aria-pressed={settings.theme === theme} onClick={() => void act(() => setSettings({ theme }))}><span className={`theme-swatch theme-swatch-${theme}`} aria-hidden="true">Aa</span><strong>{['Blanc', 'Noir', 'Авто'][i]}</strong><small>{['Светлое', 'Тёмное', 'Как на устройстве'][i]}</small></button>)}</div>
+      <div className="theme-options">{(['light', 'dark', 'system'] as const).map((theme, i) => <button className={`theme-option ${settings.theme === theme ? 'active' : ''}`} key={theme} aria-pressed={settings.theme === theme} onClick={() => void act(() => setSettings({ theme }))}><span className={`theme-swatch theme-swatch-${theme}`} aria-hidden="true">Aa</span><strong>{['Бумага', 'Сумерки', 'Авто'][i]}</strong><small>{['Светлое', 'Тёмное', 'Как на устройстве'][i]}</small></button>)}</div>
     </section>
     <OfflineStatus />
     <div className="profile-sections">
@@ -45,10 +45,10 @@ export function Profile() {
   const account = useAccount();
   const hasAccount = !!(account.session || account.localAccount);
   const data = useLiveQuery(async () => ({ shelf: await db.shelf.toArray() }));
-  const guestShelf = <><div className="section-head section"><h3>Гостевая полка</h3><Link to="/catalog" className="text-button">В каталог ↗</Link></div><div className="book-grid">{books.filter(b => data?.shelf.some(s => s.bookId === b.id)).map(b => <BookCard key={b.id} book={b} />)}</div>{!data?.shelf.length && <Empty>Сохрани первую книгу из каталога.</Empty>}</>;
-  return <><div className="profile-identity"><div className="profile-avatar"><Sculpture /></div><h1>{settings.name || 'Твоя история'}</h1><p>{hasAccount ? 'Твоё пространство для чтения' : 'Гостевой профиль этого устройства'}</p></div>{!staticHost && <AccountPanel />}
+  const guestShelf = <><div className="section-head section"><h3>{hasAccount ? 'Гостевая полка' : 'Моя полка'}</h3><Link to="/catalog" className="text-button">В каталог ↗</Link></div><div className="book-grid">{books.filter(b => data?.shelf.some(s => s.bookId === b.id)).map(b => <BookCard key={b.id} book={b} />)}</div>{!data?.shelf.length && <Empty>Сохрани первую книгу из каталога.</Empty>}</>;
+  return <><header className="profile-identity"><div className="profile-avatar"><Sculpture /></div><div><span className="eyebrow">Твоё пространство</span><h1>{settings.name || 'Мой профиль'}</h1><p>{hasAccount ? 'Английский через чтение' : 'Сохранено на этом устройстве'}</p></div></header>{!staticHost && <AccountPanel />}
    {hasAccount ? <div className="profile-sections section"><ProfileSection title="Гостевое чтение" description="Отдельные минуты, цель и полка устройства" icon="profile"><GuestReadingTime />{guestShelf}</ProfileSection></div> : !account.checking && <><GuestReadingTime />{guestShelf}</>}
-   <Link to="/settings" className="secondary section">Настроить своё пространство</Link></>;
+   <nav className="profile-links section" aria-label="Книги и настройки"><Link to="/downloads" className="app-list-row"><Icon name="download" /><span>Скачанные книги<small>Твоя библиотека на устройстве</small></span><Icon name="chevron" /></Link><Link to="/settings" className="app-list-row"><Icon name="settings" /><span>Настройки<small>Оформление и личные данные</small></span><Icon name="chevron" /></Link></nav></>;
 
 }
 export { Challenges as Together } from '../components/Challenges';
