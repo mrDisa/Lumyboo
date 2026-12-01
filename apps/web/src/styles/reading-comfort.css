@@ -211,6 +211,12 @@ dialog .sheet-head { position:sticky; top:-12px; z-index:2; background:inherit; 
 
 /* The app scrolls inside its screen; boundary gestures must not move the shell. */
 .screen,dialog .sheet { overscroll-behavior:none; }
+.reading-screen { --reader-top-space:28px; padding-top:0; }
+.reading-screen .reader-head { padding-top:calc(var(--reader-top-space) + 8px); }
+@media(max-width:480px) {
+ .reading-screen { --reader-top-space:max(24px,env(safe-area-inset-top)); }
+}
+:root[data-telegram=true] .reading-screen { --reader-top-space:calc(24px + var(--lumyboo-safe-top,0px)); padding-top:0; }
 @media(max-width:480px) {
  html[data-app-shell=true],html[data-app-shell=true] body,html[data-app-shell=true] #root {
   height:100%; overflow:hidden; overscroll-behavior:none;
