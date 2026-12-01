@@ -7,23 +7,39 @@ const state = vi.hoisted(() => ({
  account: { session: null, localAccount: null, checking: false, error: null } as Record<string, unknown>,
  snapshot: undefined as unknown,
  bookId: 'room-for-stories',
+ currentBook: 'room-for-stories' as string | undefined,
 }));
 vi.mock('../lib/auth', () => ({ useAccount: () => state.account }));
 vi.mock('dexie-react-hooks', () => ({ useLiveQuery: vi.fn(() => state.snapshot) }));
-vi.mock('../lib/context', () => ({ useApp: () => ({ settings: { currentBook: 'room-for-stories' }, act: vi.fn() }) }));
+vi.mock('../lib/context', () => ({ useApp: () => ({ settings: { currentBook: state.currentBook }, act: vi.fn() }) }));
 vi.mock('../components/DailyGoal', () => ({ DailyGoalCard: ({ store }: { store: { scope: string } }) => <div data-goal-scope={store.scope} /> }));
 vi.mock('@tanstack/react-router', () => ({
  useParams: () => ({ bookId: state.bookId }),
  Link: ({ to, params, children, ...props }: { to: string; params?: { bookId: string }; children?: ReactNode }) => <a {...props} href={to.replace('$bookId', params?.bookId ?? '')}>{children}</a>,
 }));
-import { BookDetail, Home, books } from './Library';
+import { BookDetail, Home, Catalog, books } from './Library';
 const owner = '11111111-1111-4111-8111-111111111111';
 const other = '22222222-2222-4222-8222-222222222222';
 const position = { version: books.find(book => book.id === 'room-for-stories')!.version, chapter: 3 };
 function snapshot(scope: string, bookId = 'room-for-stories') { return { scope, bookId, position }; }
 const initialBookCount = books.length;
-beforeEach(() => { state.account = { session: null, localAccount: null, checking: false, error: null }; state.snapshot = undefined; state.bookId = 'room-for-stories'; });
+beforeEach(() => { state.account = { session: null, localAccount: null, checking: false, error: null }; state.snapshot = undefined; state.bookId = 'room-for-stories'; state.currentBook = 'room-for-stories'; });
 afterEach(() => { books.splice(initialBookCount); });
+it('starts new readers with an English original and keeps Russian books out of discovery', () => {
+ state.currentBook = undefined;
+ const home = renderToStaticMarkup(<Home />);
+ expect(home).toContain('href="/read/pg-1342"');
+ expect(home).not.toContain('href="/book/what-men-live-by"');
+ state.snapshot = [];
+ const catalog = renderToStaticMarkup(<Catalog />);
+ expect(catalog).toContain('href="/book/pg-1661"');
+ expect(catalog).not.toContain('href="/book/what-men-live-by"');
+});
+it('continues an existing Russian book instead of discarding the saved choice', () => {
+ state.currentBook = 'what-men-live-by';
+ state.snapshot = { scope: 'guest', bookId: state.currentBook, position: { version: '1', chapter: 1 } };
+ expect(renderToStaticMarkup(<Home />)).toContain('href="/read/what-men-live-by"');
+});
 it('keeps guest continuation and guest goal when signed out', () => {
  state.snapshot = snapshot('guest');
  expect(renderToStaticMarkup(<BookDetail />)).toContain('href="/read/room-for-stories"');

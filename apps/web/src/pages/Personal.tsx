@@ -62,15 +62,15 @@ export function Onboarding() {
     finally { setBusy(false); }
   }
   return <div className={`onboarding ${entry.onboarding}`}>
-    <div className={`onboard-art ${entry.art}`}><Sculpture /><span className="art-caption">БОЛЬШЕ ИСТОРИЙ ВНУТРИ ↗</span></div>
-    <span className="eyebrow muted">Личное. Книжное. Твоё.</span>
-    <h1 className="section">Открывай книги.<br /><em>Находи себя.</em></h1>
-    <p>Истории, которые остаются с тобой. В своём ритме, без обязательной анкеты.</p>
+    <div className={`onboard-art ${entry.art}`}><Sculpture /><span className="art-caption">АНГЛИЙСКИЙ ЧЕРЕЗ ИСТОРИИ</span></div>
+    <span className="eyebrow muted">В оригинале. В своём ритме.</span>
+    <h1 className="section">Читай истории.<br /><em>Открывай английский.</em></h1>
+    <p>Английские книги в оригинале. Начни с нескольких страниц и возвращайся к чтению каждый день.</p>
     <ul className={entry.features}>
-      <li><Icon name="books" /><div><strong>Выбери историю</strong><span>Книги можно открыть без регистрации.</span></div></li>
+      <li><Icon name="books" /><div><strong>Выбери историю</strong><span>Английскую классику можно открыть без регистрации.</span></div></li>
       <li><Icon name="bookmark" /><div><strong>Остановись на своей строке</strong><span>Место и закладки сохраняются на устройстве.</span></div></li>
       <li><Icon name="arrow" /><div><strong>Возьми книгу с собой</strong><span>Скачай текст заранее для чтения без сети.</span></div></li>
     </ul>
-    <div className="onboard-actions"><button className="primary" disabled={busy} aria-busy={busy} onClick={() => void finish()}>{busy ? 'Открываем каталог…' : 'Найти свою историю'}<Icon name="arrow" /></button><p className="reader-note section">Без регистрации. Бесплатно.</p></div>
+    <div className="onboard-actions"><button className="primary" disabled={busy} aria-busy={busy} onClick={() => void finish()}>{busy ? 'Открываем каталог…' : 'Выбрать книгу на английском'}<Icon name="arrow" /></button><p className="reader-note section">Без регистрации. Бесплатно.</p></div>
   </div>;
 }

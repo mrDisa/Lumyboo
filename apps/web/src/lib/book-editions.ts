@@ -1,5 +1,10 @@
 import type { Book } from './books';
 
+// Discovery is English-only; the full catalog remains available to saved data and readers.
+export function englishOriginals(catalog: Book[]): Book[] {
+ return catalog.filter(book => book.kind === 'full' && book.language === 'en' && book.originalLanguage === 'en');
+}
+
 export function workKey(book: Book): string {
  return book.kind === 'full' ? book.workId ?? book.id : book.id;
 }

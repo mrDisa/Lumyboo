@@ -29,7 +29,7 @@ function Welcome() {
   return installed || applicationLink ? <Navigate to={applicationEntry()} replace /> : <Landing />;
 }
 function PreviewAccess() {
-  return <><p className="greeting">Чтение без регистрации</p><div className="headline"><h1>Сначала —<br /><em>своя история.</em></h1></div><p className="description">В этой демоверсии доступны книги, личная полка, дневная цель и чтение с сохранением места на устройстве. Вход в аккаунт и челленджи пока недоступны.</p><Link className="primary" to="/catalog">Выбрать книгу</Link><Link className="secondary section" to="/settings">Настроить чтение</Link></>;
+  return <><p className="greeting">Чтение без регистрации</p><div className="headline"><h1>Английский.<br /><em>Через истории.</em></h1></div><p className="description">В этой демоверсии доступны книги, личная полка, дневная цель и чтение с сохранением места на устройстве. Вход в аккаунт в этой версии пока недоступен.</p><Link className="primary" to="/catalog">Выбрать книгу</Link><Link className="secondary section" to="/settings">Настроить чтение</Link></>;
 }
 const root = createRootRoute({ component: Root, errorComponent: RecoveryScreen, notFoundComponent: MissingPage });
 const routes = [

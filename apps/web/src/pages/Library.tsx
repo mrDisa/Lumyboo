@@ -6,7 +6,7 @@ import { useAccount } from '../lib/auth';
 import { accountDatabase } from '../lib/account-reading';
 import { db, toggleShelf } from '../lib/db';
 import { type Book, downloadBook, removeDownload } from '../lib/books';
-import { catalogWorks, editionsOf, editionLabel, languageName, workKey } from '../lib/book-editions';
+import { catalogWorks, englishOriginals, editionsOf, editionLabel, languageName, workKey } from '../lib/book-editions';
 import { assetUrl } from '../lib/hosting';
 import { useApp } from '../lib/context';
 import { Cover, Empty, Icon, Modal, Sculpture } from '../components/ui';
@@ -31,21 +31,22 @@ function ReadingEntry({ entry, bookId, label }: { entry: ReturnType<typeof useRe
 }
 export function Home() {
   const { settings } = useApp();
-  const current = books.find(b => b.id === settings.currentBook) ?? books.find(book => book.id === 'what-men-live-by') ?? books.find(book => book.kind === 'full') ?? books[0];
+  const current = books.find(b => b.id === settings.currentBook) ?? englishOriginals(books)[0] ?? books.find(book => book.kind === 'full') ?? books[0];
   const reading = useReadingEntry(current.id);
   const position = reading.checking || reading.unavailable ? undefined : reading.position;
   const continuing = position?.version === current.version;
-  const recommendations = catalogWorks(books).filter(book => book.kind === 'full' && workKey(book) !== workKey(current)).slice(0, 2);
+  const recommendations = catalogWorks(englishOriginals(books)).filter(book => book.kind === 'full' && workKey(book) !== workKey(current)).slice(0, 2);
   return <>
-    <p className={`greeting ${entry.greeting}`}>Твоё время для себя{settings.name ? `, ${settings.name}` : ''}</p>
-    <div className={`headline ${entry.headline}`}><h1>Между строк —<br /><em>целый мир.</em></h1><Sculpture className="spark-mini" /></div>
-    <section aria-label={continuing ? 'Вернуться к книге' : 'Книга для начала'}>
+    <p className={`greeting ${entry.greeting}`}>Твой английский сегодня{settings.name ? `, ${settings.name}` : ''}</p>
+    <div className={`headline ${entry.headline}`}><h1>Читай истории.<br /><em>Открывай английский.</em></h1><Sculpture className="spark-mini" /></div>
+    <p className="description">Английские книги в оригинале. Читай понемногу, сохраняй место и возвращайся к своей истории.</p>
+    <section className="section" aria-label={continuing ? 'Вернуться к книге' : 'Книга для начала'}>
       <div className="book-hero"><div className="hero-light" aria-hidden="true" /><div className="hero-meta"><span>{continuing ? 'ТВОЯ ТЕКУЩАЯ ИСТОРИЯ' : 'С ЭТОГО МОЖНО НАЧАТЬ'}</span><span className="hero-edition" aria-hidden="true">L / B</span></div><div className="book-object"><Cover id={current.cover} title={current.title} /></div><div className="hero-aside">{continuing ? <><div className="percent">{String(position.chapter + 1).padStart(2, '0')}</div><small>сохранённая глава</small></> : <><Icon name="books" /><p className={entry.invitation}>{reading.accountMode ? <>Продолжим<br />в аккаунте</> : <>Первая<br />страница ждёт</>}</p></>}</div><div className="bottom-caption"><div><h3>{current.title}</h3><small>{current.author}</small></div></div></div>
       <ReadingEntry entry={reading} bookId={current.id} label={reading.accountMode ? 'Читать в аккаунте' : continuing ? 'Продолжить чтение' : 'Начать чтение'} />
       <div className={entry.bookInfo}><span>{current.kind === 'fixture' ? 'Тестовая книга' : current.kind === 'full' ? 'Полный текст' : 'Фрагмент'}</span><Link className="text-button" to="/book/$bookId" params={{ bookId: current.id }}>О книге ↗</Link></div>
     </section>
     <>{!reading.checking && !reading.unavailable && <DailyGoalCard key={reading.store.scope} store={reading.store} />}</>
-    <div className="section-head"><h3>Другая история</h3><Link className="text-button" to="/catalog">В каталог ↗</Link></div>
+    <div className="section-head"><h3>Ещё на английском</h3><Link className="text-button" to="/catalog">В каталог ↗</Link></div>
     <div className="book-grid">{recommendations.map(book => <BookCard key={book.id} book={book} />)}</div>
   </>;
 
@@ -54,21 +55,21 @@ export function Catalog() {
   const [query, setQuery] = useState(''); const [genre, setGenre] = useState('Все'); const [shelfOnly, setShelfOnly] = useState(false);
   const [language, setLanguage] = useState('');
   const shelf = useLiveQuery(() => db.shelf.toArray(), [], []);
-  const available = shelfOnly ? books.filter(b => shelf.some(s => s.bookId === b.id)) : books;
+  const available = shelfOnly ? books.filter(b => shelf.some(s => s.bookId === b.id)) : englishOriginals(books);
   const list = catalogWorks(available, query, genre, language);
-  const languages = [...new Set(books.flatMap(book => book.language ? [book.language] : []))];
+  const languages = [...new Set(available.flatMap(book => book.language ? [book.language] : []))];
   const filtered = !!query.trim() || genre !== 'Все' || !!language;
   const emptyShelf = shelfOnly && shelf.length === 0;
   function resetFilters() { setQuery(''); setGenre('Все'); setLanguage(''); }
   return <>
-    <h1>Найди свою<br /><em className="serif">историю.</em></h1>
-    <div className="catalog-tools"><button className={`pill ${!shelfOnly ? 'active' : ''}`} aria-pressed={!shelfOnly} onClick={() => setShelfOnly(false)}>Открывай</button><button className={`pill ${shelfOnly ? 'active' : ''}`} aria-pressed={shelfOnly} onClick={() => setShelfOnly(true)}>Моя полка · {shelf.length}</button></div>
+    <h1>Читай книги<br /><em className="serif">в оригинале.</em></h1>
+    <div className="catalog-tools"><button className={`pill ${!shelfOnly ? 'active' : ''}`} aria-pressed={!shelfOnly} onClick={() => { resetFilters(); setShelfOnly(false); }}>Открывай</button><button className={`pill ${shelfOnly ? 'active' : ''}`} aria-pressed={shelfOnly} onClick={() => { resetFilters(); setShelfOnly(true); }}>Моя полка · {shelf.length}</button></div>
     <div className={`search-wrap ${styles.search}`}><Icon name="search" /><input type="search" aria-label="Поиск книг" placeholder="Книга или автор" value={query} onChange={e => setQuery(e.target.value)} />{query && <button className={styles.clear} aria-label="Очистить поиск" onClick={() => setQuery('')}><Icon name="close" /></button>}</div>
     <Link className={`text-button ${styles.downloads}`} to="/downloads"><Icon name="books" />Скачанные книги<Icon name="arrow" /></Link>
     {languages.length > 1 && <label className={styles.language}>Язык текста<select aria-label="Язык текста" value={language} onChange={e => setLanguage(e.target.value)}><option value="">Все языки</option>{languages.map(code => <option key={code} value={code}>{languageName(code)}</option>)}</select></label>}
-    <div className="filter-row" aria-label="Жанры">{['Все', ...new Set(books.map(b => b.genre))].map(g => <button className={`pill ${genre === g ? 'active' : ''}`} aria-pressed={genre === g} key={g} onClick={() => setGenre(g)}>{g}</button>)}</div>
+    <div className="filter-row" aria-label="Жанры">{['Все', ...new Set(available.map(b => b.genre))].map(g => <button className={`pill ${genre === g ? 'active' : ''}`} aria-pressed={genre === g} key={g} onClick={() => setGenre(g)}>{g}</button>)}</div>
     <section className={styles.results} aria-label="Результаты поиска">
-      <div className={styles.heading}><div><span className="eyebrow muted">{shelfOnly ? 'На этом устройстве' : filtered ? 'По твоему запросу' : 'Открой новую историю'}</span><h2>{shelfOnly ? 'Твоя полка' : filtered ? 'Найдено' : 'Библиотека'}</h2></div><div className={styles.count} role="status" aria-live="polite" aria-atomic="true"><strong>{list.length}</strong><span>{list.length % 10 === 1 && list.length % 100 !== 11 ? 'книга' : [2, 3, 4].includes(list.length % 10) && ![12, 13, 14].includes(list.length % 100) ? 'книги' : 'книг'}</span></div></div>
+      <div className={styles.heading}><div><span className="eyebrow muted">{shelfOnly ? 'На этом устройстве' : filtered ? 'По твоему запросу' : 'Английские оригиналы'}</span><h2>{shelfOnly ? 'Твоя полка' : filtered ? 'Найдено' : 'На английском'}</h2></div><div className={styles.count} role="status" aria-live="polite" aria-atomic="true"><strong>{list.length}</strong><span>{list.length % 10 === 1 && list.length % 100 !== 11 ? 'книга' : [2, 3, 4].includes(list.length % 10) && ![12, 13, 14].includes(list.length % 100) ? 'книги' : 'книг'}</span></div></div>
       {filtered && <div className={styles.selection}><span>{genre === 'Все' ? 'Все жанры' : genre}{language && ` · ${languageName(language)}`}{query.trim() && ` · «${query.trim()}»`}</span><button className="text-button" onClick={resetFilters}>Сбросить фильтры</button></div>}
       {list.length > 0 ? <div className="book-grid">{list.map(b => <BookCard key={b.id} book={b} />)}</div> : <div className={styles.empty}><span className={styles.emptyIcon}><Icon name={emptyShelf ? 'books' : 'search'} /></span><h3>{emptyShelf ? 'Место для любимых историй' : 'Пока без совпадений'}</h3><p>{emptyShelf ? 'Открой книгу и добавь её на полку — она появится здесь.' : 'Попробуй другое название, автора или убери фильтры.'}</p><button className="primary" onClick={() => { resetFilters(); if (emptyShelf) setShelfOnly(false); }}>{emptyShelf ? 'Выбрать книгу' : 'Сбросить фильтры'}<Icon name="arrow" /></button></div>}
     </section>

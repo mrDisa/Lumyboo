@@ -1,10 +1,19 @@
 import { expect, it } from 'vitest';
 import type { Book } from './books';
-import { catalogWorks, editionsOf, editionLabel } from './book-editions';
+import { catalogWorks, englishOriginals, editionsOf, editionLabel } from './book-editions';
 
 const ru = { id: 'work-ru', workId: 'work', title: 'Приключения', author: 'Автор', genre: 'Классика', kind: 'full', language: 'ru', originalLanguage: 'en' } as Book;
 const en = { ...ru, id: 'work-en', title: 'Adventures', language: 'en' };
 const other = { ...ru, id: 'another-work', workId: 'another-work', title: 'Другая книга' };
+
+it('limits discovery to full English originals without removing saved editions', () => {
+ const catalog = [ru, en, other, { ...en, id: 'excerpt', kind: 'excerpt' as const },
+  { ...en, id: 'translation', originalLanguage: 'ru' }, { ...en, id: 'unknown', originalLanguage: undefined }];
+ const before = structuredClone(catalog);
+ expect(catalogWorks(englishOriginals(catalog))).toEqual([en]);
+ expect(catalog).toEqual(before);
+ expect(editionsOf(ru, catalog)).toContain(ru);
+});
 
 it('counts a translation and an original as one work, preserving unrelated editions', () => {
  expect(catalogWorks([en, ru, other]).map(book => book.id)).toEqual(['work-ru', 'another-work']);

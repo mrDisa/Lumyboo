@@ -1,7 +1,7 @@
 import { assetUrl } from './hosting';
 import catalog from '../data/catalog.json';
 import type { Book } from './books';
-const ids = ['gambler', 'ward-no-6', 'stationmaster', 'overcoat', 'blizzard', 'what-men-live-by'];
+const ids = ['pg-1661', 'pg-1342', 'pg-244', 'pg-161', 'pg-1695', 'pg-3289'];
 export const showcase = ids.map(id => (catalog as Book[]).find(book => book.id === id)).filter((book): book is Book => !!book && book.kind === 'full');
 export const coverUrl = (id: number) => assetUrl(`/assets/cover-${id}.${id >= 6 ? 'jpg' : 'svg'}`);
 export function telegramLink(value: string | undefined) {

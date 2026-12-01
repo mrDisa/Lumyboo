@@ -35,7 +35,7 @@ export default defineConfig(({ mode }) => {
    transform(_source, id) { if (preview && id.endsWith('/src/data/catalog.json')) return JSON.stringify(published); },
   }, VitePWA({
    registerType: 'prompt', includeManifestIcons: false,
-   manifest: { id: base, scope: base, name: 'Lumyboo — время для историй', short_name: 'Lumyboo', lang: 'ru', description: 'Книги, которые остаются с тобой', theme_color: '#fafafa', background_color: '#fafafa', display: 'standalone', start_url: preview ? `${base}#/app` : '/app', icons: [{ src: `${base}icon-192.png`, sizes: '192x192', type: 'image/png' }, { src: `${base}icon-512.png`, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }] },
+   manifest: { id: base, scope: base, name: 'Lumyboo — английский через чтение', short_name: 'Lumyboo', lang: 'ru', description: 'Английские книги в оригинале. Читай каждый день в своём ритме.', theme_color: '#fafafa', background_color: '#fafafa', display: 'standalone', start_url: preview ? `${base}#/app` : '/app', icons: [{ src: `${base}icon-192.png`, sizes: '192x192', type: 'image/png' }, { src: `${base}icon-512.png`, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }] },
    workbox: { clientsClaim: true, skipWaiting: false, inlineWorkboxRuntime: true, dontCacheBustURLsMatching: /assets\/.*-[a-zA-Z0-9_-]{8,}\.(js|css)$/, globPatterns: ['**/*.{js,css,html,ttf,svg,png,jpg}'], navigateFallback: `${base}index.html`, navigateFallbackDenylist: [new RegExp(`^${base}(api|books)/`)], cleanupOutdatedCaches: true },
   })],
   server: { proxy: { '/api': 'http://127.0.0.1:8080' } },
