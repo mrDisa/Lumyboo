@@ -135,7 +135,10 @@ dialog::backdrop { background:#151e1970; backdrop-filter:blur(4px); }
  .daily-goal { padding:17px; }
  .stats small { font-size:10px; }
 }
-:root[data-telegram=true] .bottom-nav { left:50%; right:auto; }
+:root[data-telegram=true] .bottom-nav { left:50%; right:auto; bottom:max(6px,var(--lumyboo-safe-bottom,0px)); }
+@media(max-width:480px) {
+ .bottom-nav { bottom:max(6px,calc(env(safe-area-inset-bottom,0px) - 10px)); }
+}
 @media(prefers-reduced-motion:reduce) { *,*:before,*:after { scroll-behavior:auto!important; transition:none!important; } }
 
 /* Interaction rhythm: transitions affect controls, never the book's text or locators. */
