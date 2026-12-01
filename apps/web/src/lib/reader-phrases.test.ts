@@ -1,0 +1,63 @@
+import 'fake-indexeddb/auto';
+import Dexie from 'dexie';
+import { afterEach, expect, it } from 'vitest';
+import { LocalDatabase, savePosition, toggleBookmark } from './db';
+import { pickPhrase, pickWord, savePhrase } from './reader-phrases';
+
+const stores: LocalDatabase[] = [];
+function store(scope: 'guest' | `account:${string}` = 'guest') {
+ const db = new LocalDatabase(`phrases-test-${stores.length}`, scope); stores.push(db); return db;
+}
+afterEach(async () => { for (const db of stores) await db.delete(); stores.length = 0; });
+it('keeps apostrophes and hyphens, excluding surrounding punctuation', () => {
+ for (const word of ["don't", 'mother-in-law', 'Alice’s', 'well‑known']) {
+  const text = `“${word},” she said.`;
+  expect(pickWord(text, 2, 'p')).toMatchObject({ text: word, start: 1, end: 1 + word.length });
+ }
+ expect(pickWord('hello, world', 5, 'p')).toBeNull();
+ expect(pickWord('hello, world', 6, 'p')).toBeNull();
+});
+it('retains multiword expressions and the exact original offsets and context', () => {
+ const text = 'She would “give up,” but could figure out a way.';
+ const start = text.indexOf('“'); const end = text.indexOf('”') + 1;
+ expect(pickPhrase(text, start, end, 'p')).toEqual({ paragraph: 'p', start: 11, end: 18, text: 'give up', context: text });
+ expect(pickPhrase(text, text.indexOf('figure'), text.indexOf(' a way'), 'p')?.text).toBe('figure out');
+ expect(pickPhrase(text, -1, 9, 'p')).toBeNull();
+ expect(pickPhrase('a'.repeat(161), 0, 161, 'p')).toBeNull();
+});
+it('saves once under concurrent taps and survives reopening with position and bookmarks', async () => {
+ const db = store();
+ const value = { ...pickWord('She gave up.', 5, 'p')!, bookId: 'book', version: '1', chapter: 0 };
+ const position = { bookId: 'book', version: '1', chapter: 0, paragraph: 'p', offset: .5, updatedAt: '2026-12-01T12:00:00Z' };
+ await savePosition(position, db); await toggleBookmark(position, 'Chapter 1', db);
+ const [first, repeated] = await Promise.all([savePhrase(value, db), savePhrase(value, db)]);
+ expect(first).toEqual(repeated); expect(await db.phrases.count()).toBe(1);
+ db.close(); await db.open();
+ expect(await db.phrases.get(first.id)).toEqual(first);
+ expect(await db.positions.get('book')).toEqual(position); expect(await db.bookmarks.count()).toBe(1);
+ // Local phrase writes never enter the unrelated account sync protocol.
+ expect(await db.outbox.count()).toBe(2);
+ await db.phrases.delete(first.id); expect(await db.phrases.count()).toBe(0);
+});
+it('keeps meanings/occurrences, editions, guest and accounts separate', async () => {
+ const guest = store(); const a = store('account:a'); const b = store('account:b');
+ const base = { ...pickWord('bank by the river bank', 0, 'p')!, bookId: 'book', version: '1', chapter: 0 };
+ await savePhrase(base, guest);
+ await savePhrase({ ...base, ...pickWord(base.context, 18, 'p')! }, guest);
+ await savePhrase({ ...base, version: '2' }, guest);
+ expect(await guest.phrases.count()).toBe(3);
+ expect(await a.phrases.count()).toBe(0); expect(await b.phrases.count()).toBe(0);
+ await savePhrase(base, a); expect(await a.phrases.count()).toBe(1); expect(await b.phrases.count()).toBe(0);
+ await expect(savePhrase({ ...base, text: 'wrong' }, guest)).rejects.toThrow();
+ expect(await guest.phrases.count()).toBe(3);
+});
+it('upgrades v8 without changing previous reading data', async () => {
+ const db = store(); const old = new Dexie(db.name);
+ old.version(8).stores({ positions: 'bookId', bookmarks: 'id, bookId', settings: 'id', phrases: null });
+ const position = { bookId: 'old', version: '1', chapter: 2, paragraph: 'p', offset: .2, updatedAt: '2026-12-01T12:00:00Z' };
+ await old.table('positions').put(position); await old.table('bookmarks').put({ ...position, id: 'b', label: 'Old' });
+ await old.table('settings').put({ id: 'local', theme: 'dark' }); old.close();
+ await db.open();
+ expect(await db.positions.get('old')).toEqual(position); expect(await db.bookmarks.count()).toBe(1);
+ expect(await db.settings.get('local')).toMatchObject({ theme: 'dark' }); expect(await db.phrases.count()).toBe(0);
+});

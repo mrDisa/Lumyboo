@@ -12,7 +12,7 @@ export function Modal({ title, children, close }: { title: string; children: Rea
   useEffect(() => {
     const previous = document.activeElement as HTMLElement | null;
     dialog.current?.showModal();
-    return () => { dialog.current?.close(); previous?.focus(); };
+    return () => { dialog.current?.close(); previous?.focus({ preventScroll: true }); };
   }, []);
   return <dialog ref={dialog} aria-labelledby={titleId} onCancel={event => { event.preventDefault(); close(); }} onClick={e => { if (e.target === dialog.current) close(); }}><div className="sheet"><div className="handle" /><div className="sheet-head"><h2 id={titleId}>{title}</h2><button className="circle" onClick={close} aria-label="Закрыть окно"><Icon name="close" /></button></div>{children}</div></dialog>;
 }
