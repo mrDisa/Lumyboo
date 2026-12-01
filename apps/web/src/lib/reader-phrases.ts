@@ -1,3 +1,4 @@
+import type { BookContent, Book } from './books';
 import type { LocalDatabase } from './db';
 import { isPhraseTranslation, type PhraseTranslation } from './translation';
 
@@ -52,4 +53,18 @@ export async function savePhraseTranslation(value: Omit<SavedPhrase, 'id' | 'cre
   await store.phrases.put(row);
   return row;
  });
+}
+
+export function findPhrases(rows: SavedPhrase[], query: string, books: Pick<Book, 'id' | 'title' | 'author'>[]) {
+ const needle = query.trim().toLocaleLowerCase();
+ return rows.filter(row => {
+  const book = books.find(book => book.id === row.bookId);
+  return [row.text, row.context, row.translated?.translation, book?.title, book?.author].some(value => value?.toLocaleLowerCase().includes(needle));
+ }).sort((a, b) => b.createdAt.localeCompare(a.createdAt) || a.id.localeCompare(b.id));
+}
+
+export function phraseMatchesContent(row: SavedPhrase, content: BookContent) {
+ return row.bookId === content.id && row.version === content.version &&
+  content.chapters[row.chapter]?.paragraphs.some(p => p.id === row.paragraph && p.text === row.context) === true &&
+  row.context.slice(row.start, row.end) === row.text;
 }

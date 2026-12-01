@@ -13,6 +13,8 @@ import { applicationEntry, staticHost } from './lib/hosting';
 const Landing = lazy(() => import('./pages/Landing').then(m => ({ default: m.Landing })));
 const Demo = lazy(() => import('./pages/Demo').then(m => ({ default: m.Demo })));
 const Login = lazy(() => import('./pages/Login').then(m => ({ default: m.Login })));
+const Vocabulary = lazy(() => import('./pages/Vocabulary').then(m => ({ default: m.Vocabulary })));
+const phraseSearch = (search: Record<string, unknown>): { phrase?: string } => ({ phrase: typeof search.phrase === 'string' ? search.phrase : undefined });
 const Downloads = lazy(() => import('./pages/Downloads').then(m => ({ default: m.Downloads })));
 const Profile = lazy(() => import('./pages/Personal').then(m => ({ default: m.Profile })));
 const Together = lazy(() => import('./pages/Personal').then(m => ({ default: m.Together })));
@@ -34,15 +36,16 @@ function PreviewAccess() {
 }
 const root = createRootRoute({ component: Root, errorComponent: RecoveryScreen, notFoundComponent: MissingPage });
 const routes = [
-  createRoute({ getParentRoute: () => root, path: '/account/read/$bookId', component: () => staticHost ? <PreviewAccess /> : <Suspense fallback={<OpeningScreen reader />}><AccountReader /></Suspense> }),
+  createRoute({ getParentRoute: () => root, path: '/account/read/$bookId', validateSearch: phraseSearch, component: () => staticHost ? <PreviewAccess /> : <Suspense fallback={<OpeningScreen reader />}><AccountReader /></Suspense> }),
   createRoute({ getParentRoute: () => root, path: '/login', component: () => staticHost ? <PreviewAccess /> : <Login /> }),
   createRoute({ getParentRoute: () => root, path: '/downloads', component: Downloads }),
+  createRoute({ getParentRoute: () => root, path: '/vocabulary', component: Vocabulary }),
   createRoute({ getParentRoute: () => root, path: '/', component: Welcome }),
   createRoute({ getParentRoute: () => root, path: '/app', component: Home }),
   createRoute({ getParentRoute: () => root, path: '/demo', component: Demo }),
   createRoute({ getParentRoute: () => root, path: '/catalog', component: Catalog }),
   createRoute({ getParentRoute: () => root, path: '/book/$bookId', component: BookDetail }),
-  createRoute({ getParentRoute: () => root, path: '/read/$bookId', component: () => <Suspense fallback={<OpeningScreen reader />}><Reader /></Suspense> }),
+  createRoute({ getParentRoute: () => root, path: '/read/$bookId', validateSearch: phraseSearch, component: () => <Suspense fallback={<OpeningScreen reader />}><Reader /></Suspense> }),
   createRoute({ getParentRoute: () => root, path: '/profile', component: Profile }),
   createRoute({ getParentRoute: () => root, path: '/together', component: () => staticHost ? <PreviewAccess /> : <Together /> }),
   createRoute({ getParentRoute: () => root, path: '/onboarding', component: Onboarding }),

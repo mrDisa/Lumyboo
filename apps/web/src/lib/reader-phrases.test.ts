@@ -61,3 +61,28 @@ it('upgrades v8 without changing previous reading data', async () => {
  expect(await db.positions.get('old')).toEqual(position); expect(await db.bookmarks.count()).toBe(1);
  expect(await db.settings.get('local')).toMatchObject({ theme: 'dark' }); expect(await db.phrases.count()).toBe(0);
 });
+
+it('finds words, Russian translations and books without merging occurrences', async () => {
+ const { findPhrases } = await import('./reader-phrases');
+ const db = store();
+ const first = await savePhrase({ ...pickWord('A bank by the river.', 2, 'p')!, bookId: 'river', version: '1', chapter: 0 }, db);
+ const second = await savePhrase({ ...pickWord('The bank is open.', 4, 'q')!, bookId: 'money', version: '1', chapter: 0 }, db);
+ const rows = [{ ...first, translated: { translation: 'берег' } as NonNullable<typeof first.translated> }, second];
+ const books = [{ id: 'river', title: 'River Stories', author: 'Writer' }, { id: 'money', title: 'Money', author: 'Other' }];
+ expect(findPhrases(rows, ' BANK ', books)).toHaveLength(2);
+ expect(findPhrases(rows, 'БЕРЕГ', books).map(row => row.id)).toEqual([first.id]);
+ expect(findPhrases(rows, 'stories', books).map(row => row.id)).toEqual([first.id]);
+ expect(findPhrases(rows, 'Other', books).map(row => row.id)).toEqual([second.id]);
+ expect(findPhrases(rows, 'unknown', books)).toEqual([]);
+});
+
+it('only returns to a phrase in the matching book, edition and exact paragraph', async () => {
+ const { phraseMatchesContent } = await import('./reader-phrases');
+ const db = store();
+ const row = await savePhrase({ ...pickWord('The bank is open.', 4, 'q')!, bookId: 'money', version: '1', chapter: 0 }, db);
+ const content = { id: 'money', version: '1', chapters: [{ id: 'c', title: 'Chapter', paragraphs: [{ id: 'q', text: row.context }] }] };
+ expect(phraseMatchesContent(row, content)).toBe(true);
+ for (const changed of [{ bookId: 'other' }, { version: '2' }, { chapter: 1 }, { paragraph: 'missing' }, { context: 'Different bank.' }, { text: 'wrong' }]) {
+  expect(phraseMatchesContent({ ...row, ...changed }, content)).toBe(false);
+ }
+});

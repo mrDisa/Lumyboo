@@ -6,7 +6,7 @@ import { loadAccountPositions, samePosition, type ReadingLocator } from '../lib/
 import { loadAccountBookmarkState } from '../lib/bookmarks';
 import { createReaderBookmarkSave } from '../lib/reader-bookmark-save';
 import { accountDatabase, prepareAccountBook, resumeLocalAccountBook, validReadingLocator } from '../lib/account-reading';
-import { Link, useParams, useNavigate } from '@tanstack/react-router';
+import { Link, useParams, useNavigate, useSearch } from '@tanstack/react-router';
 import { useQuery } from '@tanstack/react-query';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { books } from './Library';
@@ -34,7 +34,7 @@ import { ReaderBookmarks } from '../components/ReaderBookmarks';
 import { ReceiveReaderCoverage } from '../components/ReceiveReaderCoverage';
 import { SelectableReaderText } from '../components/SelectableReaderText';
 import { ReaderPhraseCard, ReaderPhrases } from '../components/ReaderPhrases';
-import type { TextPick } from '../lib/reader-phrases';
+import { phraseMatchesContent, type TextPick } from '../lib/reader-phrases';
 export function AccountReader() { return <Reader accountMode />; }
 export function Reader({ accountMode = false }: { accountMode?: boolean }) {
   const { bookId } = useParams({ strict: false }); const book = books.find(b => b.id === bookId);
@@ -135,6 +135,7 @@ function AccountReaderStart(props: ReaderProps & { session: AccountSession; regi
 }
 function ReaderContent({ content, bookId, title, author, excerpt, fixture, source = db, registerSave, session, saveAccountPosition, localOnly = false }: ReaderProps & { source?: LocalDatabase; registerSave: RegisterSave; session?: AccountSession; localOnly?: boolean; saveAccountPosition?: () => Promise<void> }) {
   const { goal, error: goalError, retry: retryGoal } = useDailyGoal(source);
+  const { phrase: requestedPhrase } = useSearch({ strict: false });
   const { settings, act, notify } = useApp(); const navigate = useNavigate();
   const [chapter, setChapter] = useState<number | null>(null); const [panel, setPanel] = useState<'contents' | 'settings' | 'bookmarks' | 'time' | 'phrases' | 'phrase' | null>(null);
   const [picked, setPicked] = useState<TextPick | null>(null);
@@ -161,9 +162,13 @@ function ReaderContent({ content, bookId, title, author, excerpt, fixture, sourc
     let cancelled = false;
     void act(async () => {
       const saved = await loadPosition(bookId, content.version, source);
+      const phrase = requestedPhrase ? await source.phrases.get(requestedPhrase) : undefined;
       if (cancelled) return;
-      if (saved && saved.version === content.version) { requested.current = saved; setChapter(Math.max(0, Math.min(content.chapters.length - 1, saved.chapter))); }
+      if (phrase && phraseMatchesContent(phrase, content)) { requested.current = { bookId, version: content.version, chapter: phrase.chapter, paragraph: phrase.paragraph, offset: 0, updatedAt: new Date().toISOString() }; setChapter(phrase.chapter); }
+      else if (saved && saved.version === content.version) { requested.current = saved; setChapter(Math.max(0, Math.min(content.chapters.length - 1, saved.chapter))); }
       else { setChapter(0); if (saved) notify('Текст обновился. Прежнее место сохранено в истории; новое издание открыто с первой главы.'); }
+      // Consume the jump so reloading later resumes the new reading position.
+      if (requestedPhrase) await navigate({ to: source.scope === 'guest' ? '/read/$bookId' : '/account/read/$bookId', params: { bookId }, search: {}, replace: true });
       if (source.scope === 'guest') await setSettings({ currentBook: bookId });
     });
     return () => { cancelled = true; };
