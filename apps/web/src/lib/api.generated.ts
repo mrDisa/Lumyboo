@@ -4,6 +4,23 @@
  */
 
 export interface paths {
+    "/translation": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Opt-in anonymous EN to RU translation through MyMemory. Phrase and sentence are translated separately; the phrase translation is not asserted to be disambiguated by context. Exact configured Origin required. No account data is sent to the provider. */
+        post: operations["translateReaderPhrase"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/challenges": {
         parameters: {
             query?: never;
@@ -724,6 +741,45 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    translateReaderPhrase: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    text: string;
+                    /** @description Contains text verbatim; maximum 500 UTF-8 bytes. */
+                    sentence: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Both translations succeeded. Successful responses are cached for 24 hours in the single server process. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        text: string;
+                        sentence: string;
+                        translation: string;
+                        sentenceTranslation: string;
+                        /** @enum {string} */
+                        provider: "mymemory-v1";
+                    };
+                };
+            };
+            400: components["responses"]["Error"];
+            403: components["responses"]["Error"];
+            429: components["responses"]["Error"];
+            503: components["responses"]["Error"];
+        };
+    };
     listOwnChallenges: {
         parameters: {
             query: {

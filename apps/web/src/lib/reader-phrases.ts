@@ -1,8 +1,10 @@
 import type { LocalDatabase } from './db';
+import { isPhraseTranslation, type PhraseTranslation } from './translation';
 
 export interface TextPick { paragraph: string; start: number; end: number; text: string; context: string }
 export interface SavedPhrase extends TextPick {
  id: string; bookId: string; version: string; chapter: number; createdAt: string;
+ translated?: PhraseTranslation;
 }
 // Keep offsets in UTF-16, the same units as DOM Range and string.slice.
 const wordPattern = /[A-Za-z]+(?:['’\-‐‑][A-Za-z]+)*/g;
@@ -36,6 +38,18 @@ export async function savePhrase(value: Omit<SavedPhrase, 'id' | 'createdAt'>, s
   if (existing) return existing;
   const row: SavedPhrase = { ...value, id, createdAt: new Date().toISOString() };
   await store.phrases.add(row);
+  return row;
+ });
+}
+
+export async function savePhraseTranslation(value: Omit<SavedPhrase, 'id' | 'createdAt' | 'translated'>, translated: PhraseTranslation, store: LocalDatabase, signal?: AbortSignal) {
+ if (!isPhraseTranslation(translated) || translated.text !== value.text || !value.context.replace(/\s+/g,' ').includes(translated.sentence)) throw new Error('Перевод не соответствует выбранной фразе.');
+ return store.transaction('rw', store.phrases, async () => {
+  signal?.throwIfAborted();
+  const original = await savePhrase(value,store);
+  signal?.throwIfAborted();
+  const row = { ...original, translated };
+  await store.phrases.put(row);
   return row;
  });
 }

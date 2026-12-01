@@ -23,16 +23,32 @@ function retryAfterSeconds(value: string | null) {
 }
 export async function requestJSON<T>(path: string, init: RequestInit = {}): Promise<T> {
  if (staticHost) throw new ApiError('В этой демоверсии доступно чтение без аккаунта.', 503, 'preview_only');
+ return requestAt<T>(`/api/v1${path}`,init,'same-origin',12_000);
+}
+const translationOrigin = import.meta.env.VITE_TRANSLATION_API_ORIGIN?.trim() ?? '';
+export const translationAvailable = !staticHost || !!translationOrigin;
+export const translationColdStart = !!translationOrigin;
+export async function requestTranslationJSON<T>(init: RequestInit): Promise<T> {
+ if (!translationAvailable) throw new ApiError('Перевод сейчас недоступен.',503,'translation_disabled');
+ if (translationOrigin) {
+  const url = new URL(translationOrigin);
+  if (url.protocol !== 'https:' || url.origin !== translationOrigin) throw new Error('Некорректный адрес сервиса перевода.');
+ }
+ // Translation alone may use a separate host. Account APIs and cookies never
+ // follow this setting. Allow a free service to wake up on its first request.
+ return requestAt<T>(`${translationOrigin}/api/v1/translation`,init,'omit',translationOrigin ? 75_000 : 12_000);
+}
+async function requestAt<T>(url: string, init: RequestInit, credentials: RequestCredentials, timeoutMs: number): Promise<T> {
  const headers = new Headers(init.headers);
  headers.set('Accept', 'application/json');
  if (init.body !== undefined) headers.set('Content-Type', 'application/json');
  const controller = new AbortController();
- const timeout = setTimeout(() => controller.abort(new DOMException('Сервис не ответил вовремя. Попробуй ещё раз.', 'TimeoutError')), 12_000);
+ const timeout = setTimeout(() => controller.abort(new DOMException('Сервис не ответил вовремя. Попробуй ещё раз.', 'TimeoutError')), timeoutMs);
  const cancel = () => controller.abort(init.signal?.reason);
  if (init.signal?.aborted) cancel();
  else init.signal?.addEventListener('abort', cancel, { once: true });
  try {
-  const response = await fetch(`/api/v1${path}`, { ...init, signal: controller.signal, credentials: 'same-origin', cache: 'no-store', headers });
+  const response = await fetch(url, { ...init, signal: controller.signal, credentials, cache: 'no-store', headers });
   if (!response.ok) {
    const body: unknown = await response.json().catch((error: unknown) => {
     if (error instanceof SyntaxError) return null;

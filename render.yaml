@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: lumyboo-translation
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerContext: services/api
+    dockerfilePath: services/api/Dockerfile
+    healthCheckPath: /healthz
+    autoDeployTrigger: "off"
+    envVars:
+      - key: TRANSLATION_PROVIDER
+        value: mymemory
+      - key: PUBLIC_ORIGIN
+        value: https://mrdisa.github.io
+      - key: API_ADDRESS
+        value: 0.0.0.0:8080

@@ -6,6 +6,39 @@ info:
 servers:
   - url: /api/v1
 paths:
+  /translation:
+    post:
+      operationId: translateReaderPhrase
+      description: Opt-in anonymous EN to RU translation through MyMemory. Phrase and sentence are translated separately; the phrase translation is not asserted to be disambiguated by context. Exact configured Origin required. No account data is sent to the provider.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [text, sentence]
+              additionalProperties: false
+              properties:
+                text: { type: string, minLength: 1, maxLength: 160 }
+                sentence: { type: string, minLength: 1, description: Contains text verbatim; maximum 500 UTF-8 bytes. }
+      responses:
+        '200':
+          description: Both translations succeeded. Successful responses are cached for 24 hours in the single server process.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [text, sentence, translation, sentenceTranslation, provider]
+                properties:
+                  text: { type: string }
+                  sentence: { type: string }
+                  translation: { type: string }
+                  sentenceTranslation: { type: string }
+                  provider: { type: string, enum: [mymemory-v1] }
+        '400': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
   /challenges:
     get:
       operationId: listOwnChallenges

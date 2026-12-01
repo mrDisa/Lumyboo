@@ -5,6 +5,7 @@ import (
 	"errors"
 	"log/slog"
 	"net/http"
+	"net/url"
 	"os"
 	"os/signal"
 	"syscall"
@@ -20,6 +21,7 @@ import (
 	"lumyboo/services/api/internal/readingcoverage"
 	"lumyboo/services/api/internal/readingsessions"
 	"lumyboo/services/api/internal/shelf"
+	"lumyboo/services/api/internal/translation"
 )
 
 func main() {
@@ -72,6 +74,15 @@ func main() {
 				}
 			}
 		}()
+	}
+	if provider := os.Getenv("TRANSLATION_PROVIDER"); provider != "" {
+		origin, err := url.Parse(os.Getenv("PUBLIC_ORIGIN"))
+		if provider != "mymemory" || err != nil || origin == nil || origin.Host == "" || origin.User != nil || origin.RawQuery != "" || origin.Fragment != "" || origin.Path != "" || (origin.Scheme != "https" && !(origin.Scheme == "http" && (origin.Hostname() == "127.0.0.1" || origin.Hostname() == "localhost"))) {
+			slog.Error("translation requires TRANSLATION_PROVIDER=mymemory and a valid PUBLIC_ORIGIN")
+			os.Exit(1)
+		}
+		authentication.Translation = translation.New()
+		authentication.TranslationOrigin = origin.String()
 	}
 	address := os.Getenv("API_ADDRESS")
 	if address == "" {

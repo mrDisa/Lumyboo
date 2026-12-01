@@ -75,6 +75,7 @@ func New(database Pinger, options ...AuthOptions) http.Handler {
 		authentication = options[0]
 	}
 	mountAuth(r, authentication)
+	mountTranslation(r, authentication)
 	mountShelf(r, authentication)
 	mountBookmarks(r, authentication)
 	mountPositions(r, authentication)

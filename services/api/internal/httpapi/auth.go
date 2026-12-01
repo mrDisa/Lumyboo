@@ -20,21 +20,24 @@ import (
 	"lumyboo/services/api/internal/readingcoverage"
 	"lumyboo/services/api/internal/readingsessions"
 	"lumyboo/services/api/internal/shelf"
+	"lumyboo/services/api/internal/translation"
 )
 
 type AuthOptions struct {
-	Challenges      challenges.Store
-	DailyGoals      dailygoals.Store
-	ReadingCoverage readingcoverage.Store
-	ReadingSessions readingsessions.Store
-	Positions       positions.Store
-	Bookmarks       bookmarks.Store
-	Shelf           shelf.Store
-	Service         *auth.Service
-	Origin          string
-	SecureCookies   bool
-	TestDelivery    bool
-	TrustedProxies  []netip.Prefix
+	Translation       *translation.Service
+	TranslationOrigin string
+	Challenges        challenges.Store
+	DailyGoals        dailygoals.Store
+	ReadingCoverage   readingcoverage.Store
+	ReadingSessions   readingsessions.Store
+	Positions         positions.Store
+	Bookmarks         bookmarks.Store
+	Shelf             shelf.Store
+	Service           *auth.Service
+	Origin            string
+	SecureCookies     bool
+	TestDelivery      bool
+	TrustedProxies    []netip.Prefix
 }
 type authHandler struct{ AuthOptions }
 type sessionView struct {

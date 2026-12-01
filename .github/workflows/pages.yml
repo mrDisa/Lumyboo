@@ -28,6 +28,8 @@ jobs:
         with: { node-version: '24', cache: npm }
       - run: npm ci
       - run: npm run build:pages -w apps/web
+        env:
+          VITE_TRANSLATION_API_ORIGIN: ${{ vars.VITE_TRANSLATION_API_ORIGIN }}
       - uses: actions/upload-pages-artifact@v3
         with: { path: apps/web/dist-pages }
   deploy:
