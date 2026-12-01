@@ -26,6 +26,10 @@ export function App() {
   const [online, setOnline] = useState(navigator.onLine);
   const offline = useSyncExternalStore(subscribeOffline, getOfflineState);
   useEffect(startOfflineShell, []);
+  useEffect(() => {
+    document.documentElement.dataset.appShell = 'true';
+    return () => { delete document.documentElement.dataset.appShell; };
+  }, []);
   useEffect(() => { if (message) { const timer = setTimeout(() => notify(''), 5000); return () => clearTimeout(timer); } }, [message]);
   useEffect(() => {
     const change = () => setOnline(navigator.onLine);

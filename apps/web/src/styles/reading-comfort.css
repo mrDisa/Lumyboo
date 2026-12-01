@@ -208,3 +208,14 @@ dialog .sheet { scrollbar-width:thin; scrollbar-color:var(--line) transparent; }
 dialog .sheet::-webkit-scrollbar { width:4px; }
 dialog .sheet::-webkit-scrollbar-thumb { background:var(--line); border-radius:4px; }
 dialog .sheet-head { position:sticky; top:-12px; z-index:2; background:inherit; padding:12px 0; }
+
+/* The app scrolls inside its screen; boundary gestures must not move the shell. */
+.screen,dialog .sheet { overscroll-behavior:none; }
+@media(max-width:480px) {
+ html[data-app-shell=true],html[data-app-shell=true] body,html[data-app-shell=true] #root {
+  height:100%; overflow:hidden; overscroll-behavior:none;
+ }
+}
+:root[data-telegram=true],:root[data-telegram=true] body,:root[data-telegram=true] #root {
+ height:100%; overflow:hidden; overscroll-behavior:none;
+}
