@@ -17,5 +17,5 @@ export function RecoveryScreen({ storage = false }: { storage?: boolean }) {
 }
 
 export function OpeningScreen({ reader = false }: { reader?: boolean }) {
-  return <div className={styles.loading} role="status"><Icon name="books" /><p>{reader ? 'Открываем книгу…' : 'Открываем экран…'}</p></div>;
+  return <div className={styles.loading} role="status"><Icon name="books" /><p>{reader ? 'Открываем книгу…' : 'Открываем экран…'}</p><div className={styles.loadingTrack} aria-hidden="true"><span /></div></div>;
 }

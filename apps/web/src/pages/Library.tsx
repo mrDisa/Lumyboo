@@ -63,7 +63,7 @@ export function Catalog() {
   function resetFilters() { setQuery(''); setGenre('Все'); setLanguage(''); }
   return <>
     <h1>Читай книги<br /><em className="serif">в оригинале.</em></h1>
-    <div className="catalog-tools"><button className={`pill ${!shelfOnly ? 'active' : ''}`} aria-pressed={!shelfOnly} onClick={() => { resetFilters(); setShelfOnly(false); }}>Открывай</button><button className={`pill ${shelfOnly ? 'active' : ''}`} aria-pressed={shelfOnly} onClick={() => { resetFilters(); setShelfOnly(true); }}>Моя полка · {shelf.length}</button></div>
+    <div className="catalog-tools" role="group" aria-label="Раздел каталога"><button className={`pill ${!shelfOnly ? 'active' : ''}`} aria-pressed={!shelfOnly} onClick={() => { resetFilters(); setShelfOnly(false); }}>Открывай</button><button className={`pill ${shelfOnly ? 'active' : ''}`} aria-pressed={shelfOnly} onClick={() => { resetFilters(); setShelfOnly(true); }}>Моя полка · {shelf.length}</button></div>
     <div className={`search-wrap ${styles.search}`}><Icon name="search" /><input type="search" aria-label="Поиск книг" placeholder="Книга или автор" value={query} onChange={e => setQuery(e.target.value)} />{query && <button className={styles.clear} aria-label="Очистить поиск" onClick={() => setQuery('')}><Icon name="close" /></button>}</div>
     <Link className={`text-button ${styles.downloads}`} to="/downloads"><Icon name="books" />Скачанные книги<Icon name="arrow" /></Link>
     {languages.length > 1 && <label className={styles.language}>Язык текста<select aria-label="Язык текста" value={language} onChange={e => setLanguage(e.target.value)}><option value="">Все языки</option>{languages.map(code => <option key={code} value={code}>{languageName(code)}</option>)}</select></label>}

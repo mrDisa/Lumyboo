@@ -11,3 +11,7 @@
 .hint { border-top: 1px solid var(--line); padding-top: 18px; color: var(--muted); font-size: 11px; line-height: 1.8; }
 .loading { display: grid; justify-items: center; gap: 16px; padding: 64px 0; font-size: 12px; color: var(--muted); }
 .loading svg { width: 28px; height: 28px; }
+.loadingTrack { width:96px; height:3px; overflow:hidden; border-radius:3px; background:var(--soft); }
+.loadingTrack span { display:block; width:40%; height:100%; background:var(--accent); border-radius:inherit; animation:loading-travel 1.25s ease-in-out infinite alternate; }
+@keyframes loading-travel { from { transform:translateX(-20%); } to { transform:translateX(170%); } }
+@media(prefers-reduced-motion:reduce) { .loadingTrack span { animation:none; transform:translateX(75%); } }

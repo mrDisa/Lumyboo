@@ -137,3 +137,71 @@ dialog::backdrop { background:#151e1970; backdrop-filter:blur(4px); }
 }
 :root[data-telegram=true] .bottom-nav { left:50%; right:auto; }
 @media(prefers-reduced-motion:reduce) { *,*:before,*:after { scroll-behavior:auto!important; transition:none!important; } }
+
+/* Interaction rhythm: transitions affect controls, never the book's text or locators. */
+:root { --motion-fast:140ms; --motion-enter:240ms; --motion-ease:cubic-bezier(.22,.7,.25,1); }
+:is(.primary,.secondary,.circle,.pill,.app-list-row,.goal-picker button,.appearance-picker button,.theme-option) {
+ transition:background-color var(--motion-fast) ease,color var(--motion-fast) ease,border-color var(--motion-fast) ease,box-shadow var(--motion-fast) ease,transform var(--motion-fast) var(--motion-ease);
+ touch-action:manipulation;
+}
+:is(.primary,.secondary,.circle,.pill,.goal-picker button,.appearance-picker button):active:not(:disabled) { transform:scale(.97); }
+.bottom-nav a { transition:background-color 180ms ease,color 180ms ease,box-shadow 180ms ease; }
+.bottom-nav a:active { transform:scale(.94); }
+.app-list-row:active { background:var(--soft); border-radius:12px; }
+.screen:not(.reading-screen) #content { animation:screen-arrive var(--motion-enter) var(--motion-ease) both; }
+dialog[open] .sheet { animation:sheet-arrive 260ms var(--motion-ease) both; }
+dialog[open]::backdrop { animation:backdrop-arrive 180ms ease both; }
+@keyframes screen-arrive { from { opacity:0; transform:translateY(5px); } to { opacity:1; transform:none; } }
+@keyframes sheet-arrive { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:none; } }
+@keyframes backdrop-arrive { from { opacity:0; } to { opacity:1; } }
+.description { font-size:14px; }
+.book-card h3 { font-size:14px; line-height:1.5; }
+.book-card p { font-size:12px; line-height:1.6; }
+.book-card .cover { transition:transform 200ms var(--motion-ease),box-shadow 200ms ease; }
+.catalog-tools { display:flex; padding:4px; gap:4px; border:1px solid var(--line); background:var(--soft); border-radius:18px; }
+.catalog-tools .pill { flex:1; min-width:0; min-height:44px; padding:10px 8px; border:1px solid transparent; background:transparent; font-size:13px; text-align:center; color:var(--muted); }
+.catalog-tools .pill.active { background:var(--surface); color:var(--ink); border-color:var(--line); box-shadow:0 2px 6px #00000008; }
+.search-wrap input { min-height:50px; border-radius:16px; font-size:16px; padding-block:13px; border:1px solid var(--line); }
+.search-wrap input:focus { outline:2px solid var(--accent); outline-offset:2px; }
+.filter-row { scroll-padding-inline:24px; }
+.filter-row .pill { min-height:44px; font-size:12px; padding:10px 16px; flex:none; }
+.goal-details { border-top:1px solid var(--line); }
+.goal-details > summary { min-height:48px; display:flex; align-items:center; justify-content:space-between; gap:12px; font-size:13px; list-style:none; color:var(--muted); cursor:pointer; }
+.goal-details > summary::-webkit-details-marker { display:none; }
+.goal-details > summary:after { content:''; width:6px; height:6px; border-right:1.5px solid currentColor; border-bottom:1.5px solid currentColor; transform:rotate(45deg); margin-right:6px; transition:transform var(--motion-fast) ease; flex:none; }
+.goal-details[open] > summary:after { transform:rotate(225deg); }
+.reader-appearance { border:0; padding:0; margin:0; min-width:0; }
+.reader-appearance legend { padding:0; margin-bottom:12px; font-size:13px; font-weight:600; }
+.appearance-picker { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+.appearance-picker button { display:grid; gap:9px; padding:9px; border:1px solid var(--line); border-radius:15px; font-size:12px; background:var(--surface); }
+.appearance-picker button[aria-pressed=true] { border-color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent); }
+.appearance-sample { display:grid; place-items:center; border-radius:9px; min-height:48px; font:24px var(--serif); }
+.appearance-light { background:#f2eee5; color:#343c38; }
+.appearance-dark { background:#1c1c1e; color:#dedbd5; }
+.appearance-system { background:linear-gradient(90deg,#f2eee5 50%,#1c1c1e 50%); color:#8e8a83; }
+.toast { display:flex; align-items:center; gap:10px; width:calc(100% - 32px); max-width:382px; left:50%; right:auto; transform:translateX(-50%); bottom:96px; padding:12px 10px 12px 16px; border:1px solid var(--line); border-radius:18px; background:var(--surface); color:var(--ink); box-shadow:var(--shadow); font-size:13px; line-height:1.6; animation:toast-arrive 200ms var(--motion-ease) both; }
+.toast > .icon { width:19px; height:19px; flex:none; color:var(--accent); }
+.toast > span { flex:1; min-width:0; overflow-wrap:anywhere; }
+.toast .circle { flex:none; min-width:44px; width:44px; background:transparent; border:0; }
+.toast .circle .icon { width:17px; height:17px; }
+@keyframes toast-arrive { from { opacity:0; translate:0 8px; } to { opacity:1; translate:0 0; } }
+.empty { color:var(--muted); font-size:14px; line-height:1.75; }
+.empty h2 { color:var(--ink); font:400 26px/1.3 var(--serif); }
+.download-card { gap:12px; }
+.download-info p { font-size:12px; line-height:1.6; }
+.download-overview span { font-size:12px; line-height:1.6; }
+@media(hover:hover) {
+ .book-card:hover .cover { transform:translateY(-3px); box-shadow:4px 10px 18px #00000020; }
+ .circle:hover { box-shadow:inset 0 0 0 1px var(--line); }
+}
+@media(prefers-reduced-motion:reduce) {
+ *,*:before,*:after { animation:none!important; transition:none!important; scroll-behavior:auto!important; }
+ :is(.primary,.secondary,.circle,.pill,.goal-picker button,.appearance-picker button,.bottom-nav a):active:not(:disabled) { transform:none; }
+ .book-card:hover .cover { transform:none; }
+}
+/* Notifications are interactive; the legacy passive toast let taps through. */
+.toast { pointer-events:auto; }
+dialog .sheet { scrollbar-width:thin; scrollbar-color:var(--line) transparent; }
+dialog .sheet::-webkit-scrollbar { width:4px; }
+dialog .sheet::-webkit-scrollbar-thumb { background:var(--line); border-radius:4px; }
+dialog .sheet-head { position:sticky; top:-12px; z-index:2; background:inherit; padding:12px 0; }
