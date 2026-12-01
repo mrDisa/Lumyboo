@@ -8,12 +8,33 @@
  color-scheme:light;
 }
 :root[data-theme=dark] {
- --bg:#232b28; --surface:#2b3430; --ink:#d9ddcf; --muted:#a6b1a5;
- --line:#435047; --soft:#354039; --contrast:#cdd8c0; --accent:#b9c8ae;
- --accent-ink:#263127; --nav:#2b3430f2; --shadow:0 18px 50px #11171322;
- --dock-shadow:0 6px 24px #11171333; --hero-bg:#364139; --hero-ink:#d9ddcf;
- --hero-muted:#b0baa9; --hero-edge:#4b584d; --hero-glow:#69745e;
+ --bg:#1c1c1e; --surface:#252527; --ink:#dedbd5; --muted:#aaa59e;
+ --line:#3d3b39; --soft:#302e2c; --contrast:#dedbd5; --accent:#cfb58c;
+ --accent-ink:#26221d; --nav:#272628f5; --shadow:0 18px 50px #00000026;
+ --dock-shadow:0 8px 28px #00000040; --hero-bg:#2b2928; --hero-ink:#dedbd5;
+ --hero-muted:#b2aba1; --hero-edge:#47413a; --hero-glow:#514739;
+ --sculpture-filter:invert(.85) sepia(.12);
  color-scheme:dark;
+}
+/* Raised surfaces and restrained brass accents keep the reading canvas quiet. */
+:root[data-theme=dark] .phone { border-color:#393737; box-shadow:0 28px 80px #00000026,0 0 0 7px #222224; }
+:root[data-theme=dark] .daily-goal,
+:root[data-theme=dark] .reading-overview .stats,
+:root[data-theme=dark] .profile-sections,
+:root[data-theme=dark] .profile-links { border-color:#373536; box-shadow:0 1px 0 #ffffff04 inset; }
+:root[data-theme=dark] .bottom-nav a.active,
+:root[data-theme=dark] .bottom-nav button[aria-current=page],
+:root[data-theme=dark] .desktop .desk-nav a.active { background:#393229; color:var(--accent); box-shadow:inset 0 0 0 1px #5b4d3c; }
+:root[data-theme=dark] .circle { background:var(--surface); border-color:var(--line); }
+:root[data-theme=dark] :is(.primary,.secondary,.goal-picker button):disabled { opacity:.5; cursor:default; }
+:root[data-theme=dark] :is(button,a,summary):focus-visible { outline-color:#dfc8a4; }
+:root[data-theme=dark] .app-list-row:active { background:var(--soft); }
+:root[data-theme=dark] dialog .sheet { background:#29282a; border-color:#45413d; box-shadow:0 -16px 64px #00000040; }
+:root[data-theme=dark] dialog::backdrop { background:#11111499; }
+@media(hover:hover) {
+ :root[data-theme=dark] .primary:hover:not(:disabled) { background:#dcc39c; }
+ :root[data-theme=dark] .secondary:hover:not(:disabled),
+ :root[data-theme=dark] .goal-picker button:hover:not(:disabled):not(.selected) { background:#333133; border-color:#62594e; }
 }
 button,a,summary { -webkit-tap-highlight-color:transparent; }
 button:focus-visible,a:focus-visible,summary:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
@@ -99,8 +120,8 @@ button:focus-visible,a:focus-visible,summary:focus-visible { outline:2px solid v
 .profile-section-icon { background:var(--soft); color:var(--muted); }
 .profile-section-content { padding:0 16px 20px; }
 .theme-swatch-light { background:#f2eee5; color:#343c38; }
-.theme-swatch-dark { background:#232b28; color:#d9ddcf; }
-.theme-swatch-system { background:linear-gradient(90deg,#f2eee5 50%,#232b28 50%); color:#8e9988; }
+.theme-swatch-dark { background:#1c1c1e; color:#dedbd5; }
+.theme-swatch-system { background:linear-gradient(90deg,#f2eee5 50%,#1c1c1e 50%); color:#8e8a83; }
 dialog { bottom:0; max-width:414px; max-height:92dvh; }
 dialog .sheet { border-radius:28px 28px 0 0; background:var(--bg); padding:12px 24px max(28px,env(safe-area-inset-bottom)); box-shadow:0 -12px 50px #11171322; max-height:90dvh; overflow:auto; }
 dialog::backdrop { background:#151e1970; backdrop-filter:blur(4px); }

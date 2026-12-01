@@ -35,7 +35,7 @@ export function App() {
   }, []);
   useEffect(() => {
     const media = matchMedia('(prefers-color-scheme: dark)');
-    const apply = () => { const dark = settings.theme === 'dark' || settings.theme === 'system' && media.matches; document.documentElement.dataset.theme = dark ? 'dark' : 'light'; document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#232b28' : '#f2eee5'); };
+    const apply = () => { const dark = settings.theme === 'dark' || settings.theme === 'system' && media.matches; document.documentElement.dataset.theme = dark ? 'dark' : 'light'; document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#1c1c1e' : '#f2eee5'); };
     apply(); media.addEventListener('change', apply); return () => media.removeEventListener('change', apply);
   }, [settings.theme]);
   async function act(task: () => Promise<unknown>, success?: string) {

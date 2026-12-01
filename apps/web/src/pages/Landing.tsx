@@ -27,7 +27,7 @@ export function Landing() {
  useEffect(startOfflineShell, []);
  useEffect(() => { const section = routeSearch().get('section'); if (section && ['main', 'about', 'books', 'demo', 'install'].includes(section)) { if (section === 'demo') setDemoStarted(true); document.getElementById(section)?.scrollIntoView(); } }, []);
  useEffect(() => { if (!menu) return; const escape = (event: KeyboardEvent) => { if (event.key === 'Escape') setMenu(false); }; window.addEventListener('keydown', escape); return () => window.removeEventListener('keydown', escape); }, [menu]);
- useEffect(() => { const previous = document.documentElement.dataset.theme; document.documentElement.dataset.theme = dark ? 'dark' : 'light'; document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#232b28' : '#f2eee5'); return () => { document.documentElement.dataset.theme = previous; }; }, [dark]);
+ useEffect(() => { const previous = document.documentElement.dataset.theme; document.documentElement.dataset.theme = dark ? 'dark' : 'light'; document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#1c1c1e' : '#f2eee5'); return () => { document.documentElement.dataset.theme = previous; }; }, [dark]);
  function tryDemo(bookId?: string) {
   if (bookId) setDemoBook(bookId);
   setDemoStarted(true); setMenu(false);
