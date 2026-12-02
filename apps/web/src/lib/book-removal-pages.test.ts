@@ -1,0 +1,31 @@
+import 'fake-indexeddb/auto';
+import { afterEach, expect, it, vi } from 'vitest';
+vi.mock('./hosting',()=>({assetUrl:(value:string)=>`/Lumyboo/${value.replace(/^\//,'')}`}));
+import { downloadBook, removeDownload, type Book } from './books';
+import { db } from './db';
+afterEach(async()=>{vi.unstubAllGlobals();await db.delete();await db.open();});
+it('removes the Pages cache URL and download record while preserving reading data and other books',async()=>{
+ const raw=JSON.stringify({id:'test',version:'1',chapters:[{id:'ch',title:'Chapter',paragraphs:[{id:'p',text:'A river bank.'}]}]});
+ const bytes=new TextEncoder().encode(raw);const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
+ const book={id:'test',version:'1',url:'/books/test.json',bytes:bytes.length,sha256:hash} as Book;
+ const entries=new Map<string,Response>([['/Lumyboo/books/other.json',new Response('other')]]);
+ vi.stubGlobal('caches',{open:async()=>({put:async(key:string,response:Response)=>{entries.set(key,response.clone());},delete:async(key:string)=>entries.delete(key)})});
+ vi.stubGlobal('fetch',vi.fn().mockResolvedValue(new Response(raw)));
+ await downloadBook(book);
+ const position={bookId:book.id,version:'1',chapter:0,paragraph:'p',offset:.2,updatedAt:'2026-12-02T10:00:00Z'};
+ const bookmark={...position,id:'bookmark',label:'Keep'};
+ const phrase={...position,id:'word',start:8,end:12,text:'bank',context:'A river bank.',createdAt:position.updatedAt};
+ await db.positions.put(position);await db.bookmarks.put(bookmark);await db.phrases.put(phrase);await db.shelf.put({bookId:book.id});
+ expect(entries.has('/Lumyboo/books/test.json')).toBe(true);
+ await removeDownload(book);
+ expect(entries.has('/Lumyboo/books/test.json')).toBe(false);
+ expect(entries.has('/Lumyboo/books/other.json')).toBe(true);
+ expect(await db.downloads.get(book.id)).toBeUndefined();
+ expect(await db.positions.get(book.id)).toEqual(position);expect(await db.bookmarks.get(bookmark.id)).toEqual(bookmark);expect(await db.phrases.get(phrase.id)).toEqual(phrase);expect(await db.shelf.get(book.id)).toEqual({bookId:book.id});
+});
+it('does not claim removal in IndexedDB when deleting cached bytes fails',async()=>{
+ vi.stubGlobal('caches',{open:async()=>({delete:async()=>{throw Error('cache denied');}})});
+ const row={bookId:'test',version:'1',hash:'hash',bytes:100};await db.downloads.put(row);
+ await expect(removeDownload({id:'test',url:'/books/test.json'} as Book)).rejects.toThrow('cache denied');
+ expect(await db.downloads.get('test')).toEqual(row);
+});

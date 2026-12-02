@@ -1,0 +1,51 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lumyboo — локальная проверка PWA</title>
+<style>body{font:16px system-ui;max-width:900px;margin:32px auto;padding:16px;line-height:1.6}button,a{display:inline-block;padding:12px;margin:6px}pre{white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid;padding:16px}</style>
+<h1>Локальная проверка обновления PWA</h1><p>Только для изолированного тестового origin. Сначала открыть старое приложение и дождаться установки оболочки. Затем создать тестовые данные. Стенд не входит в продуктовую сборку.</p>
+<a href="/Lumyboo/#/settings" target="_blank">Старое приложение — настройки</a><a href="/Lumyboo/#/read/pg-1342" target="_blank">Читалка во второй вкладке</a>
+<div><button id="seed">Создать тестовые данные</button><button id="baseline">Сохранить эталон</button><button id="snapshot">Проверить сохранность</button><button id="release">Переключить на новую сборку</button><button id="update">Проверить обновление worker</button></div><pre id="result" role="status">Ожидает проверки.</pre>
+<script type="module">
+const output=document.querySelector('#result');
+const bookId='pg-1342';const databaseName='lumyboo-local-v1';
+function request(value){return new Promise((resolve,reject)=>{value.onsuccess=()=>resolve(value.result);value.onerror=()=>reject(value.error);});}
+async function database(){const db=await request(indexedDB.open(databaseName));if(!db.objectStoreNames.contains('phrases')){db.close();throw Error('Сначала откройте старое приложение v9 и дождитесь установки.');}return db;}
+async function records(db,table){return request(db.transaction(table).objectStore(table).getAll());}
+async function snapshot(){
+ const db=await database();
+ try {
+  const selected={};
+  for(const name of ['positions','bookmarks','shelf','downloads','phrases','dailyGoals']) selected[name]=await records(db,name);
+  // Automatic reading may update timestamps/offsets and append reading time.
+  // Compare saved locators and vocabulary content; show time separately.
+  selected.positions=selected.positions.map(({updatedAt,offset,...row})=>row);
+  for (const name of ['reviewSessions','reviewAnswers','readingProfiles']) selected[name]=db.objectStoreNames.contains(name)?await records(db,name):[];
+  const cache=await caches.open('lumyboo-books-v1');const cached=await cache.match('/Lumyboo/books/pg-1342.json');
+  selected.cachedBookHash=cached?Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await cached.arrayBuffer())),b=>b.toString(16).padStart(2,'0')).join(''):null;
+  return {version:db.version,selected,tables:[...db.objectStoreNames],sessions:await records(db,'sessions'),reviews:db.objectStoreNames.contains('reviewSessions')?await records(db,'reviewSessions'):[],answers:db.objectStoreNames.contains('reviewAnswers')?await records(db,'reviewAnswers'):[],profiles:db.objectStoreNames.contains('readingProfiles')?await records(db,'readingProfiles'):[]};
+ } finally {db.close();}
+}
+async function seed(){
+ const db=await database();
+ try {
+  const existing=await records(db,'positions');const settings=await records(db,'settings');
+  if(existing.length && !settings.some(row=>row.name==='PWA QA'))throw Error('Origin содержит посторонние позиции. Используйте новый тестовый порт.');
+  const publication=await(await fetch('/Lumyboo/publication.json')).json();const book=publication.books.find(row=>row.id===bookId);
+  const response=await fetch('/Lumyboo/books/pg-1342.json');if(!response.ok)throw Error('Не получен текст');
+  const bytes=await response.clone().arrayBuffer();const content=await response.clone().json();
+  const paragraph=content.chapters[1].paragraphs.find(row=>row.text.includes('truth universally'));const start=paragraph.text.indexOf('truth');
+  const position={bookId,version:book.version,chapter:1,paragraph:paragraph.id,offset:0,updatedAt:new Date().toISOString()};
+  const phrase={...position,id:JSON.stringify([bookId,book.version,1,paragraph.id,start,start+5]),start,end:start+5,text:'truth',context:paragraph.text,createdAt:'2026-12-01T10:00:00Z',learningStatus:'learning',translated:{text:'truth',sentence:paragraph.text,translation:'истина',sentenceTranslation:'Это общепризнанная истина.',provider:'mymemory-v1'}};
+  await(await caches.open('lumyboo-books-v1')).put('/Lumyboo/books/pg-1342.json',response);
+  const names=['positions','bookmarks','shelf','downloads','phrases','dailyGoals','settings','sessions'];const tx=db.transaction(names,'readwrite');
+  const done=new Promise((resolve,reject)=>{tx.oncomplete=resolve;tx.onabort=()=>reject(tx.error);tx.onerror=()=>reject(tx.error);});
+  tx.objectStore('positions').put(position);tx.objectStore('bookmarks').put({...position,id:`${bookId}:${book.version}:${paragraph.id}`,label:'PWA QA'});
+  tx.objectStore('shelf').put({bookId});tx.objectStore('downloads').put({bookId,version:book.version,hash:book.sha256,bytes:bytes.byteLength});tx.objectStore('phrases').put(phrase);
+  const day=new Date().toISOString().slice(0,10);
+  tx.objectStore('dailyGoals').put({id:'local',timeZone:'UTC',changes:[{from:day,minutes:20}]});
+  tx.objectStore('settings').put({...settings[0],id:'local',name:'PWA QA',currentBook:bookId,onboarded:true});
+  tx.objectStore('sessions').put({id:'qa-reading',bookId,version:book.version,day,seconds:120});
+  await done;return {seeded:true,version:db.version};
+ } finally {db.close();}
+}
+const actions={seed,baseline:async()=>{const value=await snapshot();localStorage.setItem('pwa-qa-baseline',JSON.stringify(value.selected));return {baselineSaved:true,...value};},snapshot:async()=>{const value=await snapshot();const baseline=localStorage.getItem('pwa-qa-baseline');const expected=baseline?JSON.parse(baseline):null;return {preserved:expected?JSON.stringify(value.selected)===baseline:null,changed:expected?Object.keys(value.selected).filter(key=>JSON.stringify(expected[key])!==JSON.stringify(value.selected[key])):[],...value};},release:async()=>{return(await fetch('/__release?release=current',{method:'POST'})).json();},update:async()=>{const registration=await navigator.serviceWorker.getRegistration('/Lumyboo/');if(!registration)throw Error('Нет зарегистрированного worker');await registration.update();return {checking:true,active:registration.active?.state,waiting:registration.waiting?.state};}};
+for(const[id,action]of Object.entries(actions))document.getElementById(id).onclick=async()=>{try{output.textContent=JSON.stringify(await action(),null,2);}catch(error){output.textContent=String(error);}};
+</script></html>

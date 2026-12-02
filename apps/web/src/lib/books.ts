@@ -89,7 +89,7 @@ export async function downloadBook(book: Book, onProgress?: (percent: number) =>
 }
 export async function removeDownload(book: Book) {
   requireBookStorage();
-  await (await caches.open(BOOK_CACHE)).delete(book.url);
+  await (await caches.open(BOOK_CACHE)).delete(assetUrl(book.url));
   await db.downloads.delete(book.id);
 }
 export async function reconcileDownloads(books: Book[]) {
