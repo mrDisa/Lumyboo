@@ -25,6 +25,8 @@ export interface PendingOperation { id: string; formatVersion: 1; scope: Operati
 export interface Download { bookId: string; version: string; bytes: number; hash: string }
 export const defaults: Settings = { id: 'local', theme: 'system', fontSize: 18, font: 'serif', lineHeight: 1.95, onboarded: false, name: '' };
 export class LocalDatabase extends Dexie {
+  reviewSessions!: Table<import('./vocabulary-review').ReviewSession, string>;
+  reviewAnswers!: Table<import('./vocabulary-review').ReviewAnswer, string>;
   phrases!: Table<import('./reader-phrases').SavedPhrase, string>;
   guestTimeImports!: Table<import('./guest-time-import').TimeImportBatch, string>;
   dailyGoals!: Table<DailyGoal, string>;
@@ -51,6 +53,7 @@ export class LocalDatabase extends Dexie {
     this.version(7).stores({ dailyGoals: 'id' });
     this.version(8).stores({ guestTimeImports: 'id' });
     this.version(9).stores({ phrases: 'id, bookId, [bookId+version]' });
+    this.version(10).stores({ reviewSessions: 'id', reviewAnswers: 'id, phraseId, reviewedAt' });
   }
 }
 export const db = new LocalDatabase();

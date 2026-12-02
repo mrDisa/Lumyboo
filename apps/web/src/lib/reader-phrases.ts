@@ -8,6 +8,7 @@ export interface SavedPhrase extends TextPick {
  id: string; bookId: string; version: string; chapter: number; createdAt: string;
  translated?: PhraseTranslation;
  learningStatus?: PhraseLearningStatus;
+ review?: import('./vocabulary-review').PhraseReviewState;
 }
 // Keep offsets in UTF-16, the same units as DOM Range and string.slice.
 const wordPattern = /[A-Za-z]+(?:['’\-‐‑][A-Za-z]+)*/g;

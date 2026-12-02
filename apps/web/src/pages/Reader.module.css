@@ -131,3 +131,12 @@
 .vocabularyFilters button[aria-pressed="true"] { outline: 2px solid currentColor; outline-offset: -2px; }
 .vocabularyStatus { display: grid; gap: .4rem; margin-block: .75rem; font-size: .875rem; overflow-wrap: anywhere; }
 .vocabularyStatus select { width: 100%; min-width: 0; min-height: 44px; padding: .6rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+
+.review { margin-block: 1.5rem; padding: 1rem; border: 1px solid var(--line); border-radius: 16px; overflow-wrap: anywhere; }
+.review h2 { font-size: 1.25rem; }
+.review p { font-size: .875rem; line-height: 1.6; margin-block: 1rem; }
+.reviewCard h3 { font-size: 1.5rem; margin-block: 1rem; }
+.reviewCard small { color: var(--muted); font-size: .875rem; }
+.reviewAnswer { margin-block: 1rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+.reviewAnswer h4 { font-size: 1rem; }
+.reviewAnswer p:first-of-type { font-size: 1.25rem; }

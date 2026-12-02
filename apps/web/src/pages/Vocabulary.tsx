@@ -7,6 +7,7 @@ import { db, type LocalDatabase } from '../lib/db';
 import { findPhrases, phraseLearningStatus, setPhraseLearningStatus, type PhraseLearningStatus, type SavedPhrase } from '../lib/reader-phrases';
 import { staticHost } from '../lib/hosting';
 import { books } from './Library';
+import { VocabularyReview } from './VocabularyReview';
 import styles from './Reader.module.css';
 
 export function Vocabulary() {
@@ -14,7 +15,7 @@ export function Vocabulary() {
  const user = !staticHost && !account.checking ? account.session?.user ?? account.localAccount : null;
  const [scope, setScope] = useState<'guest' | 'account'>('guest');
  const store = scope === 'account' && user ? accountDatabase(user.id) : db;
- return <><Link className="text-button" to="/profile">← Профиль</Link><h1 className="section">Мой словарь</h1><p className="description">Слова и фразы из всех книг. Сохранены только на этом устройстве.</p>{user && <div className="theme-options section" aria-label="Чей словарь"><button className="secondary" aria-pressed={scope === 'guest'} onClick={() => setScope('guest')}>Гостевой</button><button className="secondary" aria-pressed={scope === 'account'} onClick={() => setScope('account')}>Аккаунт</button></div>}<VocabularyList key={store.name} store={store} /></>;
+ return <><Link className="text-button" to="/profile">← Профиль</Link><h1 className="section">Мой словарь</h1><p className="description">Слова и фразы из всех книг. Сохранены только на этом устройстве.</p>{user && <div className="theme-options section" aria-label="Чей словарь"><button className="secondary" aria-pressed={scope === 'guest'} onClick={() => setScope('guest')}>Гостевой</button><button className="secondary" aria-pressed={scope === 'account'} onClick={() => setScope('account')}>Аккаунт</button></div>}<VocabularyReview key={store.name} store={store}><VocabularyList store={store} /></VocabularyReview></>;
 }
 function VocabularyList({ store }: { store: LocalDatabase }) {
  const data = useLiveQuery(async () => {
