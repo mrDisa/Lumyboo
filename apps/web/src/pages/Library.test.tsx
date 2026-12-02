@@ -12,6 +12,7 @@ const state = vi.hoisted(() => ({
 vi.mock('../lib/auth', () => ({ useAccount: () => state.account }));
 vi.mock('dexie-react-hooks', () => ({ useLiveQuery: vi.fn(() => state.snapshot) }));
 vi.mock('../lib/context', () => ({ useApp: () => ({ settings: { currentBook: state.currentBook }, act: vi.fn() }) }));
+vi.mock('../components/TodayPlan', () => ({ TodayPlan: ({ store }: { store: { scope: string } }) => <div data-plan-scope={store.scope} /> }));
 vi.mock('../components/DailyGoal', () => ({ DailyGoalCard: ({ store }: { store: { scope: string } }) => <div data-goal-scope={store.scope} /> }));
 vi.mock('@tanstack/react-router', () => ({
  useParams: () => ({ bookId: state.bookId }),

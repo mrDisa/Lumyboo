@@ -10,19 +10,26 @@ import { catalogWorks, englishOriginals, editionsOf, editionLabel, languageName,
 import { assetUrl } from '../lib/hosting';
 import { useApp } from '../lib/context';
 import { Cover, Empty, Icon, Modal, Sculpture } from '../components/ui';
+import { TodayPlan } from '../components/TodayPlan';
+import { latestReadingPosition } from '../lib/today-plan';
 import { DailyGoalCard } from '../components/DailyGoal';
 import { BookCard } from '../components/BookCard';
 import styles from './Catalog.module.css';
 import entry from './Entry.module.css';
 export const books = catalog as Book[];
-function useReadingEntry(bookId: string) {
+function useReadingEntry(bookId: string, latest = false) {
   const account = useAccount();
   const owner = account.session?.user.id ?? account.localAccount?.id;
   const store = owner ? accountDatabase(owner) : db;
-  const snapshot = useLiveQuery(async () => ({ scope: store.scope, bookId, position: await store.positions.get(bookId) }), [store, bookId]);
+  const fallbackBookId = latest && owner ? englishOriginals(books)[0]?.id ?? bookId : bookId;
+  const snapshot = useLiveQuery(async () => {
+    const position = latest ? await latestReadingPosition(store, books) : await store.positions.get(bookId);
+    return { scope: store.scope, bookId: position?.bookId ?? fallbackBookId, position };
+  }, [store, bookId, fallbackBookId, latest]);
   // Dexie can retain the previous result while the new owner's query runs.
-  const position = snapshot?.scope === store.scope && snapshot.bookId === bookId ? snapshot.position : undefined;
-  return { position, store, accountMode: !!owner, checking: account.checking, unavailable: !!account.error && !owner };
+  const selectedBook = latest && snapshot?.scope === store.scope && books.some(book => book.id === snapshot.bookId) ? snapshot.bookId : fallbackBookId;
+  const position = snapshot?.scope === store.scope && snapshot.bookId === selectedBook ? snapshot.position : undefined;
+  return { position, bookId: selectedBook, store, accountMode: !!owner, checking: account.checking, unavailable: !!account.error && !owner };
 }
 function ReadingEntry({ entry, bookId, label }: { entry: ReturnType<typeof useReadingEntry>; bookId: string; label: string }) {
   if (entry.checking) return <button className="primary" disabled>Проверяем вход…</button>;
@@ -31,15 +38,17 @@ function ReadingEntry({ entry, bookId, label }: { entry: ReturnType<typeof useRe
 }
 export function Home() {
   const { settings } = useApp();
-  const current = books.find(b => b.id === settings.currentBook) ?? englishOriginals(books)[0] ?? books.find(book => book.kind === 'full') ?? books[0];
-  const reading = useReadingEntry(current.id);
+  const fallback = books.find(b => b.id === settings.currentBook) ?? englishOriginals(books)[0] ?? books.find(book => book.kind === 'full') ?? books[0];
+  const reading = useReadingEntry(fallback.id, true);
+  const current = books.find(book => book.id === reading.bookId) ?? fallback;
   const position = reading.checking || reading.unavailable ? undefined : reading.position;
   const continuing = position?.version === current.version;
   const recommendations = catalogWorks(englishOriginals(books)).filter(book => book.kind === 'full' && workKey(book) !== workKey(current)).slice(0, 2);
   return <>
     <p className={`greeting ${entry.greeting}`}>Твой английский сегодня{settings.name ? `, ${settings.name}` : ''}</p>
     <div className={`headline ${entry.headline}`}><h1>Читай истории.<br /><em>Открывай английский.</em></h1><Sculpture className="spark-mini" /></div>
-    <p className="description">Английские книги в оригинале. Читай понемногу, сохраняй место и возвращайся к своей истории.</p>
+    <p className="description">Продолжи свою историю, выполни цель чтения и повтори выбранные слова.</p>
+    {!reading.checking && !reading.unavailable && <TodayPlan key={reading.store.scope} store={reading.store} bookId={current.id} continuing={continuing} />}
     <section className="section" aria-label={continuing ? 'Вернуться к книге' : 'Книга для начала'}>
       <div className="book-hero"><div className="hero-light" aria-hidden="true" /><div className="hero-meta"><span>{continuing ? 'ТВОЯ ТЕКУЩАЯ ИСТОРИЯ' : 'С ЭТОГО МОЖНО НАЧАТЬ'}</span><span className="hero-edition" aria-hidden="true">L / B</span></div><div className="book-object"><Cover id={current.cover} title={current.title} /></div><div className="hero-aside">{continuing ? <><div className="percent">{String(position.chapter + 1).padStart(2, '0')}</div><small>сохранённая глава</small></> : <><Icon name="books" /><p className={entry.invitation}>{reading.accountMode ? <>Продолжим<br />в аккаунте</> : <>Первая<br />страница ждёт</>}</p></>}</div><div className="bottom-caption"><div><h3>{current.title}</h3><small>{current.author}</small></div></div></div>
       <ReadingEntry entry={reading} bookId={current.id} label={reading.accountMode ? 'Читать в аккаунте' : continuing ? 'Продолжить чтение' : 'Начать чтение'} />

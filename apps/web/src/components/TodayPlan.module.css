@@ -1,0 +1,7 @@
+.plan { margin-block: 1.5rem; padding: 1rem; border: 1px solid var(--line); border-radius: 16px; overflow-wrap: anywhere; }
+.plan h2 { font-size: 1.25rem; line-height: 1.4; margin-top: .5rem; }
+.plan p { font-size: .875rem; line-height: 1.7; margin-block: 1rem; }
+.activity { display: grid; gap: .75rem; margin-block: 1rem; }
+.activity div { display: grid; gap: .3rem; padding-block: .5rem; border-bottom: 1px solid var(--line); font-size: .875rem; }
+.activity span, .plan .note { color: var(--muted); }
+.plan :global(.primary), .plan :global(.secondary) { display: block; text-align: center; padding: 1rem; }
