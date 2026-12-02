@@ -1,0 +1,21 @@
+.page { overflow-wrap: anywhere; }
+.page h1 { margin-block: 1.5rem 1rem; }
+.page h2 { font-size: 1.25rem; line-height: 1.4; }
+.page p { font-size: .875rem; line-height: 1.7; margin-block: 1rem; }
+.page small { font-size: .875rem; color: var(--muted); line-height: 1.6; }
+.question, .result, .recommendation { padding: 1rem; border: 1px solid var(--line); border-radius: 16px; margin-block: 1.5rem; }
+.passage { font-family: var(--serif); font-size: 1.125rem !important; padding: 1rem; border-radius: 12px; background: var(--soft); }
+.progress { color: var(--muted); }
+.choices { display: grid; gap: .6rem; margin-block: 1.2rem; }
+.choices button { text-align: left; min-height: 48px; font-size: .875rem; }
+.choices button[aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: -2px; }
+.actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; margin-top: 1.5rem; }
+.actions button { min-width: 0; font-size: .875rem; }
+.question label { display: block; margin-block: 1rem .5rem; font-size: .875rem; }
+.question select { width: 100%; min-width: 0; padding: .75rem; min-height: 48px; font-size: 1rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.page summary { cursor: pointer; padding-block: 1rem; font-size: .875rem; }
+.explanation { border-top: 1px solid var(--line); padding-block: .5rem; }
+.bookHeading { display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: start; gap: 1rem; }
+.bookHeading :global(.cover) { width: 64px; }
+.bookHeading h3 { font-size: 1.125rem; line-height: 1.4; }
+.bookHeading p { margin-block: .5rem; }

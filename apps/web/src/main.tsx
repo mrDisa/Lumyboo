@@ -13,6 +13,7 @@ import { applicationEntry, staticHost } from './lib/hosting';
 const Landing = lazy(() => import('./pages/Landing').then(m => ({ default: m.Landing })));
 const Demo = lazy(() => import('./pages/Demo').then(m => ({ default: m.Demo })));
 const Login = lazy(() => import('./pages/Login').then(m => ({ default: m.Login })));
+const ReadingLevel = lazy(() => import('./pages/ReadingLevel').then(m => ({ default: m.ReadingLevel })));
 const Vocabulary = lazy(() => import('./pages/Vocabulary').then(m => ({ default: m.Vocabulary })));
 const phraseSearch = (search: Record<string, unknown>): { phrase?: string } => ({ phrase: typeof search.phrase === 'string' ? search.phrase : undefined });
 const Downloads = lazy(() => import('./pages/Downloads').then(m => ({ default: m.Downloads })));
@@ -39,6 +40,7 @@ const routes = [
   createRoute({ getParentRoute: () => root, path: '/account/read/$bookId', validateSearch: phraseSearch, component: () => staticHost ? <PreviewAccess /> : <Suspense fallback={<OpeningScreen reader />}><AccountReader /></Suspense> }),
   createRoute({ getParentRoute: () => root, path: '/login', component: () => staticHost ? <PreviewAccess /> : <Login /> }),
   createRoute({ getParentRoute: () => root, path: '/downloads', component: Downloads }),
+  createRoute({ getParentRoute: () => root, path: '/reading-level', component: ReadingLevel }),
   createRoute({ getParentRoute: () => root, path: '/vocabulary', component: Vocabulary }),
   createRoute({ getParentRoute: () => root, path: '/', component: Welcome }),
   createRoute({ getParentRoute: () => root, path: '/app', component: Home }),

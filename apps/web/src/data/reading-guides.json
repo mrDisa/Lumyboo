@@ -1,0 +1,79 @@
+[
+  {
+    "bookId": "pg-1342",
+    "version": "1",
+    "difficulty": "independent",
+    "format": "continuous",
+    "reason": "Длинные обороты и социальная ирония: смысл реплик не всегда буквальный.",
+    "chapter": 1,
+    "paragraph": "ch-2-p-2",
+    "sample": "However little known the feelings or views of such a man may be on his first entering a neighbourhood, this truth is so well fixed in the minds of the surrounding families, that he is considered as the rightful property of some one or other of their daughters.",
+    "wordCount": 127224
+  },
+  {
+    "bookId": "pg-161",
+    "version": "1",
+    "difficulty": "independent",
+    "format": "continuous",
+    "reason": "Развёрнутые предложения, родственные связи и лексика наследства требуют внимательного чтения.",
+    "chapter": 1,
+    "paragraph": "ch-2-p-1",
+    "sample": "The family of Dashwood had long been settled in Sussex. Their estate was large, and their residence was at Norland Park, in the centre of their property, where, for many generations, they had lived in so respectable a manner as to engage the general good opinion of their surrounding acquaintance.",
+    "wordCount": 119594
+  },
+  {
+    "bookId": "pg-244",
+    "version": "1",
+    "difficulty": "supported",
+    "format": "continuous",
+    "reason": "В бытовых сценах помогает последовательное повествование; встречаются старые слова и медицинская лексика.",
+    "chapter": 3,
+    "paragraph": "ch-4-p-1",
+    "sample": "We met next day as he had arranged, and inspected the rooms at No. 221B, Baker Street, of which he had spoken at our meeting.",
+    "wordCount": 43407
+  },
+  {
+    "bookId": "pg-1695",
+    "version": "1",
+    "difficulty": "independent",
+    "format": "continuous",
+    "reason": "Метафоры, ирония и философские диалоги делают текст сложнее обычного приключения.",
+    "chapter": 1,
+    "paragraph": "ch-2-p-1",
+    "sample": "The suburb of Saffron Park lay on the sunset side of London, as red and ragged as a cloud of sunset. It was built of a bright brick throughout; its sky-line was fantastic, and even its ground plan was wild.",
+    "wordCount": 58194
+  },
+  {
+    "bookId": "pg-621",
+    "version": "1",
+    "difficulty": "independent",
+    "format": "continuous",
+    "reason": "Абстрактные понятия и длинные аргументы; самый требовательный вариант для неспешного чтения.",
+    "chapter": 2,
+    "paragraph": "ch-3-p-1",
+    "sample": "Most books on the philosophy of religion try to begin with a precise definition of what its essence consists of.",
+    "wordCount": 185842
+  },
+  {
+    "bookId": "pg-1661",
+    "version": "1",
+    "difficulty": "supported",
+    "format": "stories",
+    "reason": "Можно читать по одному делу. Сюжет помогает, но описания, идиомы и старые слова потребуют опоры.",
+    "chapter": 2,
+    "paragraph": "ch-3-p-1",
+    "sample": "I had called upon my friend, Mr. Sherlock Holmes, one day in the autumn of last year and found him in deep conversation with a very stout, florid-faced, elderly gentleman with fiery red hair.",
+    "wordCount": 104490
+  },
+  {
+    "bookId": "pg-3289",
+    "version": "1",
+    "difficulty": "supported",
+    "format": "continuous",
+    "reason": "Диалог помогает следить за сценой; встречаются редкие прилагательные и викторианская речь.",
+    "chapter": 1,
+    "paragraph": "ch-2-p-3",
+    "sample": "I believe that I am one of the most long-suffering of mortals; but I’ll admit that I was annoyed at the sardonic interruption.",
+    "wordCount": 57955
+  }
+]
