@@ -2,7 +2,7 @@ import 'fake-indexeddb/auto';
 import Dexie from 'dexie';
 import { afterEach, expect, it } from 'vitest';
 import { LocalDatabase, savePosition, toggleBookmark } from './db';
-import { pickPhrase, pickWord, savePhrase } from './reader-phrases';
+import { pickPhrase, pickWord, savePhrase, findPhrases, phraseLearningStatus, setPhraseLearningStatus } from './reader-phrases';
 
 const stores: LocalDatabase[] = [];
 function store(scope: 'guest' | `account:${string}` = 'guest') {
@@ -85,4 +85,35 @@ it('only returns to a phrase in the matching book, edition and exact paragraph',
  for (const changed of [{ bookId: 'other' }, { version: '2' }, { chapter: 1 }, { paragraph: 'missing' }, { context: 'Different bank.' }, { text: 'wrong' }]) {
   expect(phraseMatchesContent({ ...row, ...changed }, content)).toBe(false);
  }
+});
+
+it('keeps old entries neutral and filters learning status together with search', async () => {
+ const db = store();
+ const first = await savePhrase({ ...pickWord('A river bank.', 8, 'p')!, bookId: 'book', version: '1', chapter: 0 }, db);
+ const second = await savePhrase({ ...pickWord('A bright day.', 2, 'q')!, bookId: 'book', version: '1', chapter: 0 }, db);
+ expect(phraseLearningStatus(first)).toBe('saved');
+ await setPhraseLearningStatus(first.id, 'learning', db);
+ const rows = await db.phrases.toArray();
+ expect(findPhrases(rows, 'BANK', [], 'learning').map(row => row.id)).toEqual([first.id]);
+ expect(findPhrases(rows, 'day', [], 'learning')).toEqual([]);
+ expect(findPhrases(rows, '', [], 'saved').map(row => row.id)).toEqual([second.id]);
+ expect(findPhrases(rows, '', [], 'known')).toEqual([]);
+});
+
+it('persists status without overwriting context, scopes, or later saves and never resurrects deleted words', async () => {
+ const guest = store(); const account = store('account:a');
+ const value = { ...pickWord('A river bank.', 8, 'p')!, bookId: 'book', version: '1', chapter: 0 };
+ const row = await savePhrase(value, guest);
+ await savePhrase(value, account);
+ await setPhraseLearningStatus(row.id, 'known', guest);
+ expect(await savePhrase(value, guest)).toEqual({ ...row, learningStatus: 'known' });
+ guest.close(); await guest.open();
+ expect(await guest.phrases.get(row.id)).toEqual({ ...row, learningStatus: 'known' });
+ expect(phraseLearningStatus((await account.phrases.get(row.id))!)).toBe('saved');
+ await setPhraseLearningStatus(row.id, 'saved', guest);
+ expect(phraseLearningStatus((await guest.phrases.get(row.id))!)).toBe('saved');
+ expect(await guest.outbox.count()).toBe(0);
+ await guest.phrases.delete(row.id);
+ await expect(setPhraseLearningStatus(row.id, 'learning', guest)).rejects.toThrow('удалена');
+ expect(await guest.phrases.count()).toBe(0);
 });

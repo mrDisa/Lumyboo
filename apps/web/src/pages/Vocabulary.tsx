@@ -4,7 +4,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { useAccount } from '../lib/auth';
 import { accountDatabase } from '../lib/account-reading';
 import { db, type LocalDatabase } from '../lib/db';
-import { findPhrases, type SavedPhrase } from '../lib/reader-phrases';
+import { findPhrases, phraseLearningStatus, setPhraseLearningStatus, type PhraseLearningStatus, type SavedPhrase } from '../lib/reader-phrases';
 import { staticHost } from '../lib/hosting';
 import { books } from './Library';
 import styles from './Reader.module.css';
@@ -22,9 +22,16 @@ function VocabularyList({ store }: { store: LocalDatabase }) {
   catch { return { rows: [], error: true }; }
  }, [store]);
  const [query, setQuery] = useState('');
+ const [filter, setFilter] = useState<'all' | PhraseLearningStatus>('all');
  const [removed, setRemoved] = useState<SavedPhrase | null>(null);
  const [error, setError] = useState('');
  const [busy, setBusy] = useState(false);
+ async function changeStatus(row: SavedPhrase, status: PhraseLearningStatus) {
+  setBusy(true); setError('');
+  try { await setPhraseLearningStatus(row.id, status, store); }
+  catch { setError('Не удалось изменить статус. Возможно, запись уже удалена. Попробуй ещё раз.'); }
+  finally { setBusy(false); }
+ }
  async function remove(row: SavedPhrase) {
   setBusy(true); setError('');
   try { await store.phrases.delete(row.id); setRemoved(row); }
@@ -38,10 +45,10 @@ function VocabularyList({ store }: { store: LocalDatabase }) {
   catch { setError('Не удалось восстановить запись. Попробуй ещё раз.'); }
   finally { setBusy(false); }
  }
- const rows = findPhrases(data?.rows ?? [], query, books);
- return <div className={styles.phrases}><label className="field-label section" htmlFor="vocabulary-search">Найти слово, перевод или книгу</label><input id="vocabulary-search" type="search" value={query} onChange={e => setQuery(e.target.value)} />{query && <button className="text-button" onClick={() => setQuery('')}>Очистить поиск</button>}{error && <p role="alert">{error}</p>}{removed && <p role="status">Удалено: {removed.text}. <button className="text-button" disabled={busy} onClick={() => void undo()}>Отменить удаление</button></p>}{!data ? <p role="status">Загружаем словарь…</p> : data.error ? <p role="alert">Не удалось открыть словарь. Открой эту страницу ещё раз.</p> : !data.rows.length ? <p className="description section">Пока нет сохранённых слов и фраз. Нажми слово или выдели фразу при чтении английской книги.</p> : <><p className="description section" role="status">Найдено: {rows.length} из {data.rows.length}</p>{!rows.length && <p className="description">Попробуй другое слово, перевод или название книги.</p>}<ul className={styles.bookmarkList}>{rows.map(row => {
+ const rows = findPhrases(data?.rows ?? [], query, books, filter);
+ return <div className={styles.phrases}><label className="field-label section" htmlFor="vocabulary-search">Найти слово, перевод или книгу</label><input id="vocabulary-search" type="search" value={query} onChange={e => setQuery(e.target.value)} /><div className={styles.vocabularyFilters} role="group" aria-label="Статус слов">{([['all', 'Все'], ['saved', 'Сохранённые'], ['learning', 'Хочу учить'], ['known', 'Знаю']] as const).map(([value, label]) => <button key={value} className="secondary" aria-pressed={filter === value} onClick={() => setFilter(value)}>{label} · {(data?.rows ?? []).filter(row => value === 'all' || phraseLearningStatus(row) === value).length}</button>)}</div>{query && <button className="text-button" onClick={() => setQuery('')}>Очистить поиск</button>}{error && <p role="alert">{error}</p>}{removed && <p role="status">Удалено: {removed.text}. <button className="text-button" disabled={busy} onClick={() => void undo()}>Отменить удаление</button></p>}{!data ? <p role="status">Загружаем словарь…</p> : data.error ? <p role="alert">Не удалось открыть словарь. Открой эту страницу ещё раз.</p> : !data.rows.length ? <p className="description section">Пока нет сохранённых слов и фраз. Нажми слово или выдели фразу при чтении английской книги.</p> : <><p className="description section" role="status">Найдено: {rows.length} из {data.rows.length}</p>{!rows.length && <p className="description">Попробуй другой статус, слово, перевод или название книги.</p>}<ul className={styles.bookmarkList}>{rows.map(row => {
  const book = books.find(book => book.id === row.bookId);
  const available = book?.version === row.version;
- return <li key={row.id} className={styles.bookmarkCard}><div className={styles.bookmarkOpen}><b lang="en">{row.text}</b>{row.translated && <span>{row.translated.translation}</span>}<p className={styles.bookmarkExcerpt} lang="en">{row.context}</p><small>{book?.title ?? 'Книга вне каталога'} · Глава {row.chapter + 1}</small>{available ? <Link className="text-button" to={store.scope === 'guest' ? '/read/$bookId' : '/account/read/$bookId'} params={{ bookId: row.bookId }} search={{ phrase: row.id }}>Вернуться к месту</Link> : <small>Это издание сейчас недоступно. Запись сохранена.</small>}<button className="text-button" disabled={busy} onClick={() => void remove(row)}>Удалить «{row.text}»</button></div></li>;
+ return <li key={row.id} className={styles.bookmarkCard}><div className={styles.bookmarkOpen}><b lang="en">{row.text}</b>{row.translated && <span>{row.translated.translation}</span>}<p className={styles.bookmarkExcerpt} lang="en">{row.context}</p><small>{book?.title ?? 'Книга вне каталога'} · Глава {row.chapter + 1}</small>{available ? <Link className="text-button" to={store.scope === 'guest' ? '/read/$bookId' : '/account/read/$bookId'} params={{ bookId: row.bookId }} search={{ phrase: row.id }}>Вернуться к месту</Link> : <small>Это издание сейчас недоступно. Запись сохранена.</small>}<label className={styles.vocabularyStatus}>Статус «{row.text}»<select value={phraseLearningStatus(row)} disabled={busy} onChange={event => void changeStatus(row, event.target.value as PhraseLearningStatus)}><option value="saved">Сохранено</option><option value="learning">Хочу учить</option><option value="known">Знаю</option></select></label><button className="text-button" disabled={busy} onClick={() => void remove(row)}>Удалить «{row.text}»</button></div></li>;
  })}</ul></>}</div>;
 }

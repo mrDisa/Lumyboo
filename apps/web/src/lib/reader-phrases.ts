@@ -3,9 +3,11 @@ import type { LocalDatabase } from './db';
 import { isPhraseTranslation, type PhraseTranslation } from './translation';
 
 export interface TextPick { paragraph: string; start: number; end: number; text: string; context: string }
+export type PhraseLearningStatus = 'saved' | 'learning' | 'known';
 export interface SavedPhrase extends TextPick {
  id: string; bookId: string; version: string; chapter: number; createdAt: string;
  translated?: PhraseTranslation;
+ learningStatus?: PhraseLearningStatus;
 }
 // Keep offsets in UTF-16, the same units as DOM Range and string.slice.
 const wordPattern = /[A-Za-z]+(?:['’\-‐‑][A-Za-z]+)*/g;
@@ -55,9 +57,19 @@ export async function savePhraseTranslation(value: Omit<SavedPhrase, 'id' | 'cre
  });
 }
 
-export function findPhrases(rows: SavedPhrase[], query: string, books: Pick<Book, 'id' | 'title' | 'author'>[]) {
+// Missing status keeps older entries in the neutral saved collection.
+export function phraseLearningStatus(row: SavedPhrase): PhraseLearningStatus {
+ return row.learningStatus === 'learning' || row.learningStatus === 'known' ? row.learningStatus : 'saved';
+}
+export async function setPhraseLearningStatus(id: string, status: PhraseLearningStatus, store: LocalDatabase) {
+ if (!['saved', 'learning', 'known'].includes(status)) throw new Error('Неизвестный статус слова.');
+ const count = await store.phrases.update(id, { learningStatus: status });
+ if (!count) throw new Error('Запись уже удалена. Обнови словарь.');
+}
+export function findPhrases(rows: SavedPhrase[], query: string, books: Pick<Book, 'id' | 'title' | 'author'>[], status: 'all' | PhraseLearningStatus = 'all') {
  const needle = query.trim().toLocaleLowerCase();
  return rows.filter(row => {
+  if (status !== 'all' && phraseLearningStatus(row) !== status) return false;
   const book = books.find(book => book.id === row.bookId);
   return [row.text, row.context, row.translated?.translation, book?.title, book?.author].some(value => value?.toLocaleLowerCase().includes(needle));
  }).sort((a, b) => b.createdAt.localeCompare(a.createdAt) || a.id.localeCompare(b.id));
