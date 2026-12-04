@@ -1,0 +1,15 @@
+# Reading level and book matching
+
+Lumyboo estimates reading readiness for choosing books. It does not measure a general English qualification. The CEFR distinguishes reading, listening, spoken interaction/production and writing: [Council of Europe self-assessment grid](https://www.coe.int/en/web/common-european-framework-reference-languages/table-2-cefr-3.3-common-reference-levels-self-assessment-grid).
+
+`reading-v2` contains 30 original editorial items, six per intended difficulty A1/A2/B1/B2/C1. Each block contains two vocabulary, two grammar and two reading-comprehension items. Four alternatives plus “I don't know” are available. Self-assessment is recorded separately and never increases the test result.
+
+The initial conservative matching rule requires at least five correct answers in every block up to the suggested level. Later successes do not compensate for an earlier failed block. If later blocks pass despite a foundation gap, the UI says the level needs clarification rather than assigning a confident label. Below the first threshold is a pre-A1 starting suggestion; all blocks passed reaches the test ceiling C1, never C2. Scores by domain and block remain visible.
+
+These editorial items and thresholds have **not** been calibrated against external assessments or a representative learner sample. More questions alone do not establish accuracy. Before claiming validated CEFR accuracy, collect consented pilot results across levels, compare against independent assessments, examine item difficulty/discrimination and ambiguous distractors, then revise and version the bank and thresholds. Repeated exposure to answer explanations also limits retest validity. No confidence percentage is generated.
+
+Book ranges in `reading-guides.json` are editorial reading-difficulty estimates tied to exact editions and samples. Holmes originals start at B2, Austen/Chesterton and abstract James at C1. These are not official CEFR classifications or graded readers. Difficulty is ranked ahead of interests/length; above-level suggestions are explicitly marked. The present catalogue has no suitable A1–B1 graded books and must state that gap instead of presenting classics as a match.
+
+`reading-v1` six-item results remain available with their original explanations; no CEFR level is inferred from them. Dexie v12 adds owner-specific assessment drafts. Completed result replacement and draft deletion are one transaction. Profiles/drafts remain local and separate for guest and each account; they are not added to the account outbox.
+
+Validation: `npm run test -w apps/web -- src/lib/reading-placement.test.ts src/lib/data-upgrade.test.ts src/pages/Library.test.tsx` plus browser onboarding → saved draft/reload → result → profile/catalog → book/reader, including narrow-screen inspection. Unit checks verify scoring boundaries, mixed evidence, version compatibility, matching priority, scope isolation and transaction rollback. These tests verify software behavior, not psychometric validity.

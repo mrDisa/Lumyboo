@@ -8,7 +8,7 @@ const databases:LocalDatabase[]=[];
 const legacySchema={settings:'id',positions:'bookId',bookmarks:'id, bookId',shelf:'bookId',downloads:'bookId',sessions:'id, day, bookId',positionHistory:'id, bookId, [bookId+version]',outbox:'id, sequence, [entity+state]',metadata:'id',positionChoices:'bookId',bookmarkChoices:'id',coverage:'[bookId+version+paragraph], [bookId+version]',dailyGoals:'id',guestTimeImports:'id',phrases:'id, bookId, [bookId+version]'};
 afterEach(async()=>{for(const db of databases)await db.delete();databases.length=0;});
 for(const version of [9,10])for(const scope of ['guest','account:aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'] as OperationScope[]){
- it(`preserves every legacy table upgrading v${version} to v11 in ${scope}`,async()=>{
+ it(`preserves every legacy table upgrading v${version} to v12 in ${scope}`,async()=>{
   const name=`upgrade-${version}-${scope}`;const old=new Dexie(name);
   old.version(version).stores(version===9?legacySchema:{...legacySchema,reviewSessions:'id',reviewAnswers:'id, phraseId, reviewedAt'});
   const position={bookId:'book',version:'1',chapter:2,paragraph:'p',offset:.35,updatedAt:'2026-12-01T10:00:00Z'};
@@ -21,7 +21,7 @@ for(const version of [9,10])for(const scope of ['guest','account:aaaaaaaa-aaaa-4
   for(const [table,rows]of Object.entries(snapshots))await old.table(table).bulkPut(rows);
   old.close();const db=new LocalDatabase(name,scope);databases.push(db);await db.open();
   for(const [table,rows]of Object.entries(snapshots))expect(await db.table(table).toArray(),table).toEqual(rows);
-  expect(db.verno).toBe(11);expect(await db.readingProfiles.count()).toBe(0);
+  expect(db.verno).toBe(12);expect(await db.readingProfiles.count()).toBe(0);
   const session=await startReview(db);await actOnReview(db,session.sessionId,session.cursor,'reveal');await actOnReview(db,session.sessionId,session.cursor,'remember');
   const profile=await saveReadingProfile(questions.map(q=>q.correct),'','any',db);
   const state={phrase:await db.phrases.get('word'),session:await db.reviewSessions.get('active'),answers:await db.reviewAnswers.toArray()};

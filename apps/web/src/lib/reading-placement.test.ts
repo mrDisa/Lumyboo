@@ -10,15 +10,22 @@ const books = catalog as Book[];
 const stores: LocalDatabase[] = [];
 function store(scope: 'guest' | `account:${string}` = 'guest') { const db = new LocalDatabase(`placement-${stores.length}`, scope); stores.push(db); return db; }
 afterEach(async () => { vi.restoreAllMocks(); for (const db of stores) await db.delete(); stores.length = 0; });
-it('derives an orientation from complete answers and requires the harder reading evidence', () => {
- expect(assessReading(questions.map(q => q.correct))).toEqual({ score: 6, band: 'independent' });
- expect(assessReading([-1,-1,-1,-1,-1,-1])).toEqual({ score: 0, band: 'start' });
- expect(assessReading([1,2,0,-1,-1,-1])).toEqual({ score: 3, band: 'supported' });
- expect(assessReading([1,2,0,2,0,0])).toEqual({ score: 5, band: 'supported' });
- for (const invalid of [[], [0,0,0,0,0], [1,2,0,2,1,3], [1,2,0,2,1,NaN]]) expect(() => assessReading(invalid)).toThrow();
+it('uses evidence across levels and skills without letting difficult guesses hide foundation gaps', () => {
+ const all = questions.map(q=>q.correct);
+ expect(questions).toHaveLength(30);
+ expect(assessReading(all)).toMatchObject({score:30,level:'C1',band:'independent',uneven:false});
+ expect(assessReading(all.map(()=>-1))).toMatchObject({score:0,level:'pre-A1',band:'start'});
+ for (const [level,count] of [['A1',6],['A2',12],['B1',18],['B2',24]] as const) {
+  expect(assessReading(all.map((answer,i)=>i<count?answer:-1)).level).toBe(level);
+ }
+ const uneven = [...all]; uneven[0]=-1;uneven[1]=-1;
+ expect(assessReading(uneven)).toMatchObject({score:28,level:'pre-A1',uneven:true});
+ const near = all.map((answer,i)=>i<12?answer:-1); near[0]=-1;near[6]=-1;
+ expect(assessReading(near).level).toBe('A2');
+ for (const invalid of [[],all.slice(1),all.map((answer,i)=>i===0?4:answer),all.map((answer,i)=>i===0?NaN:answer)]) expect(()=>assessReading(invalid)).toThrow();
 });
 it('uses result, interests and format and excludes unavailable or changed editions', () => {
- const base = { band: 'supported' as const, genre: '', format: 'any' as const };
+ const base = { version: 'reading-v1' as const, band: 'supported' as const, genre: '', format: 'any' as const };
  expect(recommendReading(books, base)[0].guide.difficulty).toBe('supported');
  expect(recommendReading(books, {...base, band:'independent'})[0].guide.difficulty).toBe('independent');
  expect(recommendReading(books, {...base, band:'independent', genre:'Философия'})[0].book.id).toBe('pg-621');
@@ -48,7 +55,7 @@ it('persists version, date, answers and preferences per owner without enqueueing
  const result = await saveReadingProfile(answers,'Детектив','stories',a);
  a.close(); await a.open();
  expect(await a.readingProfiles.get('reading')).toEqual(result);
- expect(result).toMatchObject({version:'reading-v1',score:6,band:'independent',genre:'Детектив',format:'stories',answers});
+ expect(result).toMatchObject({version:'reading-v2',score:30,level:'C1',band:'independent',genre:'Детектив',format:'stories',answers});
  expect(Number.isFinite(Date.parse(result.completedAt))).toBe(true);
  expect(await guest.readingProfiles.count()).toBe(0); expect(await b.readingProfiles.count()).toBe(0);
  expect(await a.outbox.count()).toBe(0);
@@ -57,7 +64,7 @@ it('preserves the prior result on invalid submission or failed storage', async (
  const db = store(); const old = await saveReadingProfile(questions.map(q=>q.correct),'','any',db);
  await expect(saveReadingProfile([],'','any',db)).rejects.toThrow();
  vi.spyOn(db.readingProfiles,'put').mockRejectedValue(new Error('disk failure'));
- await expect(saveReadingProfile([-1,-1,-1,-1,-1,-1],'','any',db)).rejects.toThrow();
+ await expect(saveReadingProfile(questions.map(()=>-1),'','any',db)).rejects.toThrow();
  expect(await db.readingProfiles.get('reading')).toEqual(old);
 });
 it('adds the assessment store without changing vocabulary or the active review session', async () => {
@@ -69,4 +76,49 @@ it('adds the assessment store without changing vocabulary or the active review s
  await db.open();
  expect(await db.phrases.get('word')).toEqual(phrase); expect(await db.reviewSessions.get('active')).toEqual(session);
  expect(await db.positions.get('book')).toMatchObject({chapter:2}); expect(await db.readingProfiles.count()).toBe(0);
+});
+
+it('prioritizes level over interests, and labels harder originals instead of calling them a match', () => {
+ const base = { version:'reading-v2' as const, level:'B2' as const, band:'independent' as const, genre:'Философия',format:'continuous' as const,length:'longer' as const };
+ const result = recommendReading(books,base);
+ expect(result.every(row=>!row.tooHard && row.guide.minLevel==='B2')).toBe(true);
+ expect(recommendReading(books,{...base,level:'A1'}).every(row=>row.tooHard)).toBe(true);
+ expect(recommendReading(books,{...base,level:'C1'})[0].book.id).toBe('pg-621');
+});
+it('has balanced, complete evidence at each target level and never awards C2', () => {
+ for (const level of ['A1','A2','B1','B2','C1']) {
+  const block = questions.filter(q=>q.level===level);
+  expect(block).toHaveLength(6);
+  for(const skill of ['Лексика','Грамматика','Понимание текста']) expect(block.filter(q=>q.skill===skill)).toHaveLength(2);
+  for(const question of block) { expect(question.options).toHaveLength(4);expect(new Set(question.options).size).toBe(4); expect(question.correct).toBeGreaterThanOrEqual(0);expect(question.correct).toBeLessThan(4);expect(question.explanation.length).toBeGreaterThan(15); }
+ }
+ expect(assessReading(questions.map(q=>q.correct)).level).toBe('C1');
+});
+it('resumes owner-specific drafts and atomically finishes without losing the previous result on failure', async () => {
+ const { saveReadingDraft, placementVersion } = await import('./reading-placement');
+ const a=store('account:a'), b=store('account:b');
+ const old=await saveReadingProfile(questions.map(()=>-1),'','any',a);
+ const draft={ id:'active' as const,version:placementVersion,answers:questions.map(q=>q.correct),step:30,selfLevel:'B2' as const,genre:'',format:'any' as const,length:'any' as const };
+ await saveReadingDraft(draft,a);a.close();await a.open();
+ expect(await a.readingDrafts.get('active')).toEqual(draft);expect(await b.readingDrafts.count()).toBe(0);
+ const fail=()=>{throw new Error('disk failure');};a.readingDrafts.hook('deleting',fail);
+ await expect(saveReadingProfile(draft.answers,'','any',a,'any','B2')).rejects.toThrow('disk failure');
+ a.readingDrafts.hook('deleting').unsubscribe(fail);
+ expect(await a.readingProfiles.get('reading')).toEqual(old);expect(await a.readingDrafts.get('active')).toEqual(draft);
+ const result=await saveReadingProfile(draft.answers,'','any',a,'any','B2');
+ expect(result).toMatchObject({level:'C1',selfLevel:'B2'});expect(await a.readingDrafts.count()).toBe(0);expect(await a.outbox.count()).toBe(0);
+});
+it('preserves v11 results without inventing a CEFR level during upgrade', async () => {
+ const { profileLabel, profileLevel }=await import('./reading-placement');
+ const db=store();const old=new Dexie(db.name);
+ old.version(11).stores({readingProfiles:'id',positions:'bookId',phrases:'id'});
+ const previous={id:'reading' as const,version:'reading-v1' as const,completedAt:'2026-12-01T10:00:00Z',answers:[1,2,0,2,1,0],score:6,band:'independent' as const,genre:'',format:'any' as const};
+ await old.table('readingProfiles').put(previous);await old.table('positions').put({bookId:'book',chapter:2});old.close();await db.open();
+ expect(await db.readingProfiles.get('reading')).toEqual(previous);expect(profileLevel(previous)).toBeUndefined();expect(profileLabel(previous)).toBe('Прежняя короткая оценка');expect(await db.readingDrafts.count()).toBe(0);expect(await db.positions.get('book')).toMatchObject({chapter:2});
+});
+
+it('shows a single book level without a repeated range and respects edition changes', async()=>{
+ const { bookLevelLabel }=await import('./reading-placement');
+ const book=books.find(book=>book.id==='pg-1342')!;
+ expect(bookLevelLabel(book)).toBe('C1');expect(bookLevelLabel({...book,version:'changed'})).toBeUndefined();
 });

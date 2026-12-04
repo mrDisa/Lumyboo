@@ -89,3 +89,24 @@ it('links language editions by their own IDs without carrying over another editi
  expect(markup).toContain('Английский · оригинал');
  expect(markup).not.toContain('Гостевое место на устройстве');
 });
+
+it('only displays reading levels from the current owner, never a retained guest or other account result', async () => {
+ const { ReadingRecommendations } = await import('../components/ReadingRecommendations');
+ const { questions } = await import('../lib/reading-placement');
+ const profile = { id:'reading',version:'reading-v2',level:'B2',answers:questions.map(q=>q.correct),score:24,band:'independent',completedAt:'2026-12-04T10:00:00Z',genre:'',format:'any' };
+ state.account.session = {user:{id:owner}};
+ for(const scope of ['guest',`account:${other}`]) {
+  state.snapshot={scope,profile};
+  expect(renderToStaticMarkup(<ReadingRecommendations books={books}/>)).not.toContain('B2 · чтение, предварительно');
+ }
+ state.snapshot={scope:`account:${owner}`,profile};
+ expect(renderToStaticMarkup(<ReadingRecommendations books={books}/>)).toContain('B2 · чтение, предварительно');
+ state.account.checking=true;
+ expect(renderToStaticMarkup(<ReadingRecommendations books={books}/>)).not.toContain('B2 · чтение, предварительно');
+});
+it('starts an account without a position on a recommended book rather than the guest choice', async()=>{
+ const {questions}=await import('../lib/reading-placement');
+ state.account.session={user:{id:owner}};
+ state.snapshot={scope:`account:${owner}`,profile:{id:'reading',version:'reading-v2',level:'B2',answers:questions.map(q=>q.correct),score:24,band:'independent',completedAt:'2026-12-04T10:00:00Z',genre:'',format:'any'}};
+ expect(renderToStaticMarkup(<Home/>)).toContain('href="/account/read/pg-1661"');
+});

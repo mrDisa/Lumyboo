@@ -1,3 +1,4 @@
+import { ReadingRecommendations } from '../components/ReadingRecommendations';
 import { staticHost } from '../lib/hosting';
 import { Link, useNavigate } from '@tanstack/react-router';
 import { useLiveQuery } from 'dexie-react-hooks';
@@ -46,9 +47,9 @@ export function Profile() {
   const hasAccount = !!(account.session || account.localAccount);
   const data = useLiveQuery(async () => ({ shelf: await db.shelf.toArray() }));
   const guestShelf = <><div className="section-head section"><h3>{hasAccount ? 'Гостевая полка' : 'Моя полка'}</h3><Link to="/catalog" className="text-button">В каталог ↗</Link></div><div className="book-grid">{books.filter(b => data?.shelf.some(s => s.bookId === b.id)).map(b => <BookCard key={b.id} book={b} />)}</div>{!data?.shelf.length && <Empty>Сохрани первую книгу из каталога.</Empty>}</>;
-  return <><header className="profile-identity"><div className="profile-avatar"><Sculpture /></div><div><span className="eyebrow">Твоё пространство</span><h1>{settings.name || 'Мой профиль'}</h1><p>{hasAccount ? 'Английский через чтение' : 'Сохранено на этом устройстве'}</p></div></header>{!staticHost && <AccountPanel />}
+  return <><header className="profile-identity"><div className="profile-avatar"><Sculpture /></div><div><span className="eyebrow">Твоё пространство</span><h1>{settings.name || 'Мой профиль'}</h1><p>{hasAccount ? 'Английский через чтение' : 'Сохранено на этом устройстве'}</p></div></header>{!staticHost && <AccountPanel />}<ReadingRecommendations books={books} />
    {hasAccount ? <div className="profile-sections section"><ProfileSection title="Гостевое чтение" description="Отдельные минуты, цель и полка устройства" icon="profile"><GuestReadingTime />{guestShelf}</ProfileSection></div> : !account.checking && <><GuestReadingTime />{guestShelf}</>}
-   <nav className="profile-links section" aria-label="Книги и настройки"><Link to="/reading-level" className="app-list-row"><Icon name="books" /><span>Мой ориентир в чтении<small>Оценка и подбор книг</small></span><Icon name="chevron" /></Link><Link to="/vocabulary" className="app-list-row"><Icon name="book" /><span>Мой словарь<small>Слова и фразы из всех книг</small></span><Icon name="chevron" /></Link><Link to="/downloads" className="app-list-row"><Icon name="download" /><span>Скачанные книги<small>Твоя библиотека на устройстве</small></span><Icon name="chevron" /></Link><Link to="/settings" className="app-list-row"><Icon name="settings" /><span>Настройки<small>Оформление и личные данные</small></span><Icon name="chevron" /></Link></nav></>;
+   <nav className="profile-links section" aria-label="Книги и настройки"><Link to="/reading-level" className="app-list-row"><Icon name="books" /><span>Мой уровень чтения<small>Оценка и подбор книг</small></span><Icon name="chevron" /></Link><Link to="/vocabulary" className="app-list-row"><Icon name="book" /><span>Мой словарь<small>Слова и фразы из всех книг</small></span><Icon name="chevron" /></Link><Link to="/downloads" className="app-list-row"><Icon name="download" /><span>Скачанные книги<small>Твоя библиотека на устройстве</small></span><Icon name="chevron" /></Link><Link to="/settings" className="app-list-row"><Icon name="settings" /><span>Настройки<small>Оформление и личные данные</small></span><Icon name="chevron" /></Link></nav></>;
 
 }
 export { Challenges as Together } from '../components/Challenges';
@@ -67,10 +68,10 @@ export function Onboarding() {
     <h1 className="section">Читай истории.<br /><em>Открывай английский.</em></h1>
     <p>Английские книги в оригинале. Начни с нескольких страниц и возвращайся к чтению каждый день.</p>
     <ul className={entry.features}>
-      <li><Icon name="books" /><div><strong>Выбери историю</strong><span>Английскую классику можно открыть без регистрации.</span></div></li>
-      <li><Icon name="bookmark" /><div><strong>Остановись на своей строке</strong><span>Место и закладки сохраняются на устройстве.</span></div></li>
-      <li><Icon name="arrow" /><div><strong>Возьми книгу с собой</strong><span>Скачай текст заранее для чтения без сети.</span></div></li>
+      <li><Icon name="books" /><div><strong>Узнай свой уровень</strong><span>30 заданий на лексику, грамматику и понимание текста.</span></div></li>
+      <li><Icon name="bookmark" /><div><strong>Получи подбор книг</strong><span>Уровень чтения и интересы помогут выбрать посильный текст.</span></div></li>
+      <li><Icon name="arrow" /><div><strong>Начни читать</strong><span>Открой образец, выбери историю и продолжай с сохранённого места.</span></div></li>
     </ul>
-    <div className="onboard-actions"><button className="primary" disabled={busy} aria-busy={busy} onClick={() => void finish()}>{busy ? 'Открываем каталог…' : 'Выбрать книгу на английском'}<Icon name="arrow" /></button><Link className="secondary section" to="/reading-level">Оценить чтение и подобрать книгу</Link><p className="reader-note section">Без регистрации. Бесплатно.</p></div>
+    <div className="onboard-actions"><Link className="primary" to="/reading-level">Определить уровень и подобрать книгу<Icon name="arrow" /></Link><p className="reader-note section">10–15 минут · можно продолжить позже</p><button className="secondary section" disabled={busy} aria-busy={busy} onClick={() => void finish()}>{busy ? 'Открываем каталог…' : 'Пропустить и открыть каталог'}<Icon name="arrow" /></button><p className="reader-note section">Без регистрации. Бесплатно.</p></div>
   </div>;
 }
