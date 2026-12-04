@@ -1,6 +1,5 @@
 import type { LocalDatabase } from './db';
-import { phraseLearningStatus, type SavedPhrase } from './reader-phrases';
-import { isPhraseTranslation } from './translation';
+import { phraseLearningStatus, isSavedTranslation, type SavedPhrase } from './reader-phrases';
 import { randomId } from './random-id';
 
 export const reviewVersion = 'ladder-v1' as const;
@@ -17,7 +16,7 @@ export interface ReviewAnswer {
  before?: PhraseReviewState; after: PhraseReviewState;
 }
 export function canReview(row: SavedPhrase) {
- return phraseLearningStatus(row) === 'learning' && isPhraseTranslation(row.translated) && row.translated.text === row.text;
+ return phraseLearningStatus(row) === 'learning' && isSavedTranslation(row.translated) && row.translated.text === row.text;
 }
 export function nextReview(previous: PhraseReviewState | undefined, rating: ReviewAnswer['rating'], now: number): PhraseReviewState {
  const level = rating === 'again' ? 0 : Math.min((previous?.level ?? 0) + 1, intervals.length);

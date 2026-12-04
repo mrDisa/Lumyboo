@@ -117,3 +117,33 @@ it('persists status without overwriting context, scopes, or later saves and neve
  await expect(setPhraseLearningStatus(row.id, 'learning', guest)).rejects.toThrow('удалена');
  expect(await guest.phrases.count()).toBe(0);
 });
+
+it('keeps a personal translation through reload and review without merging meanings or writing another scope', async () => {
+ const { saveManualTranslation } = await import('./reader-phrases');
+ const { reviewAvailability, actOnReview, startReview } = await import('./vocabulary-review');
+ const guest = store(); const account = store('account:a');
+ const value = { ...pickWord('A river bank.', 8, 'p')!, bookId: 'book', version: '1', chapter: 0 };
+ const row = await savePhrase(value, guest);
+ const other = await savePhrase({ ...value, paragraph: 'q' }, guest);
+ await savePhrase(value, account);
+ await setPhraseLearningStatus(row.id, 'learning', guest);
+ await saveManualTranslation(row.id, '  берег  ', guest);
+ guest.close(); await guest.open();
+ expect(await guest.phrases.get(row.id)).toMatchObject({ ...row, learningStatus: 'learning', translated: { translation: 'берег', provider: 'manual-v1', sentence: row.context } });
+ expect((await guest.phrases.get(other.id))!.translated).toBeUndefined();
+ expect((await account.phrases.get(row.id))!.translated).toBeUndefined();
+ expect((await reviewAvailability(guest)).queue).toEqual([{ phraseId: row.id, retry: false }]);
+ const session = await startReview(guest);
+ await actOnReview(guest, session.sessionId, 0, 'reveal');
+ await actOnReview(guest, session.sessionId, 0, 'remember');
+ const reviewed = (await guest.phrases.get(row.id))!;
+ await saveManualTranslation(row.id, 'побережье', guest);
+ expect((await guest.phrases.get(row.id))!.review).toEqual(reviewed.review);
+ expect(await guest.outbox.count()).toBe(0);
+ await expect(saveManualTranslation(row.id, '  ', guest)).rejects.toThrow();
+ await expect(saveManualTranslation(row.id, 'a'.repeat(4001), guest)).rejects.toThrow();
+ expect((await guest.phrases.get(row.id))!.translated!.translation).toBe('побережье');
+ await guest.phrases.delete(row.id);
+ await expect(saveManualTranslation(row.id, 'берег', guest)).rejects.toThrow('удалена');
+ expect(await guest.phrases.get(row.id)).toBeUndefined();
+});

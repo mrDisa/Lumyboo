@@ -4,7 +4,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { useAccount } from '../lib/auth';
 import { accountDatabase } from '../lib/account-reading';
 import { db, type LocalDatabase } from '../lib/db';
-import { findPhrases, phraseLearningStatus, setPhraseLearningStatus, type PhraseLearningStatus, type SavedPhrase } from '../lib/reader-phrases';
+import { findPhrases, phraseLearningStatus, setPhraseLearningStatus, saveManualTranslation, type PhraseLearningStatus, type SavedPhrase } from '../lib/reader-phrases';
 import { staticHost } from '../lib/hosting';
 import { books } from './Library';
 import { VocabularyReview } from './VocabularyReview';
@@ -50,6 +50,21 @@ function VocabularyList({ store }: { store: LocalDatabase }) {
  return <div className={styles.phrases}><label className="field-label section" htmlFor="vocabulary-search">Найти слово, перевод или книгу</label><input id="vocabulary-search" type="search" value={query} onChange={e => setQuery(e.target.value)} /><div className={styles.vocabularyFilters} role="group" aria-label="Статус слов">{([['all', 'Все'], ['saved', 'Сохранённые'], ['learning', 'Хочу учить'], ['known', 'Знаю']] as const).map(([value, label]) => <button key={value} className="secondary" aria-pressed={filter === value} onClick={() => setFilter(value)}>{label} · {(data?.rows ?? []).filter(row => value === 'all' || phraseLearningStatus(row) === value).length}</button>)}</div>{query && <button className="text-button" onClick={() => setQuery('')}>Очистить поиск</button>}{error && <p role="alert">{error}</p>}{removed && <p role="status">Удалено: {removed.text}. <button className="text-button" disabled={busy} onClick={() => void undo()}>Отменить удаление</button></p>}{!data ? <p role="status">Загружаем словарь…</p> : data.error ? <p role="alert">Не удалось открыть словарь. Открой эту страницу ещё раз.</p> : !data.rows.length ? <p className="description section">Пока нет сохранённых слов и фраз. Нажми слово или выдели фразу при чтении английской книги.</p> : <><p className="description section" role="status">Найдено: {rows.length} из {data.rows.length}</p>{!rows.length && <p className="description">Попробуй другой статус, слово, перевод или название книги.</p>}<ul className={styles.bookmarkList}>{rows.map(row => {
  const book = books.find(book => book.id === row.bookId);
  const available = book?.version === row.version;
- return <li key={row.id} className={styles.bookmarkCard}><div className={styles.bookmarkOpen}><b lang="en">{row.text}</b>{row.translated && <span>{row.translated.translation}</span>}<p className={styles.bookmarkExcerpt} lang="en">{row.context}</p><small>{book?.title ?? 'Книга вне каталога'} · Глава {row.chapter + 1}</small>{available ? <Link className="text-button" to={store.scope === 'guest' ? '/read/$bookId' : '/account/read/$bookId'} params={{ bookId: row.bookId }} search={{ phrase: row.id }}>Вернуться к месту</Link> : <small>Это издание сейчас недоступно. Запись сохранена.</small>}<label className={styles.vocabularyStatus}>Статус «{row.text}»<select value={phraseLearningStatus(row)} disabled={busy} onChange={event => void changeStatus(row, event.target.value as PhraseLearningStatus)}><option value="saved">Сохранено</option><option value="learning">Хочу учить</option><option value="known">Знаю</option></select></label><button className="text-button" disabled={busy} onClick={() => void remove(row)}>Удалить «{row.text}»</button></div></li>;
+ return <li key={row.id} className={styles.bookmarkCard}><div className={styles.bookmarkOpen}><b lang="en">{row.text}</b>{row.translated && <><span>{row.translated.translation}</span><small>{row.translated.provider === 'manual-v1' ? 'Твой перевод' : 'Машинный перевод · MyMemory'}</small></>}<p className={styles.bookmarkExcerpt} lang="en">{row.context}</p><small>{book?.title ?? 'Книга вне каталога'} · Глава {row.chapter + 1}</small>{available ? <Link className="text-button" to={store.scope === 'guest' ? '/read/$bookId' : '/account/read/$bookId'} params={{ bookId: row.bookId }} search={{ phrase: row.id }}>Вернуться к месту</Link> : <small>Это издание сейчас недоступно. Запись сохранена.</small>}<ManualTranslation key={row.id} row={row} store={store} /><label className={styles.vocabularyStatus}>Статус «{row.text}»<select value={phraseLearningStatus(row)} disabled={busy} onChange={event => void changeStatus(row, event.target.value as PhraseLearningStatus)}><option value="saved">Сохранено</option><option value="learning">Хочу учить</option><option value="known">Знаю</option></select></label><button className="text-button" disabled={busy} onClick={() => void remove(row)}>Удалить «{row.text}»</button></div></li>;
  })}</ul></>}</div>;
+}
+
+function ManualTranslation({ row, store }: { row: SavedPhrase; store: LocalDatabase }) {
+ const [editing, setEditing] = useState(false);
+ const [text, setText] = useState('');
+ const [busy, setBusy] = useState(false);
+ const [error, setError] = useState('');
+ const [done, setDone] = useState(false);
+ return <div>{editing ? <form onSubmit={async event => {
+  event.preventDefault(); if (busy) return;
+  setBusy(true); setError('');
+  try { await saveManualTranslation(row.id, text, store); setEditing(false); setDone(true); }
+  catch (error) { setError(error instanceof Error ? error.message : 'Не удалось сохранить перевод. Попробуй ещё раз.'); }
+  finally { setBusy(false); }
+ }}><label className={styles.vocabularyStatus}>Твой перевод «{row.text}»<textarea value={text} maxLength={4000} rows={3} required onChange={event => setText(event.target.value)} /></label><p className="description">Укажи значение в этом отрывке. Перевод сохранится на устройстве; для повторения выбери «Хочу учить».</p><button className="secondary" disabled={busy || !text.trim()} type="submit">{busy ? 'Сохраняем…' : 'Сохранить перевод'}</button> <button className="text-button" type="button" disabled={busy} onClick={() => { setEditing(false); setError(''); }}>Отмена</button>{error && <p role="alert">{error}</p>}</form> : <button className="text-button" onClick={() => { setText(row.translated?.translation ?? ''); setEditing(true); setDone(false); }}>{row.translated ? 'Изменить перевод' : 'Добавить свой перевод'}</button>}{done && <p role="status">Твой перевод сохранён.</p>}</div>;
 }

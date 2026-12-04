@@ -6,9 +6,25 @@ export interface TextPick { paragraph: string; start: number; end: number; text:
 export type PhraseLearningStatus = 'saved' | 'learning' | 'known';
 export interface SavedPhrase extends TextPick {
  id: string; bookId: string; version: string; chapter: number; createdAt: string;
- translated?: PhraseTranslation;
+ translated?: SavedTranslation;
  learningStatus?: PhraseLearningStatus;
  review?: import('./vocabulary-review').PhraseReviewState;
+}
+export type SavedTranslation = PhraseTranslation | { text: string; sentence: string; translation: string; sentenceTranslation: string; provider: 'manual-v1' };
+export function isSavedTranslation(value: unknown): value is SavedTranslation {
+ if (isPhraseTranslation(value)) return true;
+ if (!value || typeof value !== 'object') return false;
+ const row = value as Partial<SavedTranslation>;
+ return row.provider === 'manual-v1' && [row.text, row.translation].every(part => typeof part === 'string' && part.trim().length > 0 && part.length <= 4000) && typeof row.sentence === 'string' && row.sentence.trim().length > 0 && row.sentenceTranslation === '';
+}
+export async function saveManualTranslation(id: string, text: string, store: LocalDatabase) {
+ const translation = text.trim();
+ if (!translation || translation.length > 4000) throw new Error('Введи перевод до 4000 символов.');
+ return store.transaction('rw', store.phrases, async () => {
+  const row = await store.phrases.get(id);
+  if (!row) throw new Error('Запись уже удалена. Обнови словарь.');
+  await store.phrases.update(id, { translated: { text: row.text, sentence: row.context.replace(/\s+/g, ' '), translation, sentenceTranslation: '', provider: 'manual-v1' } });
+ });
 }
 // Keep offsets in UTF-16, the same units as DOM Range and string.slice.
 const wordPattern = /[A-Za-z]+(?:['’\-‐‑][A-Za-z]+)*/g;
@@ -46,8 +62,8 @@ export async function savePhrase(value: Omit<SavedPhrase, 'id' | 'createdAt'>, s
  });
 }
 
-export async function savePhraseTranslation(value: Omit<SavedPhrase, 'id' | 'createdAt' | 'translated'>, translated: PhraseTranslation, store: LocalDatabase, signal?: AbortSignal) {
- if (!isPhraseTranslation(translated) || translated.text !== value.text || !value.context.replace(/\s+/g,' ').includes(translated.sentence)) throw new Error('Перевод не соответствует выбранной фразе.');
+export async function savePhraseTranslation(value: Omit<SavedPhrase, 'id' | 'createdAt' | 'translated'>, translated: SavedTranslation, store: LocalDatabase, signal?: AbortSignal) {
+ if (!isSavedTranslation(translated) || translated.text !== value.text || !value.context.replace(/\s+/g,' ').includes(translated.sentence)) throw new Error('Перевод не соответствует выбранной фразе.');
  return store.transaction('rw', store.phrases, async () => {
   signal?.throwIfAborted();
   const original = await savePhrase(value,store);
