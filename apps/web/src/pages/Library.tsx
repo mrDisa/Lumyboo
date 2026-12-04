@@ -1,4 +1,3 @@
-import { ReadingRecommendationsContent } from '../components/ReadingRecommendations';
 import { useReadingProfile } from '../lib/use-reading-profile';
 import journey from './Journey.module.css';
 import { bookLevels, bookFitsLevel, profileLevel, recommendReading, bookGuide, bookLevelLabel } from '../lib/reading-placement';
@@ -13,13 +12,12 @@ import { type Book, downloadBook, removeDownload } from '../lib/books';
 import { catalogWorks, englishOriginals, editionsOf, editionLabel, languageName } from '../lib/book-editions';
 import { assetUrl, staticHost } from '../lib/hosting';
 import { useApp } from '../lib/context';
-import { Cover, Empty, Icon, Modal, Sculpture } from '../components/ui';
+import { Cover, Empty, Icon, Modal } from '../components/ui';
 import { TodayPlan } from '../components/TodayPlan';
 import { latestReadingPosition } from '../lib/today-plan';
-import { DailyGoalCard } from '../components/DailyGoal';
 import { BookCard } from '../components/BookCard';
 import styles from './Catalog.module.css';
-import entry from './Entry.module.css';
+import home from './Home.module.css';
 export const books = catalog as Book[];
 function useReadingEntry(bookId: string, latest = false, suggestedBookId?: string) {
   const account = useAccount();
@@ -59,20 +57,19 @@ export function Home() {
   if (reading.unavailable) return <><h1>Продолжим чтение?</h1><p>Не удалось проверить вход.</p><Link className="primary" to="/profile">Проверить вход</Link></>;
   if (!reading.ready) return <p role="status">Восстанавливаем твою библиотеку…</p>;
   if (reading.error) return <><h1>Твоя библиотека</h1><p role="alert">Не удалось загрузить сохранённое место.</p><button className="primary" onClick={reading.retry}>Повторить</button></>;
-  return <>
-    <p className={`greeting ${entry.greeting}`}>Твой английский сегодня{settings.name ? `, ${settings.name}` : ''}</p>
-    <div className={`headline ${entry.headline}`}><h1>{continuing ? <>Вернёмся<br /><em>к твоей истории.</em></> : <>Твоя следующая<br /><em>история.</em></>}</h1><Sculpture className="spark-mini" /></div>
-    <p className="description">{continuing ? "Место сохранено. Продолжи с той строки, на которой остановился." : "Подберём посильный текст и начнём читать."}</p>
-    {continuing && <section className="section" aria-label={continuing ? 'Вернуться к книге' : 'Книга для начала'}>
-      <div className="book-hero"><div className="hero-light" aria-hidden="true" /><div className="hero-meta"><span>{continuing ? 'ТВОЯ ТЕКУЩАЯ ИСТОРИЯ' : 'С ЭТОГО МОЖНО НАЧАТЬ'}</span><span className="hero-edition" aria-hidden="true">L / B</span></div><div className="book-object"><Cover id={current.cover} title={current.title} /></div><div className="hero-aside">{continuing ? <><div className="percent">{String(position.chapter + 1).padStart(2, '0')}</div><small>сохранённая глава</small></> : <><Icon name="books" /><p className={entry.invitation}>{reading.accountMode ? <>Продолжим<br />в аккаунте</> : <>Первая<br />страница ждёт</>}</p></>}</div><div className="bottom-caption"><div><h3>{current.title}</h3><small>{current.author}</small></div></div></div>
-      <ReadingEntry entry={reading} bookId={current.id} label="Продолжить чтение" />
-      <div className={entry.bookInfo}><span>{current.kind === 'fixture' ? 'Тестовая книга' : current.kind === 'full' ? 'Полный текст' : 'Фрагмент'}</span><Link className="text-button" to="/book/$bookId" params={{ bookId: current.id }}>О книге ↗</Link></div>
-    </section>}
-    {continuing && <><TodayPlan key={reading.store.scope} store={reading.store} bookId={current.id} continuing /><details className="goal-details section"><summary>Изменить цель чтения</summary><DailyGoalCard key={reading.store.scope} store={reading.store} /></details></>}
-    <ReadingRecommendationsContent books={books} data={readingProfile} />
-  </>;
+  const level = profile && !profile.uneven ? profileLevel(profile) : undefined;
+  const draft = readingProfile.draft;
+  return <div className={home.page}>
+    <header className={home.header}><span className="eyebrow muted">{settings.name ? `Привет, ${settings.name}` : 'Твоё время для английского'}</span><h1>{continuing ? <>Продолжим<br/><em>историю?</em></> : <>Одна история.<br/><em>Каждый день.</em></>}</h1><p>{continuing ? 'Несколько страниц — в твоём ритме.' : 'Выбери посильную книгу и начни с первой страницы.'}</p></header>
+    {continuing ? <section className={home.current} aria-label="Вернуться к книге"><div className={home.book}><Cover id={current.cover} title={current.title}/><div><span className="eyebrow muted">Ты читаешь</span><h2>{current.title}</h2><p>{current.author}</p><small>Глава {position.chapter + 1}{bookLevelLabel(current) && ` · ${bookLevelLabel(current)}`}</small></div></div><ReadingEntry entry={reading} bookId={current.id} label="Продолжить чтение"/><Link className="text-button" to="/book/$bookId" params={{bookId:current.id}}>О книге и образец →</Link></section> : <section className={home.start} aria-label="С чего начать"><span className={home.step}><Icon name={draft ? 'clock' : level ? 'books' : 'spark'}/></span><h2>{draft ? 'Продолжим знакомство?' : level ? 'Выбери свою историю' : 'Найдём твою историю'}</h2><p>{draft ? `Уже сохранено ответов: ${draft.answers.filter(answer=>answer!==null).length} из 30. Начинать заново не нужно.` : level ? `Твой ориентир в чтении — ${level === 'pre-A1' ? 'до A1' : level}. Открой каталог, посмотри подбор и попробуй образец.` : 'Оценка чтения поможет выбрать книгу по твоему английскому. Её можно пройти сейчас или начать с каталога.'}</p><Link className="primary" to={draft || !level ? '/reading-level' : '/catalog'}>{draft ? 'Продолжить оценку' : level ? 'Выбрать книгу' : 'Подобрать первую книгу'}<Icon name="arrow"/></Link>{!level && !draft && <Link className="text-button" to="/catalog">Выбрать самому без оценки</Link>}</section>}
+    {continuing && <TodayPlan key={reading.store.scope} store={reading.store} bookId={current.id} continuing compact/>}
+    <nav className={home.links} aria-label="Для чтения">{(continuing || draft) && <Link to="/catalog"><span className={home.linkIcon}><Icon name="books"/></span><span><strong>Выбрать историю</strong><small>Подбор и все книги</small></span><Icon name="chevron"/></Link>}<Link to="/vocabulary"><span className={home.linkIcon}><Icon name="book"/></span><span><strong>Мой словарь</strong><small>Сохранённые слова и повторение</small></span><Icon name="chevron"/></Link></nav>
+    {continuing && draft && <Link className={home.note} to="/reading-level">Продолжить незавершённую оценку →</Link>}
+    <Link className={home.note} to="/profile">Мой прогресс и цель чтения →</Link>
+  </div>;
 
 }
+
 export function Catalog() {
   const reading = useReadingProfile();
   const level = reading.profile && !reading.profile.uneven ? profileLevel(reading.profile) : undefined;

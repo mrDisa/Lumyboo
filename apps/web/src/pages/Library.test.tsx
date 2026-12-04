@@ -48,14 +48,14 @@ it('keeps guest continuation and guest goal when signed out', () => {
  state.snapshot = snapshot('guest');
  expect(renderToStaticMarkup(<BookDetail />)).toContain('href="/read/room-for-stories"');
  expect(renderToStaticMarkup(<BookDetail />)).toContain('Гостевое место на устройстве');
- expect(renderToStaticMarkup(<Home />)).toContain('data-goal-scope="guest"');
+ expect(renderToStaticMarkup(<Home />)).toContain('data-plan-scope="guest"');
 });
 it('routes signed-in book and home actions to the account and uses its daily goal', () => {
  state.account.session = { user: { id: owner } }; state.snapshot = snapshot(`account:${owner}`);
  const detail = renderToStaticMarkup(<BookDetail />); const home = renderToStaticMarkup(<Home />);
  for (const markup of [detail, home]) { expect(markup).toContain('href="/account/read/room-for-stories"'); expect(markup).not.toContain('href="/read/room-for-stories"'); }
  expect(detail).toContain('Место аккаунта на устройстве'); expect(detail).not.toContain('Гостевое место');
- expect(home).toContain(`data-goal-scope="account:${owner}"`);
+ expect(home).toContain(`data-plan-scope="account:${owner}"`);
 });
 it('does not display retained guest, other-account or other-book positions', () => {
  state.account.session = { user: { id: owner } };
@@ -111,7 +111,9 @@ it('starts an account without a position on a recommended book rather than the g
  const {questions}=await import('../lib/reading-placement');
  state.account.session={user:{id:owner}};
  state.snapshot={scope:`account:${owner}`,profile:{id:'reading',version:'reading-v2',level:'B2',answers:questions.map(q=>q.correct),score:24,band:'independent',completedAt:'2026-12-04T10:00:00Z',genre:'',format:'any'}};
- expect(renderToStaticMarkup(<Home/>)).toContain('href="/book/pg-1661"');
+ expect(renderToStaticMarkup(<Home/>)).toContain('Выбрать книгу');
+ expect(renderToStaticMarkup(<Home/>)).toContain('href="/catalog"');
+ expect(renderToStaticMarkup(<Home/>)).not.toContain('href="/book/pg-1661"');
  expect(renderToStaticMarkup(<Home/>)).not.toContain('href="/account/read/pg-1342"');
 });
 
@@ -149,4 +151,11 @@ it('does not present harder originals as suitable for B1',()=>{
  state.snapshot={scope:'guest',profile:{version:'reading-v2',level:'B1',band:'supported',genre:'',format:'any'}};
  const html=renderToStaticMarkup(<Catalog/>);
  expect(html).toContain('В каталоге пока нет книг для B1');expect(html).toContain('Посмотреть все книги');expect(html).not.toContain('href="/book/pg-1661"');
+});
+it('keeps the current book ahead of assessment drafts and removes catalogue cards from Home',()=>{
+ state.snapshot={...snapshot('guest'),draft:{answers:[1,null]}};
+ const html=renderToStaticMarkup(<Home/>);
+ expect(html).toContain('Продолжить чтение');expect(html).toContain('Продолжить незавершённую оценку');
+ expect(html.indexOf('Продолжить чтение')).toBeLessThan(html.indexOf('Продолжить незавершённую оценку'));
+ expect(html).not.toContain('book-hero');expect(html).not.toContain('book-grid');expect(html).not.toContain('Персональный подбор');expect(html).not.toContain('Изменить цель чтения');
 });

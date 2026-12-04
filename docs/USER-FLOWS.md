@@ -18,7 +18,7 @@ The book page shows its editorial difficulty, an expandable sample and the readi
 
 ## Reading and returning
 
-Change chapter, add a bookmark, then use “Save and exit”. Saving errors must remain recoverable through the existing retry/local-save flow. After successful exit, both guest and account readers return to Home. Home places the saved book and continuation action before daily activity or recommendations. The daily goal remains editable on expansion.
+Change chapter, add a bookmark, then use “Save and exit”. Saving errors must remain recoverable through the existing retry/local-save flow. After successful exit, both guest and account readers return to Home. Home places a compact saved-book card and its single continuation action first. A small daily summary follows; only due review appears as an extra action. Catalogue browsing, vocabulary and profile are navigation destinations, not duplicated content feeds. Recommendations stay in the catalogue and detailed progress/goal editing stays in the profile. Without a position, Home offers one starting action chosen from a saved assessment draft, a completed level or a first assessment.
 
 Reload Home and continue: the latest valid position for the current owner is used. A pending storage read must show loading rather than treat the reader as a new user; storage failures offer retry. Never render retained positions from another owner.
 

@@ -21,3 +21,10 @@ it('does not turn a storage error or loading state into completed activity',()=>
  state.snapshot={error:true};expect(markup()).toContain('Не удалось загрузить план');expect(markup()).not.toContain('Сегодня можно выдохнуть');
  state.snapshot=undefined;expect(markup()).toContain('Собираем план');
 });
+it('keeps the home overview compact with one reading action outside it and only due review inside',()=>{
+ let html=renderToStaticMarkup(<TodayPlan store={{scope:'guest'} as LocalDatabase} bookId="book" continuing compact/>);
+ expect(html).toContain('Минуты чтения сегодня');expect(html).toContain('href="/vocabulary"');expect(html).not.toContain('href="/read/book"');expect(html).not.toContain('Ответов сегодня');
+ state.snapshot={data:{...data,remaining:0,active:false},error:false};
+ html=renderToStaticMarkup(<TodayPlan store={{scope:'guest'} as LocalDatabase} bookId="book" continuing compact/>);
+ expect(html).not.toContain('href="/vocabulary"');expect(html).not.toContain('Сейчас нет назначенных карточек');
+});

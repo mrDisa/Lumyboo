@@ -1,0 +1,4 @@
+.card { display:flex; flex-direction:column; gap:6px; min-width:0; }
+.card h3 { margin:6px 0 0; font-size:14px; line-height:1.4; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; overflow:hidden; overflow-wrap:anywhere; }
+.card p { margin:0; font-size:11px; line-height:1.5; overflow-wrap:anywhere; }
+.card :global(.reader-note) { font-size:10px; }
