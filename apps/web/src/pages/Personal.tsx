@@ -67,11 +67,12 @@ export function Onboarding() {
     <span className="eyebrow muted">В оригинале. В своём ритме.</span>
     <h1 className="section">Читай истории.<br /><em>Открывай английский.</em></h1>
     <p>Английские книги в оригинале. Начни с нескольких страниц и возвращайся к чтению каждый день.</p>
+    <div className="onboard-actions"><Link className="primary" to="/reading-level">Определить уровень и подобрать книгу<Icon name="arrow" /></Link><p className="reader-note section">10–15 минут · можно продолжить позже</p><button className="secondary section" disabled={busy} aria-busy={busy} onClick={() => void finish()}>{busy ? 'Открываем каталог…' : 'Пропустить и открыть каталог'}<Icon name="arrow" /></button><p className="reader-note section">Без регистрации. Бесплатно.</p></div>
     <ul className={entry.features}>
       <li><Icon name="books" /><div><strong>Узнай свой уровень</strong><span>30 заданий на лексику, грамматику и понимание текста.</span></div></li>
       <li><Icon name="bookmark" /><div><strong>Получи подбор книг</strong><span>Уровень чтения и интересы помогут выбрать посильный текст.</span></div></li>
       <li><Icon name="arrow" /><div><strong>Начни читать</strong><span>Открой образец, выбери историю и продолжай с сохранённого места.</span></div></li>
     </ul>
-    <div className="onboard-actions"><Link className="primary" to="/reading-level">Определить уровень и подобрать книгу<Icon name="arrow" /></Link><p className="reader-note section">10–15 минут · можно продолжить позже</p><button className="secondary section" disabled={busy} aria-busy={busy} onClick={() => void finish()}>{busy ? 'Открываем каталог…' : 'Пропустить и открыть каталог'}<Icon name="arrow" /></button><p className="reader-note section">Без регистрации. Бесплатно.</p></div>
+
   </div>;
 }

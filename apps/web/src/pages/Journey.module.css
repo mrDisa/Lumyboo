@@ -1,0 +1,5 @@
+.sample { width:100%; min-width:0; margin-block:20px; padding:16px; border:1px solid var(--line); border-radius:16px; background:var(--soft); overflow-wrap:anywhere; }
+.sample p { font-size:14px; line-height:1.75; margin-block:12px; }
+.sample summary { min-height:44px; padding-block:12px; cursor:pointer; font-size:14px; font-weight:600; }
+.sample p[lang="en"] { font:18px/1.8 var(--serif); }
+.sample small { color:var(--muted); line-height:1.7; display:block; }

@@ -9,7 +9,7 @@ const state = vi.hoisted(() => ({
  bookId: 'room-for-stories',
  currentBook: 'room-for-stories' as string | undefined,
 }));
-vi.mock('../lib/auth', () => ({ useAccount: () => state.account }));
+vi.mock('../lib/auth', () => ({ useAccount: vi.fn(() => state.account) }));
 vi.mock('dexie-react-hooks', () => ({ useLiveQuery: vi.fn(() => state.snapshot) }));
 vi.mock('../lib/context', () => ({ useApp: () => ({ settings: { currentBook: state.currentBook }, act: vi.fn() }) }));
 vi.mock('../components/TodayPlan', () => ({ TodayPlan: ({ store }: { store: { scope: string } }) => <div data-plan-scope={store.scope} /> }));
@@ -24,12 +24,15 @@ const other = '22222222-2222-4222-8222-222222222222';
 const position = { version: books.find(book => book.id === 'room-for-stories')!.version, chapter: 3 };
 function snapshot(scope: string, bookId = 'room-for-stories') { return { scope, bookId, position }; }
 const initialBookCount = books.length;
-beforeEach(() => { state.account = { session: null, localAccount: null, checking: false, error: null }; state.snapshot = undefined; state.bookId = 'room-for-stories'; state.currentBook = 'room-for-stories'; });
+beforeEach(() => { state.account = { session: null, localAccount: null, checking: false, error: null }; state.snapshot = {scope:'guest',bookId:'room-for-stories'}; state.bookId = 'room-for-stories'; state.currentBook = 'room-for-stories'; });
 afterEach(() => { books.splice(initialBookCount); });
-it('starts new readers with an English original and keeps Russian books out of discovery', () => {
+it('guides new readers to assessment or catalog instead of starting an arbitrary difficult book', () => {
  state.currentBook = undefined;
  const home = renderToStaticMarkup(<Home />);
- expect(home).toContain('href="/read/pg-1342"');
+ expect(home).toContain('href="/reading-level"');
+ expect(home).toContain('Выбрать самому без оценки');
+ expect(home).not.toContain('href="/read/pg-1342"');
+ expect(home).not.toContain('data-plan-scope');
  expect(home).not.toContain('href="/book/what-men-live-by"');
  state.snapshot = [];
  const catalog = renderToStaticMarkup(<Catalog />);
@@ -73,7 +76,7 @@ it('asks to check the profile after an unresolved authentication error', () => {
  expect(markup).toContain('Проверить вход'); expect(markup).not.toContain('/read/room-for-stories');
 });
 it('opens the separately authorized local account through the account reader gate', () => {
- state.account.error = new TypeError('Failed to fetch'); state.account.localAccount = { id: owner };
+ state.account.error = new TypeError('Failed to fetch'); state.account.localAccount = { id: owner }; state.snapshot = {scope:`account:${owner}`,bookId:'room-for-stories'};
  expect(renderToStaticMarkup(<BookDetail />)).toContain('href="/account/read/room-for-stories"');
 });
 it('links language editions by their own IDs without carrying over another edition position', () => {
@@ -108,5 +111,30 @@ it('starts an account without a position on a recommended book rather than the g
  const {questions}=await import('../lib/reading-placement');
  state.account.session={user:{id:owner}};
  state.snapshot={scope:`account:${owner}`,profile:{id:'reading',version:'reading-v2',level:'B2',answers:questions.map(q=>q.correct),score:24,band:'independent',completedAt:'2026-12-04T10:00:00Z',genre:'',format:'any'}};
- expect(renderToStaticMarkup(<Home/>)).toContain('href="/account/read/pg-1661"');
+ expect(renderToStaticMarkup(<Home/>)).toContain('href="/book/pg-1661"');
+ expect(renderToStaticMarkup(<Home/>)).not.toContain('href="/account/read/pg-1342"');
+});
+
+it('shows a saved assessment draft before the first book and keeps old positions hidden while loading',()=>{
+ state.snapshot={scope:'guest',bookId:'pg-1342',draft:{answers:[1,null,null]}};
+ const html=renderToStaticMarkup(<Home/>);expect(html).toContain('Продолжить оценку');expect(html).not.toContain('href="/read/pg-1342"');
+ state.snapshot=undefined;expect(renderToStaticMarkup(<Home/>)).toContain('Восстанавливаем твою библиотеку');
+ state.snapshot={scope:'guest',error:true};expect(renderToStaticMarkup(<Home/>)).toContain('Не удалось загрузить сохранённое место');
+});
+it('puts the sample and reading action before the long source notice',()=>{
+ state.bookId='pg-244';state.snapshot={scope:'guest',bookId:state.bookId};
+ const html=renderToStaticMarkup(<BookDetail/>);
+ expect(html.indexOf('Прочитать образец')).toBeLessThan(html.indexOf('Начать читать'));
+ expect(html.indexOf('Начать читать')).toBeLessThan(html.indexOf('This eBook'));
+});
+it('keeps authentication subscriptions stable while the home screen enters or leaves checking', async()=>{
+ const {useAccount}=await import('../lib/auth');
+ const accountHook=vi.mocked(useAccount);
+ accountHook.mockClear();state.snapshot={scope:'guest',bookId:'pg-1342'};
+ renderToStaticMarkup(<Home/>);const settled=accountHook.mock.calls.length;
+ accountHook.mockClear();state.account.checking=true;
+ renderToStaticMarkup(<Home/>);
+ // Mounting another session observer after each completed check would trigger
+ // another refetch, remove that observer, and keep Home in a loading loop.
+ expect(accountHook.mock.calls.length).toBe(settled);
 });
