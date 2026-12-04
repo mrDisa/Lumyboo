@@ -138,3 +138,15 @@ it('keeps authentication subscriptions stable while the home screen enters or le
  // another refetch, remove that observer, and keep Home in a loading loop.
  expect(accountHook.mock.calls.length).toBe(settled);
 });
+it('opens the catalogue on suitable books and keeps manual levels in secondary filters',async()=>{
+ const {questions}=await import('../lib/reading-placement');
+ state.snapshot={scope:'guest',profile:{id:'reading',version:'reading-v2',level:'B2',answers:questions.map(q=>q.correct),score:24,band:'independent',completedAt:'2026-12-04T10:00:00Z',genre:'',format:'any'}};
+ const html=renderToStaticMarkup(<Catalog/>);
+ expect(html).toContain('Подходящие книги');expect(html).toContain('href="/book/pg-1661"');expect(html).not.toContain('href="/book/pg-621"');
+ expect(html).toContain('<summary>Другой уровень и жанр');expect(html).not.toContain('<select');
+});
+it('does not present harder originals as suitable for B1',()=>{
+ state.snapshot={scope:'guest',profile:{version:'reading-v2',level:'B1',band:'supported',genre:'',format:'any'}};
+ const html=renderToStaticMarkup(<Catalog/>);
+ expect(html).toContain('В каталоге пока нет книг для B1');expect(html).toContain('Посмотреть все книги');expect(html).not.toContain('href="/book/pg-1661"');
+});

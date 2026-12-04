@@ -12,7 +12,7 @@ For A1–B1 or an uncertain result, explain that the current originals are harde
 
 ## Choosing a book
 
-The catalogue exposes search, level and genre filters before long recommendation sections. An empty query result suggests adjusting filters; only a genuinely absent catalogue level should say that books for that level do not exist. Resetting filters restores the list.
+The profile keeps a compact reading-level row; book recommendations belong in the catalogue. The catalogue opens “For you” for a completed, consistent level; only suitable editions appear there. Without a level it opens all books. Other levels and genres are optional, expandable filters with accessible toggle buttons. A manual search or filter switches from the personal selection to the full catalogue. An empty query result suggests adjusting filters; only a genuinely absent catalogue level should say that books for that level do not exist. Resetting filters restores the list.
 
 The book page shows its editorial difficulty, an expandable sample and the reading action before the long source notice. Read the sample before committing to a difficult book. Opening a sample does not overwrite the reading position. Existing readers see “Continue reading”.
 

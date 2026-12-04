@@ -1,7 +1,7 @@
 import { ReadingRecommendationsContent } from '../components/ReadingRecommendations';
 import { useReadingProfile } from '../lib/use-reading-profile';
 import journey from './Journey.module.css';
-import { bookLevels, bookFitsLevel, recommendReading, bookGuide, bookLevelLabel } from '../lib/reading-placement';
+import { bookLevels, bookFitsLevel, profileLevel, recommendReading, bookGuide, bookLevelLabel } from '../lib/reading-placement';
 import { useState } from 'react';
 import { Link, useParams } from '@tanstack/react-router';
 import { useLiveQuery } from 'dexie-react-hooks';
@@ -74,30 +74,43 @@ export function Home() {
 
 }
 export function Catalog() {
-  const [query, setQuery] = useState(''); const [genre, setGenre] = useState('Все'); const [shelfOnly, setShelfOnly] = useState(false);
+  const reading = useReadingProfile();
+  const level = reading.profile && !reading.profile.uneven ? profileLevel(reading.profile) : undefined;
+  const [mode, setMode] = useState<'auto' | 'for-you' | 'all' | 'shelf'>('auto');
+  const view = mode === 'auto' ? level ? 'for-you' : 'all' : mode;
+  const [query, setQuery] = useState('');
+  const [genre, setGenre] = useState('Все');
   const [language, setLanguage] = useState('');
-  const [level, setLevel] = useState('');
+  const [selectedLevel, setSelectedLevel] = useState('');
   const shelf = useLiveQuery(() => db.shelf.toArray(), [], []);
-  const available = shelfOnly ? books.filter(b => shelf.some(s => s.bookId === b.id)) : englishOriginals(books);
-  const list = catalogWorks(available, query, genre, language).filter(book => !level || bookFitsLevel(book, level));
+  const shelfOnly = view === 'shelf';
+  const available = shelfOnly ? books.filter(book => shelf.some(row => row.bookId === book.id)) : englishOriginals(books);
+  const recommended = reading.profile && level ? recommendReading(books, reading.profile).filter(row => !row.tooHard).map(row => row.book) : [];
+  const list = view === 'for-you' ? recommended : catalogWorks(available, query, genre, language).filter(book => !selectedLevel || bookFitsLevel(book, selectedLevel));
   const languages = [...new Set(available.flatMap(book => book.language ? [book.language] : []))];
-  const filtered = !!query.trim() || genre !== 'Все' || !!language || !!level;
+  const filtered = !!query.trim() || genre !== 'Все' || !!language || !!selectedLevel;
   const emptyShelf = shelfOnly && shelf.length === 0;
-  function resetFilters() { setQuery(''); setGenre('Все'); setLanguage(''); setLevel(''); }
-  return <>
-    <h1>Читай книги<br /><em className="serif">в оригинале.</em></h1>
-    <p className="description"><Link className="text-button" to="/reading-level">Мой уровень и персональный подбор →</Link></p>
-    <div className="catalog-tools" role="group" aria-label="Раздел каталога"><button className={`pill ${!shelfOnly ? 'active' : ''}`} aria-pressed={!shelfOnly} onClick={() => { resetFilters(); setShelfOnly(false); }}>Открывай</button><button className={`pill ${shelfOnly ? 'active' : ''}`} aria-pressed={shelfOnly} onClick={() => { resetFilters(); setShelfOnly(true); }}>Моя полка · {shelf.length}</button></div>
-    <div className={`search-wrap ${styles.search}`}><Icon name="search" /><input type="search" aria-label="Поиск книг" placeholder="Книга или автор" value={query} onChange={e => setQuery(e.target.value)} />{query && <button className={styles.clear} aria-label="Очистить поиск" onClick={() => setQuery('')}><Icon name="close" /></button>}</div>
-    <Link className={`text-button ${styles.downloads}`} to="/downloads"><Icon name="books" />Скачанные книги<Icon name="arrow" /></Link>
-    {languages.length > 1 && <label className={styles.language}>Язык текста<select aria-label="Язык текста" value={language} onChange={e => setLanguage(e.target.value)}><option value="">Все языки</option>{languages.map(code => <option key={code} value={code}>{languageName(code)}</option>)}</select></label>}
-    <label className={styles.language}>Уровень чтения · ориентир<select aria-label="Уровень книг" value={level} onChange={event=>setLevel(event.target.value)}><option value="">Все уровни</option>{bookLevels.map(value=><option key={value}>{value}</option>)}</select></label><div className="filter-row" aria-label="Жанры">{['Все', ...new Set(available.map(b => b.genre))].map(g => <button className={`pill ${genre === g ? 'active' : ''}`} aria-pressed={genre === g} key={g} onClick={() => setGenre(g)}>{g}</button>)}</div>
+  function resetFilters() { setQuery(''); setGenre('Все'); setLanguage(''); setSelectedLevel(''); }
+  function chooseView(value: 'for-you' | 'all' | 'shelf') { resetFilters(); setMode(value); }
+  function manualFilter() { if (view === 'for-you') setMode('all'); }
+  return <div className={styles.catalog}>
+    <header className={styles.intro}><h1>Выбери историю.</h1><p className="description">{level ? `Твой уровень чтения: ${level === 'pre-A1' ? 'до A1' : level}.` : 'Найди книгу по интересам или начни с оценки уровня.'} <Link className="text-button" to="/reading-level">{level ? 'Уточнить уровень →' : 'Подобрать по уровню →'}</Link></p></header>
+    <div className={styles.tabs} role="group" aria-label="Раздел каталога">{([['for-you','Для тебя'],['all','Все книги'],['shelf','Моя полка']] as const).map(([value,label])=><button key={value} aria-pressed={view===value} onClick={()=>chooseView(value)}>{label}</button>)}</div>
+    <div className={`search-wrap ${styles.search}`}><Icon name="search" /><input type="search" aria-label="Поиск книг" placeholder="Книга или автор" value={query} onChange={event=>{ manualFilter(); setQuery(event.target.value); }} />{query && <button className={styles.clear} aria-label="Очистить поиск" onClick={()=>setQuery('')}><Icon name="close" /></button>}</div>
+    <details className={styles.filters}><summary>Другой уровень и жанр{filtered ? ' · есть фильтры' : ''}</summary><div className={styles.filterBody}>
+      <fieldset><legend>Уровень книг</legend><div className={styles.levels}>{['',...bookLevels].map(value=><button key={value} type="button" aria-pressed={selectedLevel===value} onClick={()=>{manualFilter();setSelectedLevel(value);}}>{value || 'Любой'}</button>)}</div></fieldset>
+      <fieldset><legend>Жанр</legend><div className={styles.genres}>{['Все',...new Set(available.map(book=>book.genre))].map(value=><button key={value} type="button" aria-pressed={genre===value} onClick={()=>{manualFilter();setGenre(value);}}>{value}</button>)}</div></fieldset>
+      {languages.length > 1 && <fieldset><legend>Язык текста</legend><div className={styles.genres}>{['',...languages].map(code=><button key={code} type="button" aria-pressed={language===code} onClick={()=>{manualFilter();setLanguage(code);}}>{code ? languageName(code) : 'Все языки'}</button>)}</div></fieldset>}
+    </div></details>
     <section className={styles.results} aria-label="Результаты поиска">
-      <div className={styles.heading}><div><span className="eyebrow muted">{shelfOnly ? 'На этом устройстве' : filtered ? 'По твоему запросу' : 'Английские оригиналы'}</span><h2>{shelfOnly ? 'Твоя полка' : filtered ? 'Найдено' : 'На английском'}</h2></div><div className={styles.count} role="status" aria-live="polite" aria-atomic="true"><strong>{list.length}</strong><span>{list.length % 10 === 1 && list.length % 100 !== 11 ? 'книга' : [2, 3, 4].includes(list.length % 10) && ![12, 13, 14].includes(list.length % 100) ? 'книги' : 'книг'}</span></div></div>
-      {filtered && <div className={styles.selection}><span>{genre === 'Все' ? 'Все жанры' : genre}{language && ` · ${languageName(language)}`}{level && ` · ${level}`}{query.trim() && ` · «${query.trim()}»`}</span><button className="text-button" onClick={resetFilters}>Сбросить фильтры</button></div>}
-      {list.length > 0 ? <div className="book-grid">{list.map(b => <BookCard key={b.id} book={b} />)}</div> : <div className={styles.empty}><span className={styles.emptyIcon}><Icon name={emptyShelf ? 'books' : 'search'} /></span><h3>{emptyShelf ? 'Место для любимых историй' : 'Пока без совпадений'}</h3><p>{emptyShelf ? 'Открой книгу и добавь её на полку — она появится здесь.' : level && !catalogWorks(available).some(book=>bookFitsLevel(book,level)) ? 'Для этого уровня книг пока нет. Можно выбрать другой уровень или открыть все оригиналы.' : 'Попробуй другое название, автора или убери фильтры.'}</p><button className="primary" onClick={() => { resetFilters(); if (emptyShelf) setShelfOnly(false); }}>{emptyShelf ? 'Выбрать книгу' : 'Сбросить фильтры'}<Icon name="arrow" /></button></div>}
+      <div className={styles.heading}><div><span className="eyebrow muted">{view==='for-you' ? 'По твоему уровню' : shelfOnly ? 'На этом устройстве' : filtered ? 'По твоему запросу' : 'Английские оригиналы'}</span><h2>{view==='for-you' ? 'Подходящие книги' : shelfOnly ? 'Твоя полка' : filtered ? 'Найдено' : 'Все книги'}</h2></div><span className={styles.resultCount} role="status">{list.length}</span></div>
+      {view==='for-you' && reading.checking ? <p role="status">Проверяем вход…</p> : view==='for-you' && !reading.loaded && !reading.unavailable ? <p role="status">Подбираем книги…</p> : view==='for-you' && (!level || !list.length) ? <div className={styles.empty}><h3>{level ? 'Посильные книги ещё впереди' : 'Узнаем твой уровень?'}</h3><p>{level ? `В каталоге пока нет книг для ${level === 'pre-A1' ? 'первых шагов' : level}. Можно посмотреть более сложные оригиналы и сначала попробовать образец.` : 'Пройди оценку чтения — здесь появится персональный подбор. Все книги доступны и без неё.'}</p><button className="primary" onClick={()=>chooseView('all')}>Посмотреть все книги<Icon name="arrow" /></button>{!level && <Link className="text-button" to="/reading-level">Перейти к оценке</Link>}</div> : <>
+        {filtered && <div className={styles.selection}><span>{genre === 'Все' ? 'Все жанры' : genre}{language && ` · ${languageName(language)}`}{selectedLevel && ` · ${selectedLevel}`}{query.trim() && ` · «${query.trim()}»`}</span><button className="text-button" onClick={resetFilters}>Сбросить фильтры</button></div>}
+        {list.length ? <div className="book-grid">{list.map(book=><BookCard key={book.id} book={book}/>)}</div> : <div className={styles.empty}><h3>{emptyShelf ? 'Твоя первая история' : 'Пока без совпадений'}</h3><p>{emptyShelf ? 'Добавь книгу на полку с её страницы — она появится здесь.' : selectedLevel && !catalogWorks(available).some(book=>bookFitsLevel(book,selectedLevel)) ? 'Для этого уровня книг пока нет. Попробуй другой уровень или убери фильтры.' : 'Попробуй другое название, автора или убери фильтры.'}</p><button className="primary" onClick={()=>{resetFilters();if(emptyShelf)setMode('all');}}>{emptyShelf ? 'Выбрать книгу' : 'Сбросить фильтры'}<Icon name="arrow" /></button></div>}
+      </>}
     </section>
-  </>;
+    <Link className={`text-button ${styles.downloads}`} to="/downloads"><Icon name="download" />Скачанные книги<Icon name="arrow" /></Link>
+  </div>;
 
 }
 export function BookDetail() {

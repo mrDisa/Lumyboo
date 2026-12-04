@@ -1,4 +1,5 @@
-import { ReadingRecommendations } from '../components/ReadingRecommendations';
+import { useReadingProfile } from '../lib/use-reading-profile';
+import { profileLevel } from '../lib/reading-placement';
 import { staticHost } from '../lib/hosting';
 import { Link, useNavigate } from '@tanstack/react-router';
 import { useLiveQuery } from 'dexie-react-hooks';
@@ -42,14 +43,16 @@ export function SettingsPage() {
 
 }
 export function Profile() {
+  const { profile } = useReadingProfile();
+  const level = profile && !profile.uneven ? profileLevel(profile) : undefined;
   const { settings } = useApp();
   const account = useAccount();
   const hasAccount = !!(account.session || account.localAccount);
   const data = useLiveQuery(async () => ({ shelf: await db.shelf.toArray() }));
   const guestShelf = <><div className="section-head section"><h3>{hasAccount ? 'Гостевая полка' : 'Моя полка'}</h3><Link to="/catalog" className="text-button">В каталог ↗</Link></div><div className="book-grid">{books.filter(b => data?.shelf.some(s => s.bookId === b.id)).map(b => <BookCard key={b.id} book={b} />)}</div>{!data?.shelf.length && <Empty>Сохрани первую книгу из каталога.</Empty>}</>;
-  return <><header className="profile-identity"><div className="profile-avatar"><Sculpture /></div><div><span className="eyebrow">Твоё пространство</span><h1>{settings.name || 'Мой профиль'}</h1><p>{hasAccount ? 'Английский через чтение' : 'Сохранено на этом устройстве'}</p></div></header>{!staticHost && <AccountPanel />}<ReadingRecommendations books={books} />
+  return <><header className="profile-identity"><div className="profile-avatar"><Sculpture /></div><div><span className="eyebrow">Твоё пространство</span><h1>{settings.name || 'Мой профиль'}</h1><p>{hasAccount ? 'Английский через чтение' : 'Сохранено на этом устройстве'}</p></div></header>{!staticHost && <AccountPanel />}
    {hasAccount ? <div className="profile-sections section"><ProfileSection title="Гостевое чтение" description="Отдельные минуты, цель и полка устройства" icon="profile"><GuestReadingTime />{guestShelf}</ProfileSection></div> : !account.checking && <><GuestReadingTime />{guestShelf}</>}
-   <nav className="profile-links section" aria-label="Книги и настройки"><Link to="/reading-level" className="app-list-row"><Icon name="books" /><span>Мой уровень чтения<small>Оценка и подбор книг</small></span><Icon name="chevron" /></Link><Link to="/vocabulary" className="app-list-row"><Icon name="book" /><span>Мой словарь<small>Слова и фразы из всех книг</small></span><Icon name="chevron" /></Link><Link to="/downloads" className="app-list-row"><Icon name="download" /><span>Скачанные книги<small>Твоя библиотека на устройстве</small></span><Icon name="chevron" /></Link><Link to="/settings" className="app-list-row"><Icon name="settings" /><span>Настройки<small>Оформление и личные данные</small></span><Icon name="chevron" /></Link></nav></>;
+   <nav className="profile-links section" aria-label="Книги и настройки"><Link to="/reading-level" className="app-list-row"><Icon name="books" /><span>Мой уровень{level && ` · ${level === 'pre-A1' ? 'до A1' : level}`}<small>{level ? 'Проверить уровень чтения' : 'Пройти оценку чтения'}</small></span><Icon name="chevron" /></Link><Link to="/vocabulary" className="app-list-row"><Icon name="book" /><span>Мой словарь<small>Слова и фразы из всех книг</small></span><Icon name="chevron" /></Link><Link to="/downloads" className="app-list-row"><Icon name="download" /><span>Скачанные книги<small>Твоя библиотека на устройстве</small></span><Icon name="chevron" /></Link><Link to="/settings" className="app-list-row"><Icon name="settings" /><span>Настройки<small>Оформление и личные данные</small></span><Icon name="chevron" /></Link></nav></>;
 
 }
 export { Challenges as Together } from '../components/Challenges';

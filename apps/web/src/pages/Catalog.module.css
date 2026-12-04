@@ -25,3 +25,24 @@ a.downloads { display:flex; align-items:center; gap:9px; margin-top:12px; paddin
 .editions { display:flex; flex-wrap:wrap; gap:8px; }
 .editions a { white-space:normal; overflow-wrap:anywhere; text-align:center; }
 .editions a[aria-current="page"] { background:var(--ink); color:var(--surface); }
+
+.catalog { display:grid; gap:22px; min-width:0; }
+.intro h1 { margin:0 0 12px; }
+.intro p { margin:0; }
+.intro :global(.text-button) { display:inline; font-size:inherit; line-height:inherit; }
+.tabs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; padding:4px; border:1px solid var(--line); border-radius:16px; background:var(--soft); }
+.tabs button { min-width:0; min-height:44px; padding:10px 6px; border:0; border-radius:12px; background:transparent; color:var(--muted); font:inherit; font-size:12px; cursor:pointer; }
+.tabs button[aria-pressed="true"] { background:var(--ink); color:var(--surface); }
+.catalog .search { margin:0; }
+.filters { border:1px solid var(--line); border-radius:16px; padding:0 14px; }
+.filters summary { min-height:48px; padding:14px 0; font-size:13px; cursor:pointer; }
+.filterBody { display:grid; gap:18px; padding:4px 0 16px; }
+.filterBody fieldset { border:0; padding:0; margin:0; min-width:0; }
+.filterBody legend { padding:0; margin-bottom:10px; font-size:12px; color:var(--muted); }
+.levels { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
+.genres { display:flex; flex-wrap:wrap; gap:8px; }
+.levels button, .genres button { min-width:0; min-height:42px; padding:10px 12px; border:1px solid var(--line); border-radius:12px; background:var(--surface); color:var(--ink); font:inherit; font-size:12px; cursor:pointer; }
+.levels button[aria-pressed="true"], .genres button[aria-pressed="true"] { background:var(--ink); color:var(--surface); border-color:var(--ink); }
+.tabs button:focus-visible, .levels button:focus-visible, .genres button:focus-visible, .filters summary:focus-visible { outline:2px solid var(--ink); outline-offset:3px; }
+.resultCount { display:grid; place-items:center; min-width:36px; min-height:36px; padding:6px; border-radius:50%; background:var(--soft); font-size:15px; color:var(--muted); }
+.catalog a.downloads { margin:0; }
