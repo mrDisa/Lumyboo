@@ -6,6 +6,7 @@ export interface TextPick { paragraph: string; start: number; end: number; text:
 export type PhraseLearningStatus = 'saved' | 'learning' | 'known';
 export interface SavedPhrase extends TextPick {
  id: string; bookId: string; version: string; chapter: number; createdAt: string;
+ lemma?: string;
  translated?: SavedTranslation;
  learningStatus?: PhraseLearningStatus;
  review?: import('./vocabulary-review').PhraseReviewState;
@@ -25,6 +26,17 @@ export async function saveManualTranslation(id: string, text: string, store: Loc
   if (!row) throw new Error('Запись уже удалена. Обнови словарь.');
   await store.phrases.update(id, { translated: { text: row.text, sentence: row.context.replace(/\s+/g, ' '), translation, sentenceTranslation: '', provider: 'manual-v1' } });
  });
+}
+// A reader-supplied dictionary form, never inferred by stripping English endings.
+export function normalizeLemma(value: string) {
+ const lemma = value.normalize('NFKC').trim().toLowerCase().replace(/[’‘]/g, "'").replace(/[‐‑–]/g, '-').replace(/\s+/g, ' ');
+ if (lemma.length > 160 || (lemma && !/^[a-z]+(?:[' -][a-z]+)*$/.test(lemma))) throw new Error('Введи английское слово или выражение до 160 символов.');
+ return lemma;
+}
+export async function savePhraseLemma(id: string, value: string, store: LocalDatabase) {
+ const lemma = normalizeLemma(value);
+ const count = await store.phrases.update(id, { lemma: lemma || undefined });
+ if (!count) throw new Error('Запись уже удалена. Обнови словарь.');
 }
 // Keep offsets in UTF-16, the same units as DOM Range and string.slice.
 const wordPattern = /[A-Za-z]+(?:['’\-‐‑][A-Za-z]+)*/g;
@@ -88,7 +100,7 @@ export function findPhrases(rows: SavedPhrase[], query: string, books: Pick<Book
  return rows.filter(row => {
   if (status !== 'all' && phraseLearningStatus(row) !== status) return false;
   const book = books.find(book => book.id === row.bookId);
-  return [row.text, row.context, row.translated?.translation, book?.title, book?.author].some(value => value?.toLocaleLowerCase().includes(needle));
+  return [row.text, row.lemma, row.context, row.translated?.translation, book?.title, book?.author].some(value => value?.toLocaleLowerCase().includes(needle));
  }).sort((a, b) => b.createdAt.localeCompare(a.createdAt) || a.id.localeCompare(b.id));
 }
 

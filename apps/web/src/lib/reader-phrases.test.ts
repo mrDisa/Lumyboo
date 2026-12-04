@@ -147,3 +147,32 @@ it('keeps a personal translation through reload and review without merging meani
  await expect(saveManualTranslation(row.id, 'берег', guest)).rejects.toThrow('удалена');
  expect(await guest.phrases.get(row.id)).toBeUndefined();
 });
+
+it('normalizes a supplied dictionary form, searches it and preserves separate contexts and scopes', async () => {
+ const { normalizeLemma, savePhraseLemma, saveManualTranslation } = await import('./reader-phrases');
+ const guest = store(); const account = store('account:a');
+ const value = { ...pickPhrase('She gave up.', 4, 11, 'p')!, bookId: 'book', version: '1', chapter: 0 };
+ const row = await savePhrase(value, guest);
+ const other = await savePhrase({ ...value, paragraph: 'q' }, guest);
+ await savePhrase(value, account);
+ await saveManualTranslation(row.id, 'сдалась', guest);
+ await setPhraseLearningStatus(row.id, 'learning', guest);
+ const before = (await guest.phrases.get(row.id))!;
+ await savePhraseLemma(row.id, '  GIVE   UP  ', guest);
+ guest.close(); await guest.open();
+ expect(await guest.phrases.get(row.id)).toEqual({ ...before, lemma: 'give up' });
+ expect(findPhrases(await guest.phrases.toArray(), 'give up', []).map(row => row.id)).toEqual([row.id]);
+ expect(findPhrases(await guest.phrases.toArray(), 'gave up', [])).toHaveLength(2);
+ expect((await guest.phrases.get(other.id))!.lemma).toBeUndefined();
+ expect((await account.phrases.get(row.id))!.lemma).toBeUndefined();
+ expect(normalizeLemma('  DON’T  ')).toBe("don't");
+ expect(normalizeLemma('well‑known')).toBe('well-known');
+ for (const invalid of ['слово', 'give/up', 'a'.repeat(161)]) await expect(savePhraseLemma(row.id, invalid, guest)).rejects.toThrow();
+ expect((await guest.phrases.get(row.id))!.lemma).toBe('give up');
+ await savePhraseLemma(row.id, ' ', guest);
+ expect((await guest.phrases.get(row.id))!.lemma).toBeUndefined();
+ expect(await guest.outbox.count()).toBe(0);
+ await guest.phrases.delete(row.id);
+ await expect(savePhraseLemma(row.id, 'give up', guest)).rejects.toThrow('удалена');
+ expect(await guest.phrases.get(row.id)).toBeUndefined();
+});
