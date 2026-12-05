@@ -166,3 +166,8 @@ Pages использует `manifest`, а не отдельный набор б�
 Адаптер `gutenberg-text` закрепляет SHA-256 исходного файла, нормализованного литературного текста, границы разделов и полные условия источника. Подготовка проверяет, что каждый литературный блок сохранён ровно один раз и в исходном порядке. Аудио README, обрезанные и склеенные файлы отклоняются. Главы и стихотворные строки проверяются для конкретного издания до установки допуска.
 
 Уведомление Project Gutenberg показывается в карточке и читалке; полные условия включены в скачиваемый JSON и доступны по локальной ссылке. Проверка выпуска сверяет контрольную сумму общего файла условий. Печатные обложки и титульные листы проверяются отдельно от текста; происхождение, участники издания и отпечатки закреплены в `content/batches/world-classics-200.json`, реестре и соответствующем файле `docs/content-batches/`.
+
+
+### Visually reviewed PDF text
+
+For licensed editions without a usable text EPUB, `reviewed-pdf` accepts a visually checked transcription in `content/transcripts/<id>.json`. `source.sha256` pins the downloaded PDF, `transcriptSha256` pins the canonical transcript and `expectedSha256` pins the published content. The importer validates identity, locators, attribution and safe transcript paths; changing either source requires a new review. This adapter does not perform OCR or infer completeness or permission. Record the checked page range, omitted illustrations/front matter and all credited contributors in the edition review. Preserve the license terms and disclose changes in `sourceLicense`; separate cover clearance remains required. Preparation rechecks the local transcript on every run.

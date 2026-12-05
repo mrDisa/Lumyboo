@@ -904,5 +904,27 @@
     "rights": "Английский оригинал Beatrix Potter (1866–1943), прижизненная публикация 1905. Срок охраны для RU истёк; Project Gutenberg 15234 относит произведение к public domain в США. Полный текст рассказа без адаптации. Издательские выходные данные, современные адреса/правовые уведомления издателя и описания изображений не включены; точные границы закреплены SHA-256 абзацев. Иллюстрации отсутствуют. Все условия Gutenberg сохранены в sourceLicense и исходном EPUB. Обложка: Печатная обложка The Tale of the Pie and the Patty Pan, Frederick Warne & Co.; источник Commons описывает её как обложку первого издания 1905. Рисунок и оформление Beatrix Potter (1866–1943), историческая прижизненная публикация; механическая цифровая копия, public domain для RU. Стандартная миниатюра Wikimedia шириной 250 px, без других изменений. Это другое печатное издание по отношению к цифровой транскрипции; точный тираж транскрипции не устанавливается по обложке.",
     "sourceUrl": "https://www.gutenberg.org/ebooks/15234.epub.noimages",
     "coverSourceUrl": "https://commons.wikimedia.org/wiki/File:The_Tale_of_the_Pie_and_the_Patty-Pan_cover.jpg"
+  },
+  {
+    "id": "bd-a-very-busy-day",
+    "title": "A very busy day!",
+    "author": "Chisanga Mukuka",
+    "genre": "Рассказы",
+    "year": "2019",
+    "version": "1",
+    "workId": "bd-a-very-busy-day",
+    "language": "en",
+    "originalLanguage": "en",
+    "sourceNotice": "A very busy day! (2019), ISBN 978-1-928497-79-0. Written by Chisanga Mukuka; illustrated by El Marto; designed by Christian Mokuba; edited by Joey Kok, with the help of the Book Dash participants in Johannesburg on 26 October 2019. Book Dash: https://bookdash.org/books/a-very-busy-day/ Licensed under Creative Commons Attribution 4.0: https://creativecommons.org/licenses/by/4.0/ Changes for this text edition: text transcribed, line breaks normalized; illustrations, publisher preliminaries and the Free Kids Books advertisement omitted. The original Book Dash cover is unchanged. No endorsement by the creators is implied.",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "cover": 40,
+    "description": "Мама и ребёнок едут в город за покупками: машины, магазины, обувь и маленький подарок. Короткий английский оригинал с повторяющимися фразами. Полный текст рассказа без иллюстраций.",
+    "kind": "full",
+    "url": "/books/bd-a-very-busy-day.json",
+    "sha256": "89c8e8340ea1c9d4e1f7f221a75564bf2cf02bf8991d02422c7e4839cea8c135",
+    "bytes": 4139,
+    "rights": "Английский оригинал Book Dash (2019), ISBN 978-1-928497-79-0. В самом издании явно разрешены распространение и переработка по CC BY 4.0, включая коммерческое использование. Автор Chisanga Mukuka; иллюстратор El Marto; дизайнер Christian Mokuba; редактор Joey Kok. Все создатели, издатель, ссылка на источник/лицензию и изменения указаны в sourceLicense. Полный текст рассказа со с. 5–16 PDF (включая реплики приветствия со с. 11), без иллюстраций. Выходные страницы и добавленная реклама Free Kids Books исключены. Это не адаптированный graded reader. Обложка: Оригинальная обложка Book Dash для A very busy day! (2019), ISBN 978-1-928497-79-0, с официальной страницы английского издания; тот же рисунок и имена на обложке PDF. El Marto (illustration), Christian Mokuba (design), Chisanga Mukuka (writer), Joey Kok (editor); лицензия CC BY 4.0 в выходных данных издания. JPEG издателя сохранён без изменений; атрибуция и ссылка на лицензию указаны вместе с книгой.",
+    "sourceUrl": "https://freekidsbooks.org/wp-content/uploads/2020/05/a-very-busy-day_en_BookDash-FKB.pdf",
+    "coverSourceUrl": "https://bookdash.org/books/a-very-busy-day/"
   }
 ]

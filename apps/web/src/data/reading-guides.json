@@ -245,5 +245,18 @@
     "wordCount": 2801,
     "minLevel": "B2",
     "maxLevel": "B2"
+  },
+  {
+    "bookId": "bd-a-very-busy-day",
+    "version": "1",
+    "difficulty": "supported",
+    "format": "stories",
+    "reason": "Короткие фразы в настоящем времени, повторения и пары big/small помогают читать о знакомых покупках. Для A1 нужна опора: queue, trolley, flour и финальные bought/we’ve bought; есть приветствия на других языках. Редакционный ориентир, не валидированный CEFR.",
+    "chapter": 0,
+    "paragraph": "ch-1-p-2",
+    "sample": "We walk to the station and find people in a queue. Old people and young people, loud people and quiet people, all going to town.",
+    "wordCount": 210,
+    "minLevel": "A1",
+    "maxLevel": "A2"
   }
 ]

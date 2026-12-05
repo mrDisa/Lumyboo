@@ -82,7 +82,7 @@ it('prioritizes level over interests, and labels harder originals instead of cal
  const base = { version:'reading-v2' as const, level:'B2' as const, band:'independent' as const, genre:'Философия',format:'continuous' as const,length:'longer' as const };
  const result = recommendReading(books,base);
  expect(result.every(row=>!row.tooHard && row.guide.minLevel==='B2')).toBe(true);
- expect(recommendReading(books,{...base,level:'A1'}).every(row=>row.tooHard)).toBe(true);
+ expect(recommendReading(books,{...base,level:'pre-A1'}).every(row=>row.tooHard)).toBe(true);
  expect(recommendReading(books,{...base,level:'C1'})[0].book.id).toBe('pg-621');
 });
 it('has balanced, complete evidence at each target level and never awards C2', () => {
@@ -123,12 +123,12 @@ it('shows a single book level without a repeated range and respects edition chan
  expect(bookLevelLabel(book)).toBe('C1');expect(bookLevelLabel({...book,version:'changed'})).toBeUndefined();
 });
 
-it('offers a complete short B1 story before harder classics while preserving the A1 gap', () => {
+it('offers a complete short B1 story before harder classics while preserving the pre-A1 gap', () => {
  const base = {version:'reading-v2' as const,level:'B1' as const,band:'supported' as const,genre:'Философия',format:'continuous' as const,length:'longer' as const};
  const first = recommendReading(books,base)[0];
  expect(first.guide.minLevel).toBe('B1'); expect(first.tooHard).toBe(false);
  expect(first.guide.wordCount).toBeLessThan(1500);
- for (const level of ['A1'] as const) expect(recommendReading(books,{...base,level}).every(row=>row.tooHard)).toBe(true);
+ for (const level of ['pre-A1'] as const) expect(recommendReading(books,{...base,level}).every(row=>row.tooHard)).toBe(true);
 });
 
 
@@ -137,8 +137,10 @@ it('matches a short supported A2 story ahead of B1 originals regardless of other
  const result = recommendReading(books,profile);
  expect(result[0].book.id).toBe('pg-14848'); expect(result[0].tooHard).toBe(false);
  expect(result[0].guide.wordCount).toBeLessThan(400);
- expect(result.slice(1)).toHaveLength(2); expect(result.slice(1).every(row=>row.tooHard)).toBe(true);
- expect(recommendReading(books,{...profile,level:'A1'}).every(row=>row.tooHard)).toBe(true);
+ expect(result.slice(1)).toHaveLength(2); expect(result.filter(row=>row.guide.minLevel==='B1').every(row=>row.tooHard)).toBe(true);
+ const a1 = recommendReading(books,{...profile,level:'A1'});
+ expect(a1[0].book.id).toBe('bd-a-very-busy-day'); expect(a1[0].tooHard).toBe(false);
+ expect(a1[0].guide.wordCount).toBe(210);
 });
 
 
@@ -151,4 +153,17 @@ it('publishes the ten narratives with source terms and keeps modern publisher ma
   expect(content.sourceLicense.terms.length).toBeGreaterThan(10000);
   expect(readingGuides.find(guide=>guide.bookId===id)?.minLevel).toMatch(/^B[12]$/);
  }
+});
+
+it('keeps the first A1 text complete and credits every Book Dash creator', async()=>{
+ const book=books.find(book=>book.id==='bd-a-very-busy-day')!;
+ expect(book).toMatchObject({kind:'full',language:'en',originalLanguage:'en',cover:40});
+ const content=JSON.parse(await readFile(new URL('../../public/books/bd-a-very-busy-day.json',import.meta.url),'utf8'));
+ const paragraphs=content.chapters[0].paragraphs;
+ expect(paragraphs).toHaveLength(11);
+ expect(paragraphs[0].text).toBe('Today is a very busy day! Mama and I have lots of things to do and see.');
+ expect(paragraphs.at(-1).text).toBe('Back at home, in our quiet house, I take out the special gift that Mama bought just for me!');
+ expect(paragraphs[6].text).toBe('Hello! Bonjour! Ola! Jambo!');
+ expect(content.sourceLicense.notice).toBe(book.sourceNotice);
+ for(const name of ['Chisanga Mukuka','El Marto','Christian Mokuba','Joey Kok','https://creativecommons.org/licenses/by/4.0/','illustrations']) expect(content.sourceLicense.notice).toContain(name);
 });

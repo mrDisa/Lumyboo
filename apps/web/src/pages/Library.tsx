@@ -152,7 +152,7 @@ function BookDetailEdition({ bookId }: { bookId?: string }) {
       <ReadingEntry entry={reading} bookId={book.id} label={continuing ? 'Продолжить чтение' : 'Начать читать'} />
       {continuing && <p className="book-resume" role="status">{reading.accountMode ? 'Место аккаунта на устройстве' : 'Гостевое место на устройстве'} · глава {position.chapter + 1}</p>}
       <button className="secondary book-shelf" aria-pressed={!!saved} onClick={() => void act(() => toggleShelf(book.id))}><Icon name="books" />{saved ? 'На полке · убрать' : 'Добавить на полку'}</button>
-      {book.sourceNotice && <section className="source-license" aria-label="Условия источника"><p>{book.sourceNotice}</p>{book.licenseUrl && <a href={book.licenseUrl.startsWith('/') ? assetUrl(book.licenseUrl) : book.licenseUrl} target="_blank" rel="noreferrer">Project Gutenberg · полные условия ↗</a>}</section>}
+      {book.sourceNotice && <section className="source-license" aria-label="Условия источника"><p>{book.sourceNotice}</p>{book.licenseUrl && <a href={book.licenseUrl.startsWith('/') ? assetUrl(book.licenseUrl) : book.licenseUrl} target="_blank" rel="noreferrer">Полные условия использования ↗</a>}</section>}
     </article>
     <section className="book-about section"><h2>Об истории</h2><p className="description">{book.description}</p></section>
     <section className="book-offline section" aria-label="Загрузка книги">

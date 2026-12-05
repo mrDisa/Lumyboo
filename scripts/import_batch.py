@@ -273,7 +273,29 @@ def literary_range(content, anchors, title):
 def import_book(book, downloader, root=None):
     source = book['source']
     records = []
-    if source['type'] == 'epub':
+    if source['type'] == 'reviewed-pdf':
+        # PDF extraction is not treated as a reviewed literary transcription.
+        # Bind the visually checked transcript to both the source and its bytes.
+        raw = downloader.get(source['url'], MAX_ARCHIVE)
+        if not raw.startswith(b'%PDF-') or digest(raw) != source.get('sha256'):
+            raise ValueError('PDF source differs from reviewed SHA-256')
+        base = Path(root or ROOT).resolve()
+        name = source.get('transcriptFile', '')
+        if not re.fullmatch(r'content/transcripts/[a-z0-9-]+\.json', name):
+            raise ValueError('Invalid reviewed transcript path')
+        path = (base / name).resolve()
+        if not path.is_relative_to(base / 'content/transcripts') or path.stat().st_size > 8 * 1024 * 1024:
+            raise ValueError('Invalid reviewed transcript path or size')
+        transcript = path.read_bytes()
+        if digest(transcript) != source.get('transcriptSha256'):
+            raise ValueError('Reviewed transcript changed')
+        content = json.loads(transcript)
+        if (not content.get('sourceLicense', {}).get('terms') or not book.get('sourceNotice')
+                or content['sourceLicense'].get('notice') != book['sourceNotice']):
+            raise ValueError('Missing reviewed transcript attribution')
+        records.extend([{'url': source['url'], 'sha256': digest(raw)},
+                        {'file': name, 'sha256': digest(transcript), 'role': 'reviewed-transcription'}])
+    elif source['type'] == 'epub':
         raw = staged_bytes(source['file'], source.get('sha256'), MAX_ARCHIVE, root) if source.get('file') else downloader.get(source['url'], MAX_ARCHIVE)
         if source.get('sha256') and digest(raw) != source['sha256']:
             raise ValueError('EPUB source differs from reviewed SHA-256')
@@ -519,7 +541,7 @@ def prepare(value, output, downloader, registry=None, resume=True):
         checkpoint = checkpoints / f'{book["id"]}.json'
         try:
             previous = None
-            if resume and not book['source'].get('file') and checkpoint.is_file() and hasattr(downloader, 'cached_digest'):
+            if resume and book['source']['type'] != 'reviewed-pdf' and not book['source'].get('file') and checkpoint.is_file() and hasattr(downloader, 'cached_digest'):
                 try:
                     saved = json.loads(checkpoint.read_text())
                     raw = (output / f'{book["id"]}.json').read_bytes()

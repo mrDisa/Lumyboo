@@ -33,6 +33,41 @@ class Download:
 
 
 class BatchTests(unittest.TestCase):
+    def test_reviewed_pdf_pins_source_transcript_and_attribution(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            path = root / 'content/transcripts/story.json'
+            path.parent.mkdir(parents=True)
+            content = {'id': 'test-book', 'version': '1', 'chapters': [
+                {'id': 'ch-1', 'title': 'Story', 'paragraphs': [{'id': 'p-1', 'text': 'A story.'}]}],
+                'sourceLicense': {'notice': 'Creator, CC BY 4.0; text transcribed.', 'terms': 'License terms'}}
+            raw = json_bytes(content); path.write_bytes(raw)
+            pdf = b'%PDF-1.4 reviewed source bytes'
+            b = book(); b['sourceNotice'] = content['sourceLicense']['notice']
+            b['source'] = {'type': 'reviewed-pdf', 'url': 'https://example.org/book.pdf',
+                'sha256': digest(pdf), 'transcriptFile': 'content/transcripts/story.json',
+                'transcriptSha256': digest(raw)}
+            d = Download({b['source']['url']: pdf})
+            imported, records = import_book(b, d, root)
+            self.assertEqual(imported, content)
+            self.assertEqual(records[1]['sha256'], digest(raw))
+            for change, message in [({'sha256': digest(b'changed')}, 'PDF source'),
+                                    ({'transcriptSha256': digest(b'changed')}, 'transcript changed'),
+                                    ({'transcriptFile': '../story.json'}, 'transcript path')]:
+                changed = copy.deepcopy(b); changed['source'].update(change)
+                with self.assertRaisesRegex(ValueError, message):
+                    import_book(changed, d, root)
+            changed = copy.deepcopy(b); changed['sourceNotice'] = 'Missing credit'
+            with self.assertRaisesRegex(ValueError, 'attribution'):
+                import_book(changed, d, root)
+            changed = copy.deepcopy(b); changed['id'] = 'another-book'
+            with self.assertRaisesRegex(ValueError, 'identity'):
+                import_book(changed, d, root)
+            outside = root / 'outside.json'; outside.write_bytes(raw)
+            path.unlink(); path.symlink_to(outside)
+            with self.assertRaisesRegex(ValueError, 'transcript path'):
+                import_book(b, d, root)
+
     def test_letters_play_roles_and_excerpt_controls_preserve_literary_text(self):
         b = book(); b['source']['preserveVerse'] = True
         raw = page(body='<eh><h1>Редакторское название</h1><a class="ex_sref">показать весь текст</a></eh>'
