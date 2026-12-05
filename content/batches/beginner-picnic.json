@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 2,
+  "id": "beginner-picnic",
+  "targetTerritories": [
+    "RU"
+  ],
+  "scope": "One openly licensed English original for a supported initial reading attempt. A1–A2 is editorial, not an externally validated classification.",
+  "books": [
+    {
+      "id": "bd-a-beautiful-day",
+      "workId": "bd-a-beautiful-day",
+      "title": "A Beautiful Day",
+      "author": "Elana Bregin",
+      "genre": "Рассказы",
+      "year": "2015",
+      "version": "1",
+      "language": "en",
+      "originalLanguage": "en",
+      "source": {
+        "type": "reviewed-pdf",
+        "url": "https://bookspring.org/wp-content/uploads/2024/10/A-Beautiful-Day_English.pdf.pdf",
+        "sha256": "ab2d615b28d46ea93272576a7e9659c32d6f4d21a21a501e5522b2fbb6a49853",
+        "transcriptFile": "content/transcripts/bd-a-beautiful-day.json",
+        "transcriptSha256": "10822096c2d2c44e8532f00e4ea3caaf4ee186ac81d10367c181ce16526ac5e9",
+        "edition": "Book Dash English original, Durban 7 November 2015; ISBN 978-1-928318-15-6. Visually reviewed complete written narrative on PDF pages 3–13, cross-checked against the publisher HTML edition https://bookdash.github.io/bookdash-books/a-beautiful-day/en/. Dialogue grouped by spread; line breaks normalized. Illustrations and publisher preliminaries omitted. Pages 6 and 14 contain only illustrations."
+      },
+      "review": {
+        "textApproved": true,
+        "rightsApproved": true,
+        "rightsBasis": "Английский оригинал Book Dash (2015), ISBN 978-1-928318-15-6. Автор Elana Bregin, иллюстратор Lindy Pelzl, дизайнер Raeesah Vawda; созданы в Durban 7 ноября 2015. Лицензия CC BY 4.0 явно указана на с. 2 PDF и официальной HTML-версии издателя; разрешены распространение и переработка, включая коммерческое использование. Создатели, источник, лицензия и изменения указаны в sourceLicense. Весь письменный рассказ со с. 3–13 сохранён; иллюстрации и выходные страницы исключены. Это не адаптация graded reader.",
+        "description": "Николас, его семья, друг Джейкоб и животные отправляются на пикник к реке. Короткие диалоги о прогулке, играх и возвращении домой. Полный текст рассказа без иллюстраций."
+      },
+      "cover": {
+        "approved": true,
+        "id": 41,
+        "url": "https://bookdash.org/wp-content/uploads/2016/01/a-beautiful-day_cover_20160104.jpg",
+        "sourceUrl": "https://bookdash.org/books/a-beautiful-day/",
+        "rightsBasis": "Оригинальная обложка английского издания Book Dash A Beautiful Day, ISBN 978-1-928318-15-6, с сайта издателя. Совпадает с с. 1 PDF. Lindy Pelzl (illustration), Raeesah Vawda (design), Elana Bregin (writer); CC BY 4.0 в выходных данных. JPEG сохранён без изменений, все имена и ссылки на источник/лицензию приведены вместе с книгой.",
+        "sha256": "38e0ace5963447616980a194008984cc48693fc03d715ff163442c2392e4a7c0"
+      },
+      "clearance": {
+        "original": "original-bd-beautiful-day",
+        "translation": null,
+        "edition": "edition-bd-beautiful-day",
+        "cover": "cover-bd-beautiful-day"
+      },
+      "sourceNotice": "A Beautiful Day (2015), ISBN 978-1-928318-15-6. Written by Elana Bregin; illustrated by Lindy Pelzl; designed by Raeesah Vawda, with the help of the Book Dash participants in Durban on 7 November 2015. Book Dash: https://bookdash.org/books/a-beautiful-day/ Licensed under Creative Commons Attribution 4.0: https://creativecommons.org/licenses/by/4.0/ Changes for this text edition: text transcribed, line breaks normalized and dialogue grouped by spread; illustrations and publisher preliminaries omitted. The original Book Dash cover is unchanged. No endorsement by the creators is implied.",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "expectedSha256": "10822096c2d2c44e8532f00e4ea3caaf4ee186ac81d10367c181ce16526ac5e9"
+    }
+  ]
+}

@@ -258,5 +258,18 @@
     "wordCount": 210,
     "minLevel": "A1",
     "maxLevel": "A2"
+  },
+  {
+    "bookId": "bd-a-beautiful-day",
+    "version": "1",
+    "difficulty": "supported",
+    "format": "stories",
+    "reason": "Короткие диалоги о семье, друзьях и пикнике; повторяются says, can и простые просьбы. Для A1 нужна опора: I’ll race you, I won, you’ve got и I bet. Иллюстрации отсутствуют. Диапазон редакционный, не валидированный CEFR.",
+    "chapter": 0,
+    "paragraph": "ch-1-p-1",
+    "sample": "“What a beautiful day,” says Mom. “Wake up Nicholas.” “Hello sun,” says Nicholas. “Good morning birds.”",
+    "wordCount": 126,
+    "minLevel": "A1",
+    "maxLevel": "A2"
   }
 ]

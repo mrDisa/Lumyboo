@@ -167,7 +167,7 @@ it('offers suitable A1 and A2 texts while keeping pre-A1 explicit',()=>{
  expect(a2).toContain('href="/book/pg-14848"');expect(a2).not.toContain('href="/book/pg-14838"');
  state.snapshot={scope:'guest',profile:{version:'reading-v2',level:'A1',band:'supported',genre:'',format:'any'}};
  const a1=renderToStaticMarkup(<Catalog/>);
- expect(a1).toContain('href="/book/bd-a-very-busy-day"');expect(a1).not.toContain('href="/book/pg-14848"');
+ expect(a1).toContain('href="/book/bd-a-beautiful-day"');expect(a1).toContain('href="/book/bd-a-very-busy-day"');expect(a1).not.toContain('href="/book/pg-14848"');
  state.snapshot={scope:'guest',profile:{version:'reading-v2',level:'pre-A1',band:'start',genre:'',format:'any'}};
  expect(renderToStaticMarkup(<Catalog/>)).toContain('В каталоге пока нет книг для первых шагов');
 });

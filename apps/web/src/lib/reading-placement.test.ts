@@ -137,10 +137,11 @@ it('matches a short supported A2 story ahead of B1 originals regardless of other
  const result = recommendReading(books,profile);
  expect(result[0].book.id).toBe('pg-14848'); expect(result[0].tooHard).toBe(false);
  expect(result[0].guide.wordCount).toBeLessThan(400);
- expect(result.slice(1)).toHaveLength(2); expect(result.filter(row=>row.guide.minLevel==='B1').every(row=>row.tooHard)).toBe(true);
+ expect(result.slice(1)).toHaveLength(2); expect(result.slice(1).every(row=>row.guide.minLevel==='A1' && !row.tooHard)).toBe(true);
  const a1 = recommendReading(books,{...profile,level:'A1'});
- expect(a1[0].book.id).toBe('bd-a-very-busy-day'); expect(a1[0].tooHard).toBe(false);
- expect(a1[0].guide.wordCount).toBe(210);
+ expect(a1.slice(0,2).map(row=>row.book.id)).toEqual(['bd-a-beautiful-day','bd-a-very-busy-day']);
+ expect(a1.slice(0,2).every(row=>!row.tooHard)).toBe(true);
+ expect(a1[0].guide.wordCount).toBe(126);
 });
 
 
