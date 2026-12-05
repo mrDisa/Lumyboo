@@ -159,3 +159,13 @@ it('keeps the current book ahead of assessment drafts and removes catalogue card
  expect(html.indexOf('Продолжить чтение')).toBeLessThan(html.indexOf('Продолжить незавершённую оценку'));
  expect(html).not.toContain('book-hero');expect(html).not.toContain('book-grid');expect(html).not.toContain('Персональный подбор');expect(html).not.toContain('Изменить цель чтения');
 });
+
+
+it('offers the A2 story while keeping the missing A1 level explicit',()=>{
+ state.snapshot={scope:'guest',profile:{version:'reading-v2',level:'A2',band:'supported',genre:'',format:'any'}};
+ const a2=renderToStaticMarkup(<Catalog/>);
+ expect(a2).toContain('href="/book/pg-14848"');expect(a2).not.toContain('href="/book/pg-14838"');
+ state.snapshot={scope:'guest',profile:{version:'reading-v2',level:'A1',band:'supported',genre:'',format:'any'}};
+ const a1=renderToStaticMarkup(<Catalog/>);
+ expect(a1).toContain('В каталоге пока нет книг для A1');expect(a1).not.toContain('href="/book/pg-14848"');
+});

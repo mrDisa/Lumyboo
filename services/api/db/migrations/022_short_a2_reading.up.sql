@@ -1,0 +1,5 @@
+BEGIN;
+INSERT INTO book_versions(book_id,version,title,author,genre,rights_status,rights_basis,content_hash,object_key) VALUES
+ ('pg-14848', '1', 'The Story of Miss Moppet', 'Beatrix Potter', 'Рассказы', 'approved', 'Английский оригинал Beatrix Potter (1866–1943), прижизненная публикация Frederick Warne & Co., 1906. Срок охраны в RU истёк; выбранное издание Project Gutenberg 14848 относится к public domain в США. Полный текст без упрощения и издательские выходные данные сохранены. Иллюстрации и служебная строка конца электронного издания не включены. Полные условия Project Gutenberg сохранены вместе с текстом. Обложка: Печатная обложка The Story of Miss Moppet, Frederick Warne & Co., с названием и именем Beatrix Potter (1866–1943); скан Wikimedia Commons, описанный источником как обложка первого издания 1906. Точный тираж независимо не установлен; текст взят из другого цифрового источника. Исторический рисунок автора и оформление, общественное достояние в RU. JPEG 163×195 сохранён без изменений.', '1c7ef03bc41767d48a6800b20cd993c5b9d82a0a342df58b02f47203d9168509', '/books/pg-14848.json')
+ON CONFLICT(book_id,version) DO NOTHING;
+COMMIT;

@@ -18,7 +18,7 @@ def body_blocks(raw, encoding='utf-8-sig'):
     # Some mirrors wrap a legacy edition in a new numeric envelope. All starts
     # must precede all ends; concatenated or truncated books still fail closed.
     body = text[start[-1].end():end[0].start()].strip()
-    legacy_end = re.search(r'^End of (?:the )?Project Gutenberg(?:[’\']s)?\s+(?:EBook|Etext)', body, re.M | re.I)
+    legacy_end = re.search(r'^End of (?:the )?Project Gutenberg(?:(?:[’\']s)?\s+(?:EBook|Etext)\b|[’\']s[ \t]+)', body, re.M | re.I)
     if legacy_end:
         body = body[:legacy_end.start()].rstrip()
     notes = re.search(r'^\s*[_\[]?Transcriber[’\']?s? Notes?[_\]]?\s*[:.]?\s*$', body, re.M | re.I)

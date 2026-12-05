@@ -102,5 +102,18 @@
     "wordCount": 984,
     "minLevel": "B1",
     "maxLevel": "B1"
+  },
+  {
+    "bookId": "pg-14848",
+    "version": "1",
+    "difficulty": "supported",
+    "format": "stories",
+    "reason": "Повторяющиеся фразы This is, действия в настоящем времени и два героя помогают следить за коротким сюжетом. Слова duster, bell-pull и выражения make fun of, wriggle out потребуют опоры; встречается Present Perfect. Это оригинал, а не адаптация A1.",
+    "chapter": 0,
+    "paragraph": "ch-1-p-9",
+    "sample": "This is the Mouse peeping out behind the cupboard, and making fun of Miss Moppet. He is not afraid of a kitten.",
+    "wordCount": 261,
+    "minLevel": "A2",
+    "maxLevel": "A2"
   }
 ]

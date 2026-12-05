@@ -54,6 +54,13 @@ class GutenbergTests(unittest.TestCase):
                '*** END OF THE PROJECT GUTENBERG EBOOK A LONG\nTITLE ***\n').encode()
         self.assertEqual(body_blocks(raw), ['Title', 'Actual story.'])
 
+    def test_legacy_possessive_footer_without_ebook_keeps_the_final_story_paragraph(self):
+        raw = RAW.replace(b"*** END OF THE PROJECT GUTENBERG EBOOK 1 ***",
+                          b"End of Project Gutenberg's The Story of Miss Moppet, by Beatrix Potter\n\n"
+                          b"*** END OF THE PROJECT GUTENBERG EBOOK 1 ***")
+        self.assertEqual(body_blocks(raw), body_blocks(RAW))
+        self.assertEqual(body_blocks(raw)[-1], '[1] An original annotation.')
+
     def test_changed_source_body_license_and_invalid_sections_fail_closed(self):
         for key, value in [('sha256', '0' * 64), ('bodySha256', '0' * 64),
                            ('licenseSha256', '0' * 64), ('chapterStarts', [2, 1]),

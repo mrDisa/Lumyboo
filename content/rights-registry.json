@@ -2003,11 +2003,12 @@
       "reviewer": "source-and-printed-edition-review",
       "reviewedAt": "2026-12-05",
       "kind": "original",
-      "basis": "Прижизненный английский текст 1902 года и оформление автора Beatrix Potter, умершей в 1943. Срок охраны оценён по ст. 1281–1282 ГК РФ; даже добавление четырёх военных лет не продлевает охрану до 2026 года. Переводы и современные адаптации не включены.",
+      "basis": "Прижизненные английские тексты The Tale of Peter Rabbit (1902), The Story of Miss Moppet (1906) и историческое оформление автора Beatrix Potter, умершей в 1943. Срок охраны оценён по ст. 1281–1282 ГК РФ; даже добавление четырёх военных лет не продлевает охрану до 2026 года. Переводы и современные адаптации не включены.",
       "evidence": [
         "https://www.gutenberg.org/ebooks/14838",
         "https://www.nationaltrust.org.uk/discover/history/art-collections/the-stories-behind-the-works-of-beatrix-potter",
-        "https://www.consultant.ru/document/cons_doc_LAW_64629/675b81f0bc9b8ecd68ea332ecfd9d1562541fb98/"
+        "https://www.consultant.ru/document/cons_doc_LAW_64629/675b81f0bc9b8ecd68ea332ecfd9d1562541fb98/",
+        "https://www.gutenberg.org/ebooks/14848"
       ],
       "author": "Beatrix Potter"
     },
@@ -2047,6 +2048,43 @@
         "https://www.gutenberg.org/ebooks/14838"
       ],
       "coverFingerprint": "e55f2abada51c90b0e64e99c338c20115453a50d6ca372241fb528172b538322"
+    },
+    "edition-pg-14848": {
+      "status": "approved",
+      "territories": [
+        "RU"
+      ],
+      "reviewer": "source-and-printed-edition-review",
+      "reviewedAt": "2026-12-05",
+      "kind": "edition",
+      "basis": "Английский оригинал Beatrix Potter (1866–1943), прижизненная публикация Frederick Warne & Co., 1906. Срок охраны в RU истёк; выбранное издание Project Gutenberg 14848 относится к public domain в США. Полный текст без упрощения и издательские выходные данные сохранены. Иллюстрации и служебная строка конца электронного издания не включены. Полные условия Project Gutenberg сохранены вместе с текстом.",
+      "evidence": [
+        "https://www.gutenberg.org/ebooks/14848",
+        "https://www.gutenberg.org/ebooks/14848.txt.utf-8",
+        "https://www.gutenberg.org/files/14848/14848-h/14848-h.htm",
+        "https://gutenberg.pglaf.org/2/1/9/2197/2197-h/2197-h.htm"
+      ],
+      "sourceFingerprint": "ede1bb5414fafd5646113e9ae864784ac8b17cbcadbac35434bc8a9475e8aa5d",
+      "textSha256": "1c7ef03bc41767d48a6800b20cd993c5b9d82a0a342df58b02f47203d9168509",
+      "contributors": [
+        "original-beatrix-potter",
+        null
+      ]
+    },
+    "cover-pg-14848": {
+      "status": "approved",
+      "territories": [
+        "RU"
+      ],
+      "reviewer": "source-and-printed-edition-review",
+      "reviewedAt": "2026-12-05",
+      "kind": "printed-cover",
+      "basis": "Печатная обложка The Story of Miss Moppet, Frederick Warne & Co., с названием и именем Beatrix Potter (1866–1943); скан Wikimedia Commons, описанный источником как обложка первого издания 1906. Точный тираж независимо не установлен; текст взят из другого цифрового источника. Исторический рисунок автора и оформление, общественное достояние в RU. JPEG 163×195 сохранён без изменений.",
+      "evidence": [
+        "https://commons.wikimedia.org/wiki/File:Story_of_Miss_Moppet.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/9/94/Story_of_Miss_Moppet.jpg"
+      ],
+      "coverFingerprint": "f23c94a01ebc54837438615eda35da4c74105f51608848cd4d347043be11cc65"
     }
   }
 }

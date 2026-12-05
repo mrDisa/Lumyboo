@@ -123,10 +123,20 @@ it('shows a single book level without a repeated range and respects edition chan
  expect(bookLevelLabel(book)).toBe('C1');expect(bookLevelLabel({...book,version:'changed'})).toBeUndefined();
 });
 
-it('offers a complete short B1 story before harder classics while preserving the A1/A2 gap', () => {
+it('offers a complete short B1 story before harder classics while preserving the A1 gap', () => {
  const base = {version:'reading-v2' as const,level:'B1' as const,band:'supported' as const,genre:'Философия',format:'continuous' as const,length:'longer' as const};
  const first = recommendReading(books,base)[0];
  expect(first.book.id).toBe('pg-14838'); expect(first.tooHard).toBe(false);
  expect(first.guide.wordCount).toBeLessThan(1500);
- for (const level of ['A1','A2'] as const) expect(recommendReading(books,{...base,level}).every(row=>row.tooHard)).toBe(true);
+ for (const level of ['A1'] as const) expect(recommendReading(books,{...base,level}).every(row=>row.tooHard)).toBe(true);
+});
+
+
+it('matches a short supported A2 story ahead of B1 originals regardless of other preferences', () => {
+ const profile = {version:'reading-v2' as const,level:'A2' as const,band:'supported' as const,genre:'Философия',format:'continuous' as const,length:'longer' as const};
+ const result = recommendReading(books,profile);
+ expect(result[0].book.id).toBe('pg-14848'); expect(result[0].tooHard).toBe(false);
+ expect(result[0].guide.wordCount).toBeLessThan(400);
+ expect(result.find(row=>row.book.id==='pg-14838')?.tooHard).toBe(true);
+ expect(recommendReading(books,{...profile,level:'A1'}).every(row=>row.tooHard)).toBe(true);
 });

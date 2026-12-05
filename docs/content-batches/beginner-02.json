@@ -1,0 +1,43 @@
+[
+  {
+    "id": "pg-14848",
+    "version": "1",
+    "title": "The Story of Miss Moppet",
+    "author": "Beatrix Potter",
+    "source": {
+      "licenseSourceUrl": "https://gutenberg.pglaf.org/2/1/9/2197/2197-h/2197-h.htm",
+      "licenseSourceSha256": "6183e8507794ce8c34f86fa72246b4c8573b5ebde703486b379c8708a8dba121",
+      "licenseSha256": "8f652e17d276531729f0ab9bf096b36b76c8a2391e5a099d2844afc9ac28beef",
+      "notice": "This eBook is for the use of anyone anywhere in the United States and most other parts of the world at no cost and with almost no restrictions whatsoever. You may copy it, give it away or re-use it under the terms of the Project Gutenberg License included with this eBook or online at www.gutenberg.org. If you are not located in the United States, you'll have to check the laws of the country where you are located before using this ebook.",
+      "type": "gutenberg-text",
+      "url": "https://www.gutenberg.org/ebooks/14848.txt.utf-8",
+      "encoding": "utf-8-sig",
+      "sha256": "cd8d876248cb0136b6852e753d0c046c2d35232e8c1e29d5653e2ed52fb83181",
+      "chapterStarts": [],
+      "lineBlocks": [],
+      "edition": "The Story of Miss Moppet; English original, first published Frederick Warne & Co., 1906; Project Gutenberg 14848. Complete literary text and publisher front matter preserved, illustrations omitted. Electronic service footer excluded.",
+      "bodySha256": "8060e3611eb1c4bf696a698eecb16b1cd5e8dc4191c6ebfbc6528765e4d71389"
+    },
+    "sourceFiles": [
+      {
+        "url": "https://www.gutenberg.org/ebooks/14848.txt.utf-8",
+        "sha256": "cd8d876248cb0136b6852e753d0c046c2d35232e8c1e29d5653e2ed52fb83181"
+      },
+      {
+        "url": "https://gutenberg.pglaf.org/2/1/9/2197/2197-h/2197-h.htm",
+        "sha256": "6183e8507794ce8c34f86fa72246b4c8573b5ebde703486b379c8708a8dba121",
+        "role": "redistribution-license"
+      }
+    ],
+    "textSha256": "1c7ef03bc41767d48a6800b20cd993c5b9d82a0a342df58b02f47203d9168509",
+    "rightsBasis": "Английский оригинал Beatrix Potter (1866–1943), прижизненная публикация Frederick Warne & Co., 1906. Срок охраны в RU истёк; выбранное издание Project Gutenberg 14848 относится к public domain в США. Полный текст без упрощения и издательские выходные данные сохранены. Иллюстрации и служебная строка конца электронного издания не включены. Полные условия Project Gutenberg сохранены вместе с текстом.",
+    "cover": {
+      "approved": true,
+      "id": 29,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/94/Story_of_Miss_Moppet.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Story_of_Miss_Moppet.jpg",
+      "rightsBasis": "Печатная обложка The Story of Miss Moppet, Frederick Warne & Co., с названием и именем Beatrix Potter (1866–1943); скан Wikimedia Commons, описанный источником как обложка первого издания 1906. Точный тираж независимо не установлен; текст взят из другого цифрового источника. Исторический рисунок автора и оформление, общественное достояние в RU. JPEG 163×195 сохранён без изменений.",
+      "sha256": "754099b21f1096625a30d6579c7a02d0a3a9232e297f3f83cd7726d48933c7c7"
+    }
+  }
+]

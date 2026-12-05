@@ -662,5 +662,27 @@
     "rights": "Английский оригинал Beatrix Potter (1866–1943), прижизненная публикация Frederick Warne & Co., 1902. Срок охраны в RU истёк; выбранное издание Project Gutenberg 14838 относится к public domain в США. Полный литературный текст сохранён без упрощения, издательские выходные данные сохранены, иллюстрации исключены. Условия Project Gutenberg включены вместе с текстом. Обложка: Скан печатной обложки The Tale of Peter Rabbit, Frederick Warne & Co., из цифрового издания Project Gutenberg 14838. Автор рисунка и оформления Beatrix Potter (1866–1943); прижизненная публикация 1902. Историческая обложка без изменений; общественное достояние в RU. Точный тираж скана не установлен.",
     "sourceUrl": "https://www.gutenberg.org/ebooks/14838.txt.utf-8",
     "coverSourceUrl": "https://www.gutenberg.org/files/14838/14838-h/14838-h.htm"
+  },
+  {
+    "id": "pg-14848",
+    "title": "The Story of Miss Moppet",
+    "author": "Beatrix Potter",
+    "genre": "Рассказы",
+    "year": "1906",
+    "version": "1",
+    "workId": "pg-14848",
+    "language": "en",
+    "originalLanguage": "en",
+    "sourceNotice": "This eBook is for the use of anyone anywhere in the United States and most other parts of the world at no cost and with almost no restrictions whatsoever. You may copy it, give it away or re-use it under the terms of the Project Gutenberg License included with this eBook or online at www.gutenberg.org. If you are not located in the United States, you'll have to check the laws of the country where you are located before using this ebook.",
+    "licenseUrl": "/licenses/project-gutenberg.txt",
+    "cover": 29,
+    "description": "Котёнок Мисс Моппет пытается перехитрить мышонка — но он тоже умеет хитрить. Очень короткая законченная история на английском с повторяющимися фразами. Оригинал без упрощения; несколько редких слов потребуют разбора.",
+    "kind": "full",
+    "url": "/books/pg-14848.json",
+    "sha256": "1c7ef03bc41767d48a6800b20cd993c5b9d82a0a342df58b02f47203d9168509",
+    "bytes": 21324,
+    "rights": "Английский оригинал Beatrix Potter (1866–1943), прижизненная публикация Frederick Warne & Co., 1906. Срок охраны в RU истёк; выбранное издание Project Gutenberg 14848 относится к public domain в США. Полный текст без упрощения и издательские выходные данные сохранены. Иллюстрации и служебная строка конца электронного издания не включены. Полные условия Project Gutenberg сохранены вместе с текстом. Обложка: Печатная обложка The Story of Miss Moppet, Frederick Warne & Co., с названием и именем Beatrix Potter (1866–1943); скан Wikimedia Commons, описанный источником как обложка первого издания 1906. Точный тираж независимо не установлен; текст взят из другого цифрового источника. Исторический рисунок автора и оформление, общественное достояние в RU. JPEG 163×195 сохранён без изменений.",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/14848.txt.utf-8",
+    "coverSourceUrl": "https://commons.wikimedia.org/wiki/File:Story_of_Miss_Moppet.jpg"
   }
 ]
