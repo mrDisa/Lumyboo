@@ -6,7 +6,7 @@ from unittest.mock import patch
 import zipfile
 
 from import_batch import (Downloader, clearance_blockers, digest, import_book, json_bytes,
-                          reviewed_cover_bytes, staged_bytes, prepare, publish, fingerprint)
+                          reviewed_cover_bytes, staged_bytes, prepare, publish, fingerprint, literary_range)
 from import_epub import inspect_epub, normalize
 from prepare_books import prepare_inputs, source_url
 
@@ -114,6 +114,18 @@ class IntakeTests(unittest.TestCase):
             result=inspect_epub(path,'book','1',True)['content']
             self.assertEqual([p['text'] for p in result['chapters'][0]['paragraphs']],['First\nSecond','Nested paragraph.'])
 
+    def test_legacy_picture_placeholders_do_not_duplicate_text_and_tables_keep_cell_order(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path=epub(Path(directory)/'book.epub')
+            with zipfile.ZipFile(path) as z: files={n:z.read(n) for n in z.namelist()}
+            files['OPS/story.xhtml']=b'<html><body><h1>Title</h1><table><tr><td><span id="img_pic.jpg" title="">First paragraph.</span></td><td><p>First paragraph.</p></td></tr><tr><td>Second cell.</td><td><p>Last paragraph.</p></td></tr></table></body></html>'
+            with zipfile.ZipFile(path,'w') as z:
+                for name,raw in files.items(): z.writestr(name,raw)
+            result=inspect_epub(path,'book','1',True)
+            self.assertEqual([p['text'] for p in result['content']['chapters'][0]['paragraphs']],['First paragraph.','Second cell.','Last paragraph.'])
+            self.assertTrue(any('Табличная' in w for w in result['warnings']))
+            with self.assertRaises(ValueError): normalize(path,'book','1')
+
     def test_unsafe_book_does_not_prevent_other_books_being_prepared(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory); bad = epub(root / 'bad.epub', script=True); good = epub(root / 'good.epub')
@@ -158,6 +170,19 @@ class IntakeTests(unittest.TestCase):
             (root / '.content-staging').mkdir(); (root / '.content-staging/escape.epub').symlink_to(path)
             with self.assertRaisesRegex(ValueError, 'inside'):
                 staged_bytes('.content-staging/escape.epub', digest(path.read_bytes()), 100000, root)
+
+    def test_editorial_range_is_bound_to_unique_paragraphs_and_keeps_source_terms(self):
+        content={'id':'book','version':'1','sourceLicense':{'terms':'Keep license'},'chapters':[
+            {'id':'ch-1','title':'Front','paragraphs':[{'id':'p1','text':'Modern publisher notice.'},{'id':'p2','text':'Story begins.'}]},
+            {'id':'ch-2','title':'Chapter two','paragraphs':[{'id':'p3','text':'Story ends.'},{'id':'p4','text':'Back cover.'}]}]}
+        anchors={'firstSha256':digest(b'Story begins.'),'lastSha256':digest(b'Story ends.')}
+        result=literary_range(content,anchors,'Story')
+        self.assertEqual([p['text'] for c in result['chapters'] for p in c['paragraphs']],['Story begins.','Story ends.'])
+        self.assertEqual(result['chapters'][0]['title'],'Story');self.assertEqual(result['sourceLicense'],content['sourceLicense'])
+        for invalid in [dict(anchors,firstSha256='0'*64),dict(firstSha256=anchors['lastSha256'],lastSha256=anchors['firstSha256'])]:
+            with self.assertRaises(ValueError): literary_range(content,invalid,'Story')
+        content['chapters'][1]['paragraphs'].append({'id':'p5','text':'Story begins.'})
+        with self.assertRaisesRegex(ValueError,'ambiguous'): literary_range(content,anchors,'Story')
 
     def test_gutenberg_routes_and_invalid_urls(self):
         self.assertEqual(source_url('https://www.gutenberg.org/ebooks/14848'), 'https://www.gutenberg.org/ebooks/14848.epub3.images')

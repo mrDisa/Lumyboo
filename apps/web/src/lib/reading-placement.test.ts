@@ -29,7 +29,7 @@ it('uses result, interests and format and excludes unavailable or changed editio
  expect(recommendReading(books, base)[0].guide.difficulty).toBe('supported');
  expect(recommendReading(books, {...base, band:'independent'})[0].guide.difficulty).toBe('independent');
  expect(recommendReading(books, {...base, band:'independent', genre:'Философия'})[0].book.id).toBe('pg-621');
- expect(recommendReading(books, {...base, band:'independent', format:'stories'})[0].book.id).toBe('pg-14838');
+ expect(recommendReading(books, {...base, band:'independent', format:'stories'})[0].guide.format).toBe('stories');
  expect(recommendReading(books, {...base, band:'independent', length:'shorter'})[0].book.id).toBe('pg-1695');
  const changed = books.map(book => ({...book, version:'unreviewed'}));
  expect(recommendReading(changed,base)).toEqual([]);
@@ -126,7 +126,7 @@ it('shows a single book level without a repeated range and respects edition chan
 it('offers a complete short B1 story before harder classics while preserving the A1 gap', () => {
  const base = {version:'reading-v2' as const,level:'B1' as const,band:'supported' as const,genre:'Философия',format:'continuous' as const,length:'longer' as const};
  const first = recommendReading(books,base)[0];
- expect(first.book.id).toBe('pg-14838'); expect(first.tooHard).toBe(false);
+ expect(first.guide.minLevel).toBe('B1'); expect(first.tooHard).toBe(false);
  expect(first.guide.wordCount).toBeLessThan(1500);
  for (const level of ['A1'] as const) expect(recommendReading(books,{...base,level}).every(row=>row.tooHard)).toBe(true);
 });
@@ -137,6 +137,18 @@ it('matches a short supported A2 story ahead of B1 originals regardless of other
  const result = recommendReading(books,profile);
  expect(result[0].book.id).toBe('pg-14848'); expect(result[0].tooHard).toBe(false);
  expect(result[0].guide.wordCount).toBeLessThan(400);
- expect(result.find(row=>row.book.id==='pg-14838')?.tooHard).toBe(true);
+ expect(result.slice(1)).toHaveLength(2); expect(result.slice(1).every(row=>row.tooHard)).toBe(true);
  expect(recommendReading(books,{...profile,level:'A1'}).every(row=>row.tooHard)).toBe(true);
+});
+
+
+it('publishes the ten narratives with source terms and keeps modern publisher matter outside the story', async()=>{
+ for(const id of ['pg-14407','pg-14814','pg-14837','pg-14220','pg-15077','pg-14877','pg-14872','pg-15137','pg-14797','pg-15234']) {
+  expect(books.find(book=>book.id===id)).toMatchObject({kind:'full',language:'en',originalLanguage:'en'});
+  const content=JSON.parse(await readFile(new URL(`../../public/books/${id}.json`,import.meta.url),'utf8'));
+  const text=content.chapters.flatMap((c:{paragraphs:{text:string}[]})=>c.paragraphs.map(p=>p.text)).join(' ');
+  expect(text).not.toContain('Penguin Books Ltd');expect(text).not.toContain('This impression 1986');
+  expect(content.sourceLicense.terms.length).toBeGreaterThan(10000);
+  expect(readingGuides.find(guide=>guide.bookId===id)?.minLevel).toMatch(/^B[12]$/);
+ }
 });

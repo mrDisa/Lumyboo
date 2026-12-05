@@ -247,6 +247,29 @@ def staged_bytes(relative, expected_hash, limit, root=None):
     return raw
 
 
+def literary_range(content, anchors, title):
+    """Apply an explicit, checksum-bound editorial range, never a heuristic cut."""
+    if not anchors:
+        return content
+    paragraphs = [p for c in content['chapters'] for p in c['paragraphs']]
+    hashes = [digest(p['text'].encode()) for p in paragraphs]
+    first, last = anchors.get('firstSha256'), anchors.get('lastSha256')
+    if not all(isinstance(h, str) and re.fullmatch(r'[a-f0-9]{64}', h) for h in (first, last)):
+        raise ValueError('Invalid literary range anchors')
+    if hashes.count(first) != 1 or hashes.count(last) != 1 or hashes.index(first) > hashes.index(last):
+        raise ValueError('Literary range is missing, ambiguous or reversed')
+    begin, end = hashes.index(first), hashes.index(last)
+    selected, offset = [], 0
+    for chapter in content['chapters']:
+        keep = chapter['paragraphs'][max(0, begin-offset):max(0, end-offset+1)]
+        if keep:
+            number = len(selected) + 1
+            selected.append({'id': f'ch-{number}', 'title': title if not selected else chapter['title'],
+                'paragraphs': [{'id': f'ch-{number}-p-{i}', 'text': p['text']} for i, p in enumerate(keep, 1)]})
+        offset += len(chapter['paragraphs'])
+    return {**content, 'chapters': selected}
+
+
 def import_book(book, downloader, root=None):
     source = book['source']
     records = []
@@ -257,6 +280,7 @@ def import_book(book, downloader, root=None):
         with tempfile.NamedTemporaryFile(suffix='.epub') as temporary:
             Path(temporary.name).write_bytes(raw)
             content = normalize(temporary.name, book['id'], book['version'], text_only=source.get('textOnly', False))
+            content = literary_range(content, source.get('literaryRange'), book['title'])
         records.append({'url': source['url'], 'sha256': digest(raw)})
     elif source['type'] == 'gutenberg-text':
         raw = downloader.get(source['url'])

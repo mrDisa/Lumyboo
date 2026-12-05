@@ -144,13 +144,13 @@ it('opens the catalogue on suitable books and keeps manual levels in secondary f
  const {questions}=await import('../lib/reading-placement');
  state.snapshot={scope:'guest',profile:{id:'reading',version:'reading-v2',level:'B2',answers:questions.map(q=>q.correct),score:24,band:'independent',completedAt:'2026-12-04T10:00:00Z',genre:'',format:'any'}};
  const html=renderToStaticMarkup(<Catalog/>);
- expect(html).toContain('Подходящие книги');expect(html).toContain('href="/book/pg-1661"');expect(html).not.toContain('href="/book/pg-621"');
+ expect(html).toContain('Подходящие книги');expect(html).toContain('href="/book/pg-14877"');expect(html).not.toContain('href="/book/pg-621"');
  expect(html).toContain('<summary>Другой уровень и жанр');expect(html).not.toContain('<select');
 });
 it('offers the short B1 story without presenting harder originals as suitable',()=>{
  state.snapshot={scope:'guest',profile:{version:'reading-v2',level:'B1',band:'supported',genre:'',format:'any'}};
  const html=renderToStaticMarkup(<Catalog/>);
- expect(html).toContain('href="/book/pg-14838"');expect(html).toContain('B1 · ориентир чтения');expect(html).not.toContain('href="/book/pg-1661"');
+ expect(html).toContain('href="/book/pg-14407"');expect(html).toContain('B1–B2 · ориентир чтения');expect(html).not.toContain('href="/book/pg-1661"');
 });
 it('keeps the current book ahead of assessment drafts and removes catalogue cards from Home',()=>{
  state.snapshot={...snapshot('guest'),draft:{answers:[1,null]}};

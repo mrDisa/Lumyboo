@@ -1,0 +1,470 @@
+{
+  "schemaVersion": 2,
+  "id": "short-stories-01",
+  "targetTerritories": [
+    "RU"
+  ],
+  "scope": "Ten pinned English narrative editions. Only separately cleared printed covers permit publication; reading levels are editorial estimates.",
+  "books": [
+    {
+      "id": "pg-14407",
+      "workId": "pg-14407",
+      "title": "The Tale of Benjamin Bunny",
+      "author": "Beatrix Potter",
+      "genre": "Рассказы",
+      "year": "1904",
+      "version": "1",
+      "language": "en",
+      "source": {
+        "type": "epub",
+        "url": "https://www.gutenberg.org/ebooks/14407.epub.noimages",
+        "sha256": "bc3e83cb81ba8e1620e73b182a25fbc960f8cf790d3a927c156e8452ea700a4b",
+        "textOnly": true,
+        "file": ".content-staging/short-stories-01/epub-bc3e83cb81ba8e16/source.epub",
+        "edition": "The Tale of Benjamin Bunny; English original first published 1904; Project Gutenberg 14407, pinned EPUB2 text edition. Entire narrative retained; publisher front/back matter and image descriptions omitted. Line breaks retained.",
+        "literaryRange": {
+          "firstSha256": "ee47187011bc6ac9f3f71255c4923a905c6e52f3a02b8e4e30b12779bcab6db6",
+          "lastSha256": "539ab5800dfb11fda99ce59fa13a06c9950b245a7a93dc6165af3a4666f7cd27"
+        }
+      },
+      "review": {
+        "textApproved": true,
+        "rightsApproved": true,
+        "rightsBasis": "Английский оригинал Beatrix Potter (1866–1943), прижизненная публикация 1904. Срок охраны для RU истёк; Project Gutenberg 14407 относит произведение к public domain в США. Полный текст рассказа без адаптации. Издательские выходные данные, современные адреса/правовые уведомления издателя и описания изображений не включены; точные границы закреплены SHA-256 абзацев. Иллюстрации отсутствуют. Все условия Gutenberg сохранены в sourceLicense и исходном EPUB.",
+        "description": "Бенджамин и Питер возвращаются в огород за потерянной одеждой. Под корзиной их ждёт неожиданная опасность. Полный текст рассказа без иллюстраций."
+      },
+      "cover": {
+        "approved": true,
+        "id": 30,
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/The_Tale_of_Benjamin_Bunny_cover.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Tale_of_Benjamin_Bunny_cover.jpg",
+        "rightsBasis": "Печатная обложка The Tale of Benjamin Bunny, Frederick Warne & Co.; источник Commons описывает её как обложку первого издания 1904. Рисунок и оформление Beatrix Potter (1866–1943), историческая прижизненная публикация; механическая цифровая копия, public domain для RU. JPEG сохранён без изменений. Это другое печатное издание по отношению к цифровой транскрипции; точный тираж транскрипции не устанавливается по обложке.",
+        "sha256": "7a06f026ba53b4583c59690de073cf472e0ce662d29a4c8827501e98df0308ea"
+      },
+      "clearance": {
+        "original": "original-beatrix-potter",
+        "translation": null,
+        "edition": "edition-pg-14407",
+        "cover": "cover-pg-14407"
+      },
+      "sourceNotice": "The Project Gutenberg eBook of The Tale of Benjamin Bunny This eBook is for the use of anyone anywhere in the United States and most other parts of the world at no cost and with almost no restrictions whatsoever. You may copy it, give it away or re-use it under the terms of the Project Gutenberg License included with this eBook or online at www.gutenberg.org. If you are not located in the United States, you will have to check the laws of the country where you are located before using this eBook. Title: The Tale of Benjamin Bunny Author: Beatrix Potter Release date: December 21, 2004 [eBook #14407] Most recently updated: October 28, 2024 Language: English Other information and formats: www.gutenberg.org/ebooks/14407 Credits: Produced by Robert Cicconetti and the PG Online Distributed Proofreading Team *** START OF THE PROJECT GUTENBERG EBOOK THE TALE OF BENJAMIN BUNNY ***",
+      "licenseUrl": "https://www.gutenberg.org/files/14407/14407-h/14407-h.htm",
+      "originalLanguage": "en",
+      "expectedSha256": "ac74163c626e19a4902bd04bb90684c0518a7e07b07e0e3d606ffdb08a350452"
+    },
+    {
+      "id": "pg-14814",
+      "workId": "pg-14814",
+      "title": "The Tale of Jemima Puddle-Duck",
+      "author": "Beatrix Potter",
+      "genre": "Рассказы",
+      "year": "1908",
+      "version": "1",
+      "language": "en",
+      "source": {
+        "type": "epub",
+        "url": "https://www.gutenberg.org/ebooks/14814.epub.noimages",
+        "sha256": "289de35d3ada38d8a4503d061972732b7a78edbd265a999fddf28e26da4bdb9b",
+        "textOnly": true,
+        "file": ".content-staging/short-stories-01/epub-289de35d3ada38d8/source.epub",
+        "edition": "The Tale of Jemima Puddle-Duck; English original first published 1908; Project Gutenberg 14814, pinned EPUB2 text edition. Entire narrative retained; publisher front/back matter and image descriptions omitted. Line breaks retained.",
+        "literaryRange": {
+          "firstSha256": "a8f96b791feaee0adb004fa2cb1320979e1ea7b6f622541f5670c0283fec630e",
+          "lastSha256": "68edb1bc2968f23653e71fa3ee2eba9c3f65a0ec1efbc137fe1e1969d2ebd071"
+        }
+      },
+      "review": {
+        "textApproved": true,
+        "rightsApproved": true,
+        "rightsBasis": "Английский оригинал Beatrix Potter (1866–1943), прижизненная публикация 1908. Срок охраны для RU истёк; Project Gutenberg 14814 относит произведение к public domain в США. Полный текст рассказа без адаптации. Издательские выходные данные, современные адреса/правовые уведомления издателя и описания изображений не включены; точные границы закреплены SHA-256 абзацев. Иллюстрации отсутствуют. Все условия Gutenberg сохранены в sourceLicense и исходном EPUB.",
+        "description": "Утка Джемайма ищет спокойное место для гнезда и доверяется слишком любезному незнакомцу. Полный текст рассказа без иллюстраций."
+      },
+      "cover": {
+        "approved": true,
+        "id": 31,
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/e2/The_Tale_of_Jemima_Puddle-Duck_cover.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Tale_of_Jemima_Puddle-Duck_cover.jpg",
+        "rightsBasis": "Печатная обложка The Tale of Jemima Puddle-Duck, Frederick Warne & Co.; источник Commons описывает её как обложку первого издания 1908. Рисунок и оформление Beatrix Potter (1866–1943), историческая прижизненная публикация; механическая цифровая копия, public domain для RU. JPEG сохранён без изменений. Это другое печатное издание по отношению к цифровой транскрипции; точный тираж транскрипции не устанавливается по обложке.",
+        "sha256": "2324094bd8182c42e3efbed13d7a935955c239c55b96bb4740b3f94f04e97444"
+      },
+      "clearance": {
+        "original": "original-beatrix-potter",
+        "translation": null,
+        "edition": "edition-pg-14814",
+        "cover": "cover-pg-14814"
+      },
+      "sourceNotice": "The Project Gutenberg eBook of The Tale of Jemima Puddle-Duck This eBook is for the use of anyone anywhere in the United States and most other parts of the world at no cost and with almost no restrictions whatsoever. You may copy it, give it away or re-use it under the terms of the Project Gutenberg License included with this eBook or online at www.gutenberg.org. If you are not located in the United States, you will have to check the laws of the country where you are located before using this eBook. Title: The Tale of Jemima Puddle-Duck Author: Beatrix Potter Release date: January 27, 2005 [eBook #14814] Most recently updated: October 28, 2024 Language: English Other information and formats: www.gutenberg.org/ebooks/14814 Credits: E-text prepared by Robert Cicconetti, Emmy, and the Project Gutenberg Online Distributed Proofreading Team *** START OF THE PROJECT GUTENBERG EBOOK THE TALE OF JEMIMA PUDDLE-DUCK ***",
+      "licenseUrl": "https://www.gutenberg.org/files/14814/14814-h/14814-h.htm",
+      "originalLanguage": "en",
+      "expectedSha256": "3f5d1759b37d90fc8a4b0674708a5aeb3c3b1c8b45d52010065173d9a58b0264"
+    },
+    {
+      "id": "pg-14837",
+      "workId": "pg-14837",
+      "title": "The Tale of Tom Kitten",
+      "author": "Beatrix Potter",
+      "genre": "Рассказы",
+      "year": "1907",
+      "version": "1",
+      "language": "en",
+      "source": {
+        "type": "epub",
+        "url": "https://www.gutenberg.org/ebooks/14837.epub.noimages",
+        "sha256": "5b219550a068ac23d4dcbceb5a4f49fb546135a4c71572b92d256791899d67e1",
+        "textOnly": true,
+        "file": ".content-staging/short-stories-01/epub-5b219550a068ac23/source.epub",
+        "edition": "The Tale of Tom Kitten; English original first published 1907; Project Gutenberg 14837, pinned EPUB2 text edition. Entire narrative retained; publisher front/back matter and image descriptions omitted. Line breaks retained.",
+        "literaryRange": {
+          "firstSha256": "e942e6f6aef094eb981c250b96090cd7349ac8ecaeba3ae251724c4269a9f719",
+          "lastSha256": "62ca2ffe646f3d4f4326789a5163b915a1493f000ddb8d575907a61cd92d0c8f"
+        }
+      },
+      "review": {
+        "textApproved": true,
+        "rightsApproved": true,
+        "rightsBasis": "Английский оригинал Beatrix Potter (1866–1943), прижизненная публикация 1907. Срок охраны для RU истёк; Project Gutenberg 14837 относит произведение к public domain в США. Полный текст рассказа без адаптации. Издательские выходные данные, современные адреса/правовые уведомления издателя и описания изображений не включены; точные границы закреплены SHA-256 абзацев. Иллюстрации отсутствуют. Все условия Gutenberg сохранены в sourceLicense и исходном EPUB.",
+        "description": "Том и его сёстры наряжаются к чаепитию, но прогулка в саду меняет все планы их мамы. Полный текст рассказа без иллюстраций."
+      },
+      "cover": {
+        "approved": true,
+        "id": 32,
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/48/The_Tale_of_Tom_Kitten_cover.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Tale_of_Tom_Kitten_cover.jpg",
+        "rightsBasis": "Печатная обложка The Tale of Tom Kitten, Frederick Warne & Co.; источник Commons описывает её как обложку первого издания 1907. Рисунок и оформление Beatrix Potter (1866–1943), историческая прижизненная публикация; механическая цифровая копия, public domain для RU. JPEG сохранён без изменений. Это другое печатное издание по отношению к цифровой транскрипции; точный тираж транскрипции не устанавливается по обложке.",
+        "sha256": "8df8a098d28753be9fb2c4588826c34e3de72fb0236958e006d352edddbf7556"
+      },
+      "clearance": {
+        "original": "original-beatrix-potter",
+        "translation": null,
+        "edition": "edition-pg-14837",
+        "cover": "cover-pg-14837"
+      },
+      "sourceNotice": "The Project Gutenberg eBook of The Tale of Tom Kitten This eBook is for the use of anyone anywhere in the United States and most other parts of the world at no cost and with almost no restrictions whatsoever. You may copy it, give it away or re-use it under the terms of the Project Gutenberg License included with this eBook or online at www.gutenberg.org. If you are not located in the United States, you will have to check the laws of the country where you are located before using this eBook. Title: The Tale of Tom Kitten Author: Beatrix Potter Release date: January 29, 2005 [eBook #14837] Most recently updated: December 19, 2020 Language: English Other information and formats: www.gutenberg.org/ebooks/14837 Credits: Produced by Robert Cicconetti, Melissa Er-Raqabi and the PG Online Distributed Proofreading Team (https://www.pgdp.net). *** START OF THE PROJECT GUTENBERG EBOOK THE TALE OF TOM KITTEN ***",
+      "licenseUrl": "https://www.gutenberg.org/files/14837/14837-h/14837-h.htm",
+      "originalLanguage": "en",
+      "expectedSha256": "f8ce6fdc653fce33353782f9082e1b78736082b450df1afeb22156710318f497"
+    },
+    {
+      "id": "pg-14220",
+      "workId": "pg-14220",
+      "title": "The Tale of the Flopsy Bunnies",
+      "author": "Beatrix Potter",
+      "genre": "Рассказы",
+      "year": "1909",
+      "version": "1",
+      "language": "en",
+      "source": {
+        "type": "epub",
+        "url": "https://www.gutenberg.org/ebooks/14220.epub.noimages",
+        "sha256": "c19166a7eb5b0e1620845917aba6457ba4e5f643dd0c30ef562f8870441b3a84",
+        "textOnly": true,
+        "file": ".content-staging/short-stories-01/epub-c19166a7eb5b0e16/source.epub",
+        "edition": "The Tale of the Flopsy Bunnies; English original first published 1909; Project Gutenberg 14220, pinned EPUB2 text edition. Entire narrative retained; publisher front/back matter and image descriptions omitted. Line breaks retained.",
+        "literaryRange": {
+          "firstSha256": "d2cd71055bf73d05cf283ae411c0619de4b00615515ff700e4b0ed44223b4142",
+          "lastSha256": "6422dc5f5185def12754e34aa55f7873ae98ce736b58e6d429003bd2493b7da8"
+        }
+      },
+      "review": {
+        "textApproved": true,
+        "rightsApproved": true,
+        "rightsBasis": "Английский оригинал Beatrix Potter (1866–1943), прижизненная публикация 1909. Срок охраны для RU истёк; Project Gutenberg 14220 относит произведение к public domain в США. Полный текст рассказа без адаптации. Издательские выходные данные, современные адреса/правовые уведомления издателя и описания изображений не включены; точные границы закреплены SHA-256 абзацев. Иллюстрации отсутствуют. Все условия Gutenberg сохранены в sourceLicense и исходном EPUB.",
+        "description": "Сонные крольчата попадают в мешок мистера Макгрегора. Спасти их помогает находчивая мышь. Полный текст рассказа без иллюстраций."
+      },
+      "cover": {
+        "approved": true,
+        "id": 33,
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d1/The_Tale_of_the_Flopsy_Bunnies_cover.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Tale_of_the_Flopsy_Bunnies_cover.jpg",
+        "rightsBasis": "Печатная обложка The Tale of the Flopsy Bunnies, Frederick Warne & Co.; источник Commons описывает её как обложку первого издания 1909. Рисунок и оформление Beatrix Potter (1866–1943), историческая прижизненная публикация; механическая цифровая копия, public domain для RU. JPEG сохранён без изменений. Это другое печатное издание по отношению к цифровой транскрипции; точный тираж транскрипции не устанавливается по обложке.",
+        "sha256": "86a92b6f5c1469814f574e64cc9eb1e0ff31559858c9974ec0da22d7bb4665b5"
+      },
+      "clearance": {
+        "original": "original-beatrix-potter",
+        "translation": null,
+        "edition": "edition-pg-14220",
+        "cover": "cover-pg-14220"
+      },
+      "sourceNotice": "The Project Gutenberg eBook of The Tale of the Flopsy Bunnies This eBook is for the use of anyone anywhere in the United States and most other parts of the world at no cost and with almost no restrictions whatsoever. You may copy it, give it away or re-use it under the terms of the Project Gutenberg License included with this eBook or online at www.gutenberg.org. If you are not located in the United States, you will have to check the laws of the country where you are located before using this eBook. Title: The Tale of the Flopsy Bunnies Author: Beatrix Potter Release date: November 30, 2004 [eBook #14220] Most recently updated: October 28, 2024 Language: English Other information and formats: www.gutenberg.org/ebooks/14220 Credits: Produced by Michael Ciesielski and the Online Distributed Proofreading Team. *** START OF THE PROJECT GUTENBERG EBOOK THE TALE OF THE FLOPSY BUNNIES ***",
+      "licenseUrl": "https://www.gutenberg.org/files/14220/14220-h/14220-h.htm",
+      "originalLanguage": "en",
+      "expectedSha256": "31fc1016847a87819d47b4f771b782221b3c36722afe8eadb01530e2e33401ea"
+    },
+    {
+      "id": "pg-15077",
+      "workId": "pg-15077",
+      "title": "The Tale of Mr. Jeremy Fisher",
+      "author": "Beatrix Potter",
+      "genre": "Рассказы",
+      "year": "1906",
+      "version": "1",
+      "language": "en",
+      "source": {
+        "type": "epub",
+        "url": "https://www.gutenberg.org/ebooks/15077.epub.noimages",
+        "sha256": "5baf5eb9d0b86a749c736ce2843096c9b7560b923de071d2d8cff078ebc541ef",
+        "textOnly": true,
+        "file": ".content-staging/short-stories-01/epub-5baf5eb9d0b86a74/source.epub",
+        "edition": "The Tale of Mr. Jeremy Fisher; English original first published 1906; Project Gutenberg 15077, pinned EPUB2 text edition. Entire narrative retained; publisher front/back matter and image descriptions omitted. Line breaks retained.",
+        "literaryRange": {
+          "firstSha256": "78b2a60ec533d9524dcfd721adcba88ad137b75dcc901e5a5db342aa24007b7b",
+          "lastSha256": "98150fc191bb97042be19e870b5f4118cef7afe032391ed5ffbbfd7085fb2dbb"
+        }
+      },
+      "review": {
+        "textApproved": true,
+        "rightsApproved": true,
+        "rightsBasis": "Английский оригинал Beatrix Potter (1866–1943), прижизненная публикация 1906. Срок охраны для RU истёк; Project Gutenberg 15077 относит произведение к public domain в США. Полный текст рассказа без адаптации. Издательские выходные данные, современные адреса/правовые уведомления издателя и описания изображений не включены; точные границы закреплены SHA-256 абзацев. Иллюстрации отсутствуют. Все условия Gutenberg сохранены в sourceLicense и исходном EPUB.",
+        "description": "Лягушонок Джереми отправляется на рыбалку ради ужина с друзьями и сам едва не становится добычей. Полный текст рассказа без иллюстраций."
+      },
+      "cover": {
+        "approved": true,
+        "id": 34,
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/62/The_Tale_of_Mr_Jeremy_Fisher_first_edition_cover.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Tale_of_Mr_Jeremy_Fisher_first_edition_cover.jpg",
+        "rightsBasis": "Печатная обложка The Tale of Mr. Jeremy Fisher, Frederick Warne & Co.; источник Commons описывает её как обложку первого издания 1906. Рисунок и оформление Beatrix Potter (1866–1943), историческая прижизненная публикация; механическая цифровая копия, public domain для RU. JPEG сохранён без изменений. Это другое печатное издание по отношению к цифровой транскрипции; точный тираж транскрипции не устанавливается по обложке.",
+        "sha256": "f4e8d5b3c7d78765c7c9c2289143473cccbb5b425a6e8b2c118b753cd963a576"
+      },
+      "clearance": {
+        "original": "original-beatrix-potter",
+        "translation": null,
+        "edition": "edition-pg-15077",
+        "cover": "cover-pg-15077"
+      },
+      "sourceNotice": "The Project Gutenberg eBook of The Tale of Mr. Jeremy Fisher This eBook is for the use of anyone anywhere in the United States and most other parts of the world at no cost and with almost no restrictions whatsoever. You may copy it, give it away or re-use it under the terms of the Project Gutenberg License included with this eBook or online at www.gutenberg.org. If you are not located in the United States, you will have to check the laws of the country where you are located before using this eBook. Title: The Tale of Mr. Jeremy Fisher Author: Beatrix Potter Release date: February 16, 2005 [eBook #15077] Most recently updated: May 23, 2026 Language: English Other information and formats: www.gutenberg.org/ebooks/15077 Credits: Produced by David Newman, Melissa Er-Raqabi and the PG Online Distributed Proofreading Team at https://www.pgdp.net *** START OF THE PROJECT GUTENBERG EBOOK THE TALE OF MR. JEREMY FISHER ***",
+      "licenseUrl": "https://www.gutenberg.org/files/15077/15077-h/15077-h.htm",
+      "originalLanguage": "en",
+      "expectedSha256": "137f4573f1ad700c81aea51b2526a60f980f50fcbc876d191173699605b00f74"
+    },
+    {
+      "id": "pg-14877",
+      "workId": "pg-14877",
+      "title": "The Tale of Ginger and Pickles",
+      "author": "Beatrix Potter",
+      "genre": "Рассказы",
+      "year": "1909",
+      "version": "1",
+      "language": "en",
+      "source": {
+        "type": "epub",
+        "url": "https://www.gutenberg.org/ebooks/14877.epub.noimages",
+        "sha256": "9c752dc4cdddefcc2bbdc851f526a14a0b36ccfa2417c6ae406e6cf9c55d7922",
+        "textOnly": true,
+        "file": ".content-staging/short-stories-01/epub-9c752dc4cdddefcc/source.epub",
+        "edition": "The Tale of Ginger and Pickles; English original first published 1909; Project Gutenberg 14877, pinned EPUB2 text edition. Entire narrative retained; publisher front/back matter and image descriptions omitted. Line breaks retained.",
+        "literaryRange": {
+          "firstSha256": "9025fa0b8910bbc905295c655425782c9e1ada4f185944456cdb5e2822f7c41a",
+          "lastSha256": "fb2a24f2acfb1e1e975175dc8452fefaa4158ae683f71a0145f7eff3d73c2f79"
+        }
+      },
+      "review": {
+        "textApproved": true,
+        "rightsApproved": true,
+        "rightsBasis": "Английский оригинал Beatrix Potter (1866–1943), прижизненная публикация 1909. Срок охраны для RU истёк; Project Gutenberg 14877 относит произведение к public domain в США. Полный текст рассказа без адаптации. Издательские выходные данные, современные адреса/правовые уведомления издателя и описания изображений не включены; точные границы закреплены SHA-256 абзацев. Иллюстрации отсутствуют. Все условия Gutenberg сохранены в sourceLicense и исходном EPUB.",
+        "description": "Кот и терьер открыли магазин и разрешили всем покупать в долг. Покупателей много, а денег в кассе всё нет. Полный текст рассказа без иллюстраций."
+      },
+      "cover": {
+        "approved": true,
+        "id": 35,
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/30/The_Tale_of_Ginger_and_Pickles_first_edition_cover.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Tale_of_Ginger_and_Pickles_first_edition_cover.jpg",
+        "rightsBasis": "Печатная обложка The Tale of Ginger and Pickles, Frederick Warne & Co.; источник Commons описывает её как обложку первого издания 1909. Рисунок и оформление Beatrix Potter (1866–1943), историческая прижизненная публикация; механическая цифровая копия, public domain для RU. JPEG сохранён без изменений. Это другое печатное издание по отношению к цифровой транскрипции; точный тираж транскрипции не устанавливается по обложке.",
+        "sha256": "55027aa4e8a79892cbf1e62cb0dc65089ece69b534342b7b9465973841b0abc2"
+      },
+      "clearance": {
+        "original": "original-beatrix-potter",
+        "translation": null,
+        "edition": "edition-pg-14877",
+        "cover": "cover-pg-14877"
+      },
+      "sourceNotice": "The Project Gutenberg eBook of The Tale of Ginger and Pickles This eBook is for the use of anyone anywhere in the United States and most other parts of the world at no cost and with almost no restrictions whatsoever. You may copy it, give it away or re-use it under the terms of the Project Gutenberg License included with this eBook or online at www.gutenberg.org. If you are not located in the United States, you will have to check the laws of the country where you are located before using this eBook. Title: The Tale of Ginger and Pickles Author: Beatrix Potter Release date: February 2, 2005 [eBook #14877] Most recently updated: December 19, 2020 Language: English Other information and formats: www.gutenberg.org/ebooks/14877 Credits: Produced by Robert Cicconetti, Melissa Er-Raqabi and the PG Online Distributed Proofreading Team. *** START OF THE PROJECT GUTENBERG EBOOK THE TALE OF GINGER AND PICKLES ***",
+      "licenseUrl": "https://www.gutenberg.org/files/14877/14877-h/14877-h.htm",
+      "originalLanguage": "en",
+      "expectedSha256": "62cb55a468827f523c0ea399b2f4f35275cd62707137cb87de46cc9ca9be2ff6"
+    },
+    {
+      "id": "pg-14872",
+      "workId": "pg-14872",
+      "title": "The Tale of Squirrel Nutkin",
+      "author": "Beatrix Potter",
+      "genre": "Рассказы",
+      "year": "1903",
+      "version": "1",
+      "language": "en",
+      "source": {
+        "type": "epub",
+        "url": "https://www.gutenberg.org/ebooks/14872.epub.noimages",
+        "sha256": "7b4aa02f26d1f4564623bab19087ac10c6c48699ebd53f5828aa9dc421613409",
+        "textOnly": true,
+        "file": ".content-staging/short-stories-01/epub-7b4aa02f26d1f456/source.epub",
+        "edition": "The Tale of Squirrel Nutkin; English original first published 1903; Project Gutenberg 14872, pinned EPUB2 text edition. Entire narrative retained; publisher front/back matter and image descriptions omitted. Line breaks retained.",
+        "literaryRange": {
+          "firstSha256": "4f3195b10c8c2dcc30e294eaf3a76bc98cd61a0f88c85566912cd2317d47c794",
+          "lastSha256": "fee78b311c17f3c3cef0c0cc5c8c07a7fa4c62525fc94620a2253267b268680d"
+        }
+      },
+      "review": {
+        "textApproved": true,
+        "rightsApproved": true,
+        "rightsBasis": "Английский оригинал Beatrix Potter (1866–1943), прижизненная публикация 1903. Срок охраны для RU истёк; Project Gutenberg 14872 относит произведение к public domain в США. Полный текст рассказа без адаптации. Издательские выходные данные, современные адреса/правовые уведомления издателя и описания изображений не включены; точные границы закреплены SHA-256 абзацев. Иллюстрации отсутствуют. Все условия Gutenberg сохранены в sourceLicense и исходном EPUB.",
+        "description": "Белчонок Наткин дразнит сову загадками, пока собирающие орехи родственники стараются быть вежливыми. Полный текст рассказа без иллюстраций."
+      },
+      "cover": {
+        "approved": true,
+        "id": 36,
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/The_Tale_of_Squirrel_Nutkin_cover.jpg/250px-The_Tale_of_Squirrel_Nutkin_cover.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Tale_of_Squirrel_Nutkin_cover.jpg",
+        "rightsBasis": "Печатная обложка The Tale of Squirrel Nutkin, Frederick Warne & Co.; источник Commons описывает её как обложку первого издания 1903. Рисунок и оформление Beatrix Potter (1866–1943), историческая прижизненная публикация; механическая цифровая копия, public domain для RU. Стандартная миниатюра Wikimedia шириной 250 px, без других изменений. Это другое печатное издание по отношению к цифровой транскрипции; точный тираж транскрипции не устанавливается по обложке.",
+        "sha256": "51d3fddc7e6290bdf1bb81359cc687db7a59f6d925a99498964c263ff7fc91c0"
+      },
+      "clearance": {
+        "original": "original-beatrix-potter",
+        "translation": null,
+        "edition": "edition-pg-14872",
+        "cover": "cover-pg-14872"
+      },
+      "sourceNotice": "The Project Gutenberg eBook of The Tale of Squirrel Nutkin This eBook is for the use of anyone anywhere in the United States and most other parts of the world at no cost and with almost no restrictions whatsoever. You may copy it, give it away or re-use it under the terms of the Project Gutenberg License included with this eBook or online at www.gutenberg.org. If you are not located in the United States, you will have to check the laws of the country where you are located before using this eBook. Title: The Tale of Squirrel Nutkin Author: Beatrix Potter Release date: February 2, 2005 [eBook #14872] Most recently updated: December 19, 2020 Language: English Other information and formats: www.gutenberg.org/ebooks/14872 Credits: Produced by Robert Cicconetti, Emmy and the PG Online Distributed Proofreading Team. *** START OF THE PROJECT GUTENBERG EBOOK THE TALE OF SQUIRREL NUTKIN ***",
+      "licenseUrl": "https://www.gutenberg.org/files/14872/14872-h/14872-h.htm",
+      "originalLanguage": "en",
+      "expectedSha256": "5ef62d62e68c7410ff429396f40b389ed25d8f7374aa43298247a9c6689225dd"
+    },
+    {
+      "id": "pg-15137",
+      "workId": "pg-15137",
+      "title": "The Tale of Mrs. Tiggy-Winkle",
+      "author": "Beatrix Potter",
+      "genre": "Рассказы",
+      "year": "1905",
+      "version": "1",
+      "language": "en",
+      "source": {
+        "type": "epub",
+        "url": "https://www.gutenberg.org/ebooks/15137.epub.noimages",
+        "sha256": "e361a5ba29f309e089e597ac8b57b3e276de7e5395d95645b7b141a59b423d28",
+        "textOnly": true,
+        "file": ".content-staging/short-stories-01/epub-e361a5ba29f309e0/source.epub",
+        "edition": "The Tale of Mrs. Tiggy-Winkle; English original first published 1905; Project Gutenberg 15137, pinned EPUB2 text edition. Entire narrative retained; publisher front/back matter and image descriptions omitted. Line breaks retained.",
+        "literaryRange": {
+          "firstSha256": "2b61da3e316321681c6c9eac801d0b9d76a7cf2cca16aa04342fddb5ffd1176c",
+          "lastSha256": "5a2c23086c266396dc0356f6e65246341dfcedc929cca2197d6dbb807858b39f"
+        }
+      },
+      "review": {
+        "textApproved": true,
+        "rightsApproved": true,
+        "rightsBasis": "Английский оригинал Beatrix Potter (1866–1943), прижизненная публикация 1905. Срок охраны для RU истёк; Project Gutenberg 15137 относит произведение к public domain в США. Полный текст рассказа без адаптации. Издательские выходные данные, современные адреса/правовые уведомления издателя и описания изображений не включены; точные границы закреплены SHA-256 абзацев. Иллюстрации отсутствуют. Все условия Gutenberg сохранены в sourceLicense и исходном EPUB.",
+        "description": "Люси ищет потерянные платочки и находит в холме маленькую прачечную с необычной хозяйкой. Полный текст рассказа без иллюстраций."
+      },
+      "cover": {
+        "approved": true,
+        "id": 37,
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/The_Tale_of_Mrs_Tiggy-Winkle_first_edition_cover.jpg/250px-The_Tale_of_Mrs_Tiggy-Winkle_first_edition_cover.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Tale_of_Mrs_Tiggy-Winkle_first_edition_cover.jpg",
+        "rightsBasis": "Печатная обложка The Tale of Mrs. Tiggy-Winkle, Frederick Warne & Co.; источник Commons описывает её как обложку первого издания 1905. Рисунок и оформление Beatrix Potter (1866–1943), историческая прижизненная публикация; механическая цифровая копия, public domain для RU. Стандартная миниатюра Wikimedia шириной 250 px, без других изменений. Это другое печатное издание по отношению к цифровой транскрипции; точный тираж транскрипции не устанавливается по обложке.",
+        "sha256": "631f433783e66bb8f681d06600fa123be178061664347c512d74a2cd6c43a88e"
+      },
+      "clearance": {
+        "original": "original-beatrix-potter",
+        "translation": null,
+        "edition": "edition-pg-15137",
+        "cover": "cover-pg-15137"
+      },
+      "sourceNotice": "The Project Gutenberg eBook of The Tale of Mrs. Tiggy-Winkle This eBook is for the use of anyone anywhere in the United States and most other parts of the world at no cost and with almost no restrictions whatsoever. You may copy it, give it away or re-use it under the terms of the Project Gutenberg License included with this eBook or online at www.gutenberg.org. If you are not located in the United States, you will have to check the laws of the country where you are located before using this eBook. Title: The Tale of Mrs. Tiggy-Winkle Author: Beatrix Potter Release date: February 22, 2005 [eBook #15137] Most recently updated: December 14, 2020 Language: English Other information and formats: www.gutenberg.org/ebooks/15137 Credits: Produced by Robert Cicconetti, Emmy and the PG Online Distributed Proofreading Team.(https://www.pgdp.net) *** START OF THE PROJECT GUTENBERG EBOOK THE TALE OF MRS. TIGGY-WINKLE ***",
+      "licenseUrl": "https://www.gutenberg.org/files/15137/15137-h/15137-h.htm",
+      "originalLanguage": "en",
+      "expectedSha256": "c450b43fc686208ac9a6983c985aacb5f45a2dc2a30a8cfc6035081b67aaf770"
+    },
+    {
+      "id": "pg-14797",
+      "workId": "pg-14797",
+      "title": "The Tale of Timmy Tiptoes",
+      "author": "Beatrix Potter",
+      "genre": "Рассказы",
+      "year": "1911",
+      "version": "1",
+      "language": "en",
+      "source": {
+        "type": "epub",
+        "url": "https://www.gutenberg.org/ebooks/14797.epub.noimages",
+        "sha256": "a36a39b796a33d2be5295d1ab637b822b6af449d7546d79c3796884edaa1e50b",
+        "textOnly": true,
+        "file": ".content-staging/short-stories-01/epub-a36a39b796a33d2b/source.epub",
+        "edition": "The Tale of Timmy Tiptoes; English original first published 1911; Project Gutenberg 14797, pinned EPUB2 text edition. Entire narrative retained; publisher front/back matter and image descriptions omitted. Line breaks retained.",
+        "literaryRange": {
+          "firstSha256": "496f6c8d0195fa856141b54ebab9bb22a3fe3497729fee850c83000a8b36556f",
+          "lastSha256": "8a3974735ffcc76587d94b950cfa1b14d5dbeafec0e20e3643b4b2db475abfc3"
+        }
+      },
+      "review": {
+        "textApproved": true,
+        "rightsApproved": true,
+        "rightsBasis": "Английский оригинал Beatrix Potter (1866–1943), прижизненная публикация 1911. Срок охраны для RU истёк; Project Gutenberg 14797 относит произведение к public domain в США. Полный текст рассказа без адаптации. Издательские выходные данные, современные адреса/правовые уведомления издателя и описания изображений не включены; точные границы закреплены SHA-256 абзацев. Иллюстрации отсутствуют. Все условия Gutenberg сохранены в sourceLicense и исходном EPUB.",
+        "description": "Белки несправедливо обвиняют Тимми в краже орехов. Его жена отправляется искать пропавшего мужа. Полный текст рассказа без иллюстраций."
+      },
+      "cover": {
+        "approved": true,
+        "id": 38,
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/TaleOfTimmyTiptoes.jpg/250px-TaleOfTimmyTiptoes.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:TaleOfTimmyTiptoes.jpg",
+        "rightsBasis": "Печатная обложка The Tale of Timmy Tiptoes, Frederick Warne & Co.; источник Commons описывает её как обложку первого издания 1911. Рисунок и оформление Beatrix Potter (1866–1943), историческая прижизненная публикация; механическая цифровая копия, public domain для RU. Стандартная миниатюра Wikimedia шириной 250 px, без других изменений. Это другое печатное издание по отношению к цифровой транскрипции; точный тираж транскрипции не устанавливается по обложке.",
+        "sha256": "c96dec83b5fc8d769ef33a591382a59c6a534cfb53a098f9dad71beaca6684b0"
+      },
+      "clearance": {
+        "original": "original-beatrix-potter",
+        "translation": null,
+        "edition": "edition-pg-14797",
+        "cover": "cover-pg-14797"
+      },
+      "sourceNotice": "The Project Gutenberg eBook of The Tale of Timmy Tiptoes This eBook is for the use of anyone anywhere in the United States and most other parts of the world at no cost and with almost no restrictions whatsoever. You may copy it, give it away or re-use it under the terms of the Project Gutenberg License included with this eBook or online at www.gutenberg.org. If you are not located in the United States, you will have to check the laws of the country where you are located before using this eBook. Title: The Tale of Timmy Tiptoes Author: Beatrix Potter Release date: January 25, 2005 [eBook #14797] Most recently updated: October 28, 2024 Language: English Other information and formats: www.gutenberg.org/ebooks/14797 Credits: Produced by Robert Cicconetti, Emmy and the PG Online Distributed Proofreading Team (https://www.pgdp.net). *** START OF THE PROJECT GUTENBERG EBOOK THE TALE OF TIMMY TIPTOES ***",
+      "licenseUrl": "https://www.gutenberg.org/files/14797/14797-h/14797-h.htm",
+      "originalLanguage": "en",
+      "expectedSha256": "68b284564f8c546d3f789aa170cffcf264bcb2663ebd1966f801410c155ff214"
+    },
+    {
+      "id": "pg-15234",
+      "workId": "pg-15234",
+      "title": "The Tale of the Pie and the Patty Pan",
+      "author": "Beatrix Potter",
+      "genre": "Рассказы",
+      "year": "1905",
+      "version": "1",
+      "language": "en",
+      "source": {
+        "type": "epub",
+        "url": "https://www.gutenberg.org/ebooks/15234.epub.noimages",
+        "sha256": "c1ca9dc4f15990f46819d34422b7fefe542f14c4a5319cd9f1d35546ed8fe9f3",
+        "textOnly": true,
+        "file": ".content-staging/short-stories-01/epub-c1ca9dc4f15990f4/source.epub",
+        "edition": "The Tale of the Pie and the Patty Pan; English original first published 1905; Project Gutenberg 15234, pinned EPUB2 text edition. Entire narrative retained; publisher front/back matter and image descriptions omitted. Line breaks retained.",
+        "literaryRange": {
+          "firstSha256": "05d83dcb9708ee331ebb7fdf4aa1894493e4053913d9cdc6950906db91bf0d3d",
+          "lastSha256": "0f67db5c716f0da4b545ba3634616b53fc30869b1538b414cc38cece570d95a3"
+        }
+      },
+      "review": {
+        "textApproved": true,
+        "rightsApproved": true,
+        "rightsBasis": "Английский оригинал Beatrix Potter (1866–1943), прижизненная публикация 1905. Срок охраны для RU истёк; Project Gutenberg 15234 относит произведение к public domain в США. Полный текст рассказа без адаптации. Издательские выходные данные, современные адреса/правовые уведомления издателя и описания изображений не включены; точные границы закреплены SHA-256 абзацев. Иллюстрации отсутствуют. Все условия Gutenberg сохранены в sourceLicense и исходном EPUB.",
+        "description": "Кошка Рибби зовёт собаку Дачесс на пирог. Тайная подмена и страх проглотить форму для выпечки превращают чаепитие в путаницу. Полный текст рассказа без иллюстраций."
+      },
+      "cover": {
+        "approved": true,
+        "id": 39,
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/The_Tale_of_the_Pie_and_the_Patty-Pan_cover.jpg/250px-The_Tale_of_the_Pie_and_the_Patty-Pan_cover.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Tale_of_the_Pie_and_the_Patty-Pan_cover.jpg",
+        "rightsBasis": "Печатная обложка The Tale of the Pie and the Patty Pan, Frederick Warne & Co.; источник Commons описывает её как обложку первого издания 1905. Рисунок и оформление Beatrix Potter (1866–1943), историческая прижизненная публикация; механическая цифровая копия, public domain для RU. Стандартная миниатюра Wikimedia шириной 250 px, без других изменений. Это другое печатное издание по отношению к цифровой транскрипции; точный тираж транскрипции не устанавливается по обложке.",
+        "sha256": "2636bdf3f21408020ce2b581d22d68c5b93eada7cc980ba3b9e55e3204c11f81"
+      },
+      "clearance": {
+        "original": "original-beatrix-potter",
+        "translation": null,
+        "edition": "edition-pg-15234",
+        "cover": "cover-pg-15234"
+      },
+      "sourceNotice": "The Project Gutenberg eBook of The Tale of the Pie and the Patty Pan This eBook is for the use of anyone anywhere in the United States and most other parts of the world at no cost and with almost no restrictions whatsoever. You may copy it, give it away or re-use it under the terms of the Project Gutenberg License included with this eBook or online at www.gutenberg.org. If you are not located in the United States, you will have to check the laws of the country where you are located before using this eBook. Title: The Tale of the Pie and the Patty Pan Author: Beatrix Potter Release date: March 2, 2005 [eBook #15234] Most recently updated: December 14, 2020 Language: English Other information and formats: www.gutenberg.org/ebooks/15234 Credits: Produced by Robert Cicconetti, Ronald Holder and the PG Online Distributed Proofreading Team *** START OF THE PROJECT GUTENBERG EBOOK THE TALE OF THE PIE AND THE PATTY PAN ***",
+      "licenseUrl": "https://www.gutenberg.org/files/15234/15234-h/15234-h.htm",
+      "originalLanguage": "en",
+      "expectedSha256": "f9a3da4a617e3f745fe692ffe5416bf2a78d66b32e7641f735d3e5e512d2ab2c"
+    }
+  ]
+}

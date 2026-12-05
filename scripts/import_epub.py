@@ -19,6 +19,9 @@ MAX_FILE = 8 * 1024 * 1024
 
 def xml(raw):
     raw = re.sub(br'<!DOCTYPE\s+html\s*>', b'', raw, flags=re.I)
+    # Legacy Gutenberg EPUB2 uses this standard declaration. Remove only the
+    # exact known descriptor; never load its external DTD or allow a subset.
+    raw = re.sub(br"<!DOCTYPE\s+html\s+PUBLIC\s+(['\"])-//W3C//DTD XHTML 1\.1//EN\1\s+(['\"])https?://www\.w3\.org/TR/xhtml11/DTD/xhtml11\.dtd\2\s*>", b'', raw, flags=re.I)
     if b'<!DOCTYPE' in raw.upper() or b'<!ENTITY' in raw.upper():
         raise ValueError('DTD and entity declarations are not supported')
     return ET.fromstring(raw)
@@ -94,6 +97,7 @@ def inspect_epub(path, book_id, version, text_only=False):
         else:
             warnings.append('Кандидат на обложку из EPUB: проверить, что это полная печатная обложка, а не рисунок или автогенерация.')
         image_count = 0
+        table_count = 0
         block_tags = {'p', 'li', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'pre', 'blockquote', 'div', 'section', 'article'}
         local = lambda node: node.tag.rsplit('}', 1)[-1].lower()
         for ref in package.findall('.//{*}spine/{*}itemref'):
@@ -114,17 +118,19 @@ def inspect_epub(path, book_id, version, text_only=False):
             unsupported = {'script', 'iframe', 'object', 'embed', 'img', 'svg', 'math', 'audio', 'video', 'table'}
             for el in body.iter():
                 tag = local(el)
-                if tag in unsupported and not (text_only and tag in {'img', 'svg'}):
+                if tag in unsupported and not (text_only and tag in {'img', 'svg', 'table'}):
                     raise ValueError(f'Unsupported chapter element: {tag}')
             if text_only:
+                table_count += sum(local(el) == 'table' for el in body.iter())
                 for parent in list(body.iter()):
                     for child in list(parent):
                         tag = local(child)
                         service = child.attrib.get('id') in {'pg-header', 'pg-footer'} and 'pg-boilerplate' in child.attrib.get('class', '').split()
                         if service:
                             notices[child.attrib['id']] = ' '.join(''.join(child.itertext()).split())
-                        if service or tag in {'img', 'svg'}:
-                            if tag in {'img', 'svg'}:
+                        image_description = tag == 'span' and child.attrib.get('id', '').startswith('img_')
+                        if service or tag in {'img', 'svg'} or image_description:
+                            if tag in {'img', 'svg'} or image_description:
                                 image_count += 1
                             # Preserve text following an omitted illustration.
                             tail = child.tail or ''
@@ -171,6 +177,8 @@ def inspect_epub(path, book_id, version, text_only=False):
         if not chapters:
             raise ValueError('EPUB has no linear chapters')
         content = {'id': book_id, 'version': version, 'chapters': chapters}
+        if table_count:
+            warnings.append(f'Табличная вёрстка приведена к последовательному тексту: {table_count}. Сверить порядок абзацев и ячеек.')
         if image_count:
             warnings.append(f'Из текста исключены изображения: {image_count}. Сверить смысл и полноту с исходным EPUB.')
         if notices:

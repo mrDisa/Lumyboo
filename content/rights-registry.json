@@ -2003,12 +2003,22 @@
       "reviewer": "source-and-printed-edition-review",
       "reviewedAt": "2026-12-05",
       "kind": "original",
-      "basis": "Прижизненные английские тексты The Tale of Peter Rabbit (1902), The Story of Miss Moppet (1906) и историческое оформление автора Beatrix Potter, умершей в 1943. Срок охраны оценён по ст. 1281–1282 ГК РФ; даже добавление четырёх военных лет не продлевает охрану до 2026 года. Переводы и современные адаптации не включены.",
+      "basis": "Прижизненные английские рассказы The Tale of Peter Rabbit (1902), The Story of Miss Moppet (1906) и десять историй партии short-stories-01 (1903–1911), а также историческое оформление автора Beatrix Potter (1866–1943). Для RU проверены прижизненные публикации и состав конкретных изданий; срок охраны по ст. 1281–1282 ГК РФ истёк, включая возможное четырёхлетнее продление. Допуск не распространяется на современные адаптации, перевод и самостоятельные современные материалы издателя.",
       "evidence": [
         "https://www.gutenberg.org/ebooks/14838",
         "https://www.nationaltrust.org.uk/discover/history/art-collections/the-stories-behind-the-works-of-beatrix-potter",
         "https://www.consultant.ru/document/cons_doc_LAW_64629/675b81f0bc9b8ecd68ea332ecfd9d1562541fb98/",
-        "https://www.gutenberg.org/ebooks/14848"
+        "https://www.gutenberg.org/ebooks/14848",
+        "https://www.gutenberg.org/ebooks/14407",
+        "https://www.gutenberg.org/ebooks/14814",
+        "https://www.gutenberg.org/ebooks/14837",
+        "https://www.gutenberg.org/ebooks/14220",
+        "https://www.gutenberg.org/ebooks/15077",
+        "https://www.gutenberg.org/ebooks/14877",
+        "https://www.gutenberg.org/ebooks/14872",
+        "https://www.gutenberg.org/ebooks/15137",
+        "https://www.gutenberg.org/ebooks/14797",
+        "https://www.gutenberg.org/ebooks/15234"
       ],
       "author": "Beatrix Potter"
     },
@@ -2085,6 +2095,366 @@
         "https://upload.wikimedia.org/wikipedia/commons/9/94/Story_of_Miss_Moppet.jpg"
       ],
       "coverFingerprint": "f23c94a01ebc54837438615eda35da4c74105f51608848cd4d347043be11cc65"
+    },
+    "edition-pg-14407": {
+      "status": "approved",
+      "territories": [
+        "RU"
+      ],
+      "reviewer": "source-and-printed-edition-review",
+      "reviewedAt": "2026-12-05",
+      "kind": "edition",
+      "basis": "Английский оригинал Beatrix Potter (1866–1943), прижизненная публикация 1904. Срок охраны для RU истёк; Project Gutenberg 14407 относит произведение к public domain в США. Полный текст рассказа без адаптации. Издательские выходные данные, современные адреса/правовые уведомления издателя и описания изображений не включены; точные границы закреплены SHA-256 абзацев. Иллюстрации отсутствуют. Все условия Gutenberg сохранены в sourceLicense и исходном EPUB.",
+      "evidence": [
+        "https://www.gutenberg.org/ebooks/14407",
+        "https://www.gutenberg.org/ebooks/14407.epub.noimages",
+        "https://www.gutenberg.org/files/14407/14407-h/14407-h.htm"
+      ],
+      "sourceFingerprint": "262ff1e869e1b603b2706f5a392c01dcca3ece9934777d8d14b038d6e84db651",
+      "textSha256": "ac74163c626e19a4902bd04bb90684c0518a7e07b07e0e3d606ffdb08a350452",
+      "contributors": [
+        "original-beatrix-potter",
+        null
+      ]
+    },
+    "cover-pg-14407": {
+      "status": "approved",
+      "territories": [
+        "RU"
+      ],
+      "reviewer": "source-and-printed-edition-review",
+      "reviewedAt": "2026-12-05",
+      "kind": "printed-cover",
+      "basis": "Печатная обложка The Tale of Benjamin Bunny, Frederick Warne & Co.; источник Commons описывает её как обложку первого издания 1904. Рисунок и оформление Beatrix Potter (1866–1943), историческая прижизненная публикация; механическая цифровая копия, public domain для RU. JPEG сохранён без изменений. Это другое печатное издание по отношению к цифровой транскрипции; точный тираж транскрипции не устанавливается по обложке.",
+      "evidence": [
+        "https://commons.wikimedia.org/wiki/File:The_Tale_of_Benjamin_Bunny_cover.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/2/2b/The_Tale_of_Benjamin_Bunny_cover.jpg"
+      ],
+      "coverFingerprint": "53d92bd00677c0206968a36a91b6d382bd4a40a5c2c7d05472761d36491aa174"
+    },
+    "edition-pg-14814": {
+      "status": "approved",
+      "territories": [
+        "RU"
+      ],
+      "reviewer": "source-and-printed-edition-review",
+      "reviewedAt": "2026-12-05",
+      "kind": "edition",
+      "basis": "Английский оригинал Beatrix Potter (1866–1943), прижизненная публикация 1908. Срок охраны для RU истёк; Project Gutenberg 14814 относит произведение к public domain в США. Полный текст рассказа без адаптации. Издательские выходные данные, современные адреса/правовые уведомления издателя и описания изображений не включены; точные границы закреплены SHA-256 абзацев. Иллюстрации отсутствуют. Все условия Gutenberg сохранены в sourceLicense и исходном EPUB.",
+      "evidence": [
+        "https://www.gutenberg.org/ebooks/14814",
+        "https://www.gutenberg.org/ebooks/14814.epub.noimages",
+        "https://www.gutenberg.org/files/14814/14814-h/14814-h.htm"
+      ],
+      "sourceFingerprint": "45fdde3c780c642e2bee8bd8903ea7098db5b29230d938602ff2477bfc8a2e0d",
+      "textSha256": "3f5d1759b37d90fc8a4b0674708a5aeb3c3b1c8b45d52010065173d9a58b0264",
+      "contributors": [
+        "original-beatrix-potter",
+        null
+      ]
+    },
+    "cover-pg-14814": {
+      "status": "approved",
+      "territories": [
+        "RU"
+      ],
+      "reviewer": "source-and-printed-edition-review",
+      "reviewedAt": "2026-12-05",
+      "kind": "printed-cover",
+      "basis": "Печатная обложка The Tale of Jemima Puddle-Duck, Frederick Warne & Co.; источник Commons описывает её как обложку первого издания 1908. Рисунок и оформление Beatrix Potter (1866–1943), историческая прижизненная публикация; механическая цифровая копия, public domain для RU. JPEG сохранён без изменений. Это другое печатное издание по отношению к цифровой транскрипции; точный тираж транскрипции не устанавливается по обложке.",
+      "evidence": [
+        "https://commons.wikimedia.org/wiki/File:The_Tale_of_Jemima_Puddle-Duck_cover.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/e/e2/The_Tale_of_Jemima_Puddle-Duck_cover.jpg"
+      ],
+      "coverFingerprint": "3bab67121159bffcd15e625ffc9d17ea6eea93372414fa4168310e6b26a49d9e"
+    },
+    "edition-pg-14837": {
+      "status": "approved",
+      "territories": [
+        "RU"
+      ],
+      "reviewer": "source-and-printed-edition-review",
+      "reviewedAt": "2026-12-05",
+      "kind": "edition",
+      "basis": "Английский оригинал Beatrix Potter (1866–1943), прижизненная публикация 1907. Срок охраны для RU истёк; Project Gutenberg 14837 относит произведение к public domain в США. Полный текст рассказа без адаптации. Издательские выходные данные, современные адреса/правовые уведомления издателя и описания изображений не включены; точные границы закреплены SHA-256 абзацев. Иллюстрации отсутствуют. Все условия Gutenberg сохранены в sourceLicense и исходном EPUB.",
+      "evidence": [
+        "https://www.gutenberg.org/ebooks/14837",
+        "https://www.gutenberg.org/ebooks/14837.epub.noimages",
+        "https://www.gutenberg.org/files/14837/14837-h/14837-h.htm"
+      ],
+      "sourceFingerprint": "6ba6db941a7bbcd8a124335da2fcfb0741d1469f27722503aad2ede4ca8af2d0",
+      "textSha256": "f8ce6fdc653fce33353782f9082e1b78736082b450df1afeb22156710318f497",
+      "contributors": [
+        "original-beatrix-potter",
+        null
+      ]
+    },
+    "cover-pg-14837": {
+      "status": "approved",
+      "territories": [
+        "RU"
+      ],
+      "reviewer": "source-and-printed-edition-review",
+      "reviewedAt": "2026-12-05",
+      "kind": "printed-cover",
+      "basis": "Печатная обложка The Tale of Tom Kitten, Frederick Warne & Co.; источник Commons описывает её как обложку первого издания 1907. Рисунок и оформление Beatrix Potter (1866–1943), историческая прижизненная публикация; механическая цифровая копия, public domain для RU. JPEG сохранён без изменений. Это другое печатное издание по отношению к цифровой транскрипции; точный тираж транскрипции не устанавливается по обложке.",
+      "evidence": [
+        "https://commons.wikimedia.org/wiki/File:The_Tale_of_Tom_Kitten_cover.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/4/48/The_Tale_of_Tom_Kitten_cover.jpg"
+      ],
+      "coverFingerprint": "705ac855effba0bd0e1c56d8540a41d8d9c27d5a5e3103f1aa6bdbf048b573f5"
+    },
+    "edition-pg-14220": {
+      "status": "approved",
+      "territories": [
+        "RU"
+      ],
+      "reviewer": "source-and-printed-edition-review",
+      "reviewedAt": "2026-12-05",
+      "kind": "edition",
+      "basis": "Английский оригинал Beatrix Potter (1866–1943), прижизненная публикация 1909. Срок охраны для RU истёк; Project Gutenberg 14220 относит произведение к public domain в США. Полный текст рассказа без адаптации. Издательские выходные данные, современные адреса/правовые уведомления издателя и описания изображений не включены; точные границы закреплены SHA-256 абзацев. Иллюстрации отсутствуют. Все условия Gutenberg сохранены в sourceLicense и исходном EPUB.",
+      "evidence": [
+        "https://www.gutenberg.org/ebooks/14220",
+        "https://www.gutenberg.org/ebooks/14220.epub.noimages",
+        "https://www.gutenberg.org/files/14220/14220-h/14220-h.htm"
+      ],
+      "sourceFingerprint": "b3100d2437ee132b344ac8b973f1160bbc419e371de77166ec7ded048833810b",
+      "textSha256": "31fc1016847a87819d47b4f771b782221b3c36722afe8eadb01530e2e33401ea",
+      "contributors": [
+        "original-beatrix-potter",
+        null
+      ]
+    },
+    "cover-pg-14220": {
+      "status": "approved",
+      "territories": [
+        "RU"
+      ],
+      "reviewer": "source-and-printed-edition-review",
+      "reviewedAt": "2026-12-05",
+      "kind": "printed-cover",
+      "basis": "Печатная обложка The Tale of the Flopsy Bunnies, Frederick Warne & Co.; источник Commons описывает её как обложку первого издания 1909. Рисунок и оформление Beatrix Potter (1866–1943), историческая прижизненная публикация; механическая цифровая копия, public domain для RU. JPEG сохранён без изменений. Это другое печатное издание по отношению к цифровой транскрипции; точный тираж транскрипции не устанавливается по обложке.",
+      "evidence": [
+        "https://commons.wikimedia.org/wiki/File:The_Tale_of_the_Flopsy_Bunnies_cover.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/d/d1/The_Tale_of_the_Flopsy_Bunnies_cover.jpg"
+      ],
+      "coverFingerprint": "f30e049198cf9441d5f260722c146184e3f5f940aa3c1ab8bacc9c27ddb30539"
+    },
+    "edition-pg-15077": {
+      "status": "approved",
+      "territories": [
+        "RU"
+      ],
+      "reviewer": "source-and-printed-edition-review",
+      "reviewedAt": "2026-12-05",
+      "kind": "edition",
+      "basis": "Английский оригинал Beatrix Potter (1866–1943), прижизненная публикация 1906. Срок охраны для RU истёк; Project Gutenberg 15077 относит произведение к public domain в США. Полный текст рассказа без адаптации. Издательские выходные данные, современные адреса/правовые уведомления издателя и описания изображений не включены; точные границы закреплены SHA-256 абзацев. Иллюстрации отсутствуют. Все условия Gutenberg сохранены в sourceLicense и исходном EPUB.",
+      "evidence": [
+        "https://www.gutenberg.org/ebooks/15077",
+        "https://www.gutenberg.org/ebooks/15077.epub.noimages",
+        "https://www.gutenberg.org/files/15077/15077-h/15077-h.htm"
+      ],
+      "sourceFingerprint": "52623a23c9fbd82cf74e9b7d6c29c0cbd7936645f1fad6d021d6e1f71075cd16",
+      "textSha256": "137f4573f1ad700c81aea51b2526a60f980f50fcbc876d191173699605b00f74",
+      "contributors": [
+        "original-beatrix-potter",
+        null
+      ]
+    },
+    "cover-pg-15077": {
+      "status": "approved",
+      "territories": [
+        "RU"
+      ],
+      "reviewer": "source-and-printed-edition-review",
+      "reviewedAt": "2026-12-05",
+      "kind": "printed-cover",
+      "basis": "Печатная обложка The Tale of Mr. Jeremy Fisher, Frederick Warne & Co.; источник Commons описывает её как обложку первого издания 1906. Рисунок и оформление Beatrix Potter (1866–1943), историческая прижизненная публикация; механическая цифровая копия, public domain для RU. JPEG сохранён без изменений. Это другое печатное издание по отношению к цифровой транскрипции; точный тираж транскрипции не устанавливается по обложке.",
+      "evidence": [
+        "https://commons.wikimedia.org/wiki/File:The_Tale_of_Mr_Jeremy_Fisher_first_edition_cover.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/6/62/The_Tale_of_Mr_Jeremy_Fisher_first_edition_cover.jpg"
+      ],
+      "coverFingerprint": "adb25b1f32e35a71decfd10b18a0a0274a7c4d54de8beaf7e0f0b60730517ff7"
+    },
+    "edition-pg-14877": {
+      "status": "approved",
+      "territories": [
+        "RU"
+      ],
+      "reviewer": "source-and-printed-edition-review",
+      "reviewedAt": "2026-12-05",
+      "kind": "edition",
+      "basis": "Английский оригинал Beatrix Potter (1866–1943), прижизненная публикация 1909. Срок охраны для RU истёк; Project Gutenberg 14877 относит произведение к public domain в США. Полный текст рассказа без адаптации. Издательские выходные данные, современные адреса/правовые уведомления издателя и описания изображений не включены; точные границы закреплены SHA-256 абзацев. Иллюстрации отсутствуют. Все условия Gutenberg сохранены в sourceLicense и исходном EPUB.",
+      "evidence": [
+        "https://www.gutenberg.org/ebooks/14877",
+        "https://www.gutenberg.org/ebooks/14877.epub.noimages",
+        "https://www.gutenberg.org/files/14877/14877-h/14877-h.htm"
+      ],
+      "sourceFingerprint": "29f4bab6a328b62c606695c9d7b46c253de8efd630ffa29850d7bc10ed097859",
+      "textSha256": "62cb55a468827f523c0ea399b2f4f35275cd62707137cb87de46cc9ca9be2ff6",
+      "contributors": [
+        "original-beatrix-potter",
+        null
+      ]
+    },
+    "cover-pg-14877": {
+      "status": "approved",
+      "territories": [
+        "RU"
+      ],
+      "reviewer": "source-and-printed-edition-review",
+      "reviewedAt": "2026-12-05",
+      "kind": "printed-cover",
+      "basis": "Печатная обложка The Tale of Ginger and Pickles, Frederick Warne & Co.; источник Commons описывает её как обложку первого издания 1909. Рисунок и оформление Beatrix Potter (1866–1943), историческая прижизненная публикация; механическая цифровая копия, public domain для RU. JPEG сохранён без изменений. Это другое печатное издание по отношению к цифровой транскрипции; точный тираж транскрипции не устанавливается по обложке.",
+      "evidence": [
+        "https://commons.wikimedia.org/wiki/File:The_Tale_of_Ginger_and_Pickles_first_edition_cover.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/3/30/The_Tale_of_Ginger_and_Pickles_first_edition_cover.jpg"
+      ],
+      "coverFingerprint": "e15e20871faf6126a926f6f21d0c11d099aafcb3a462447ace9fa18c3b5bf80d"
+    },
+    "edition-pg-14872": {
+      "status": "approved",
+      "territories": [
+        "RU"
+      ],
+      "reviewer": "source-and-printed-edition-review",
+      "reviewedAt": "2026-12-05",
+      "kind": "edition",
+      "basis": "Английский оригинал Beatrix Potter (1866–1943), прижизненная публикация 1903. Срок охраны для RU истёк; Project Gutenberg 14872 относит произведение к public domain в США. Полный текст рассказа без адаптации. Издательские выходные данные, современные адреса/правовые уведомления издателя и описания изображений не включены; точные границы закреплены SHA-256 абзацев. Иллюстрации отсутствуют. Все условия Gutenberg сохранены в sourceLicense и исходном EPUB.",
+      "evidence": [
+        "https://www.gutenberg.org/ebooks/14872",
+        "https://www.gutenberg.org/ebooks/14872.epub.noimages",
+        "https://www.gutenberg.org/files/14872/14872-h/14872-h.htm"
+      ],
+      "sourceFingerprint": "e81eaf380a94b71be516b27a48822e09766efaa47d7e182920f960f0f31aeec6",
+      "textSha256": "5ef62d62e68c7410ff429396f40b389ed25d8f7374aa43298247a9c6689225dd",
+      "contributors": [
+        "original-beatrix-potter",
+        null
+      ]
+    },
+    "cover-pg-14872": {
+      "status": "approved",
+      "territories": [
+        "RU"
+      ],
+      "reviewer": "source-and-printed-edition-review",
+      "reviewedAt": "2026-12-05",
+      "kind": "printed-cover",
+      "basis": "Печатная обложка The Tale of Squirrel Nutkin, Frederick Warne & Co.; источник Commons описывает её как обложку первого издания 1903. Рисунок и оформление Beatrix Potter (1866–1943), историческая прижизненная публикация; механическая цифровая копия, public domain для RU. Стандартная миниатюра Wikimedia шириной 250 px, без других изменений. Это другое печатное издание по отношению к цифровой транскрипции; точный тираж транскрипции не устанавливается по обложке.",
+      "evidence": [
+        "https://commons.wikimedia.org/wiki/File:The_Tale_of_Squirrel_Nutkin_cover.jpg",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/The_Tale_of_Squirrel_Nutkin_cover.jpg/250px-The_Tale_of_Squirrel_Nutkin_cover.jpg"
+      ],
+      "coverFingerprint": "05ec0d154c5b3d80fa646fe20f7e02e215b1812fce575a9d9dce326eab706986"
+    },
+    "edition-pg-15137": {
+      "status": "approved",
+      "territories": [
+        "RU"
+      ],
+      "reviewer": "source-and-printed-edition-review",
+      "reviewedAt": "2026-12-05",
+      "kind": "edition",
+      "basis": "Английский оригинал Beatrix Potter (1866–1943), прижизненная публикация 1905. Срок охраны для RU истёк; Project Gutenberg 15137 относит произведение к public domain в США. Полный текст рассказа без адаптации. Издательские выходные данные, современные адреса/правовые уведомления издателя и описания изображений не включены; точные границы закреплены SHA-256 абзацев. Иллюстрации отсутствуют. Все условия Gutenberg сохранены в sourceLicense и исходном EPUB.",
+      "evidence": [
+        "https://www.gutenberg.org/ebooks/15137",
+        "https://www.gutenberg.org/ebooks/15137.epub.noimages",
+        "https://www.gutenberg.org/files/15137/15137-h/15137-h.htm"
+      ],
+      "sourceFingerprint": "1bdf2c75a5688185c7cfa330912674dc90d2e9d850650b2dc7cc9f636312c59b",
+      "textSha256": "c450b43fc686208ac9a6983c985aacb5f45a2dc2a30a8cfc6035081b67aaf770",
+      "contributors": [
+        "original-beatrix-potter",
+        null
+      ]
+    },
+    "cover-pg-15137": {
+      "status": "approved",
+      "territories": [
+        "RU"
+      ],
+      "reviewer": "source-and-printed-edition-review",
+      "reviewedAt": "2026-12-05",
+      "kind": "printed-cover",
+      "basis": "Печатная обложка The Tale of Mrs. Tiggy-Winkle, Frederick Warne & Co.; источник Commons описывает её как обложку первого издания 1905. Рисунок и оформление Beatrix Potter (1866–1943), историческая прижизненная публикация; механическая цифровая копия, public domain для RU. Стандартная миниатюра Wikimedia шириной 250 px, без других изменений. Это другое печатное издание по отношению к цифровой транскрипции; точный тираж транскрипции не устанавливается по обложке.",
+      "evidence": [
+        "https://commons.wikimedia.org/wiki/File:The_Tale_of_Mrs_Tiggy-Winkle_first_edition_cover.jpg",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/The_Tale_of_Mrs_Tiggy-Winkle_first_edition_cover.jpg/250px-The_Tale_of_Mrs_Tiggy-Winkle_first_edition_cover.jpg"
+      ],
+      "coverFingerprint": "3c5e885e3ba907d7e3eeda7ef0297e44c1c291ae7a9a009dd446b71be2241cba"
+    },
+    "edition-pg-14797": {
+      "status": "approved",
+      "territories": [
+        "RU"
+      ],
+      "reviewer": "source-and-printed-edition-review",
+      "reviewedAt": "2026-12-05",
+      "kind": "edition",
+      "basis": "Английский оригинал Beatrix Potter (1866–1943), прижизненная публикация 1911. Срок охраны для RU истёк; Project Gutenberg 14797 относит произведение к public domain в США. Полный текст рассказа без адаптации. Издательские выходные данные, современные адреса/правовые уведомления издателя и описания изображений не включены; точные границы закреплены SHA-256 абзацев. Иллюстрации отсутствуют. Все условия Gutenberg сохранены в sourceLicense и исходном EPUB.",
+      "evidence": [
+        "https://www.gutenberg.org/ebooks/14797",
+        "https://www.gutenberg.org/ebooks/14797.epub.noimages",
+        "https://www.gutenberg.org/files/14797/14797-h/14797-h.htm"
+      ],
+      "sourceFingerprint": "837e6ac51cc1e047c93b0ae5514760ac0b60ec2271dad906d711dbaa4c801f0e",
+      "textSha256": "68b284564f8c546d3f789aa170cffcf264bcb2663ebd1966f801410c155ff214",
+      "contributors": [
+        "original-beatrix-potter",
+        null
+      ]
+    },
+    "cover-pg-14797": {
+      "status": "approved",
+      "territories": [
+        "RU"
+      ],
+      "reviewer": "source-and-printed-edition-review",
+      "reviewedAt": "2026-12-05",
+      "kind": "printed-cover",
+      "basis": "Печатная обложка The Tale of Timmy Tiptoes, Frederick Warne & Co.; источник Commons описывает её как обложку первого издания 1911. Рисунок и оформление Beatrix Potter (1866–1943), историческая прижизненная публикация; механическая цифровая копия, public domain для RU. Стандартная миниатюра Wikimedia шириной 250 px, без других изменений. Это другое печатное издание по отношению к цифровой транскрипции; точный тираж транскрипции не устанавливается по обложке.",
+      "evidence": [
+        "https://commons.wikimedia.org/wiki/File:TaleOfTimmyTiptoes.jpg",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/TaleOfTimmyTiptoes.jpg/250px-TaleOfTimmyTiptoes.jpg"
+      ],
+      "coverFingerprint": "94e8a38df174a5aedf3ae76fc8f407ed763b6fdeaad82b800b0d4860897e2d57"
+    },
+    "edition-pg-15234": {
+      "status": "approved",
+      "territories": [
+        "RU"
+      ],
+      "reviewer": "source-and-printed-edition-review",
+      "reviewedAt": "2026-12-05",
+      "kind": "edition",
+      "basis": "Английский оригинал Beatrix Potter (1866–1943), прижизненная публикация 1905. Срок охраны для RU истёк; Project Gutenberg 15234 относит произведение к public domain в США. Полный текст рассказа без адаптации. Издательские выходные данные, современные адреса/правовые уведомления издателя и описания изображений не включены; точные границы закреплены SHA-256 абзацев. Иллюстрации отсутствуют. Все условия Gutenberg сохранены в sourceLicense и исходном EPUB.",
+      "evidence": [
+        "https://www.gutenberg.org/ebooks/15234",
+        "https://www.gutenberg.org/ebooks/15234.epub.noimages",
+        "https://www.gutenberg.org/files/15234/15234-h/15234-h.htm"
+      ],
+      "sourceFingerprint": "1134ce6dadfbdf4f6384bbfc76500f4d7676f0d26c6ec9364318cbd5af9f8330",
+      "textSha256": "f9a3da4a617e3f745fe692ffe5416bf2a78d66b32e7641f735d3e5e512d2ab2c",
+      "contributors": [
+        "original-beatrix-potter",
+        null
+      ]
+    },
+    "cover-pg-15234": {
+      "status": "approved",
+      "territories": [
+        "RU"
+      ],
+      "reviewer": "source-and-printed-edition-review",
+      "reviewedAt": "2026-12-05",
+      "kind": "printed-cover",
+      "basis": "Печатная обложка The Tale of the Pie and the Patty Pan, Frederick Warne & Co.; источник Commons описывает её как обложку первого издания 1905. Рисунок и оформление Beatrix Potter (1866–1943), историческая прижизненная публикация; механическая цифровая копия, public domain для RU. Стандартная миниатюра Wikimedia шириной 250 px, без других изменений. Это другое печатное издание по отношению к цифровой транскрипции; точный тираж транскрипции не устанавливается по обложке.",
+      "evidence": [
+        "https://commons.wikimedia.org/wiki/File:The_Tale_of_the_Pie_and_the_Patty-Pan_cover.jpg",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/The_Tale_of_the_Pie_and_the_Patty-Pan_cover.jpg/250px-The_Tale_of_the_Pie_and_the_Patty-Pan_cover.jpg"
+      ],
+      "coverFingerprint": "12a023a8fb2b7a5ebebf980cad5fedf827276e7dbda0ba021cc23edc678b57a9"
     }
   }
 }
