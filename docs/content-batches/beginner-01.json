@@ -1,0 +1,45 @@
+[
+  {
+    "id": "pg-14838",
+    "version": "1",
+    "title": "The Tale of Peter Rabbit",
+    "author": "Beatrix Potter",
+    "source": {
+      "licenseSourceUrl": "https://gutenberg.pglaf.org/2/1/9/2197/2197-h/2197-h.htm",
+      "licenseSourceSha256": "6183e8507794ce8c34f86fa72246b4c8573b5ebde703486b379c8708a8dba121",
+      "licenseSha256": "8f652e17d276531729f0ab9bf096b36b76c8a2391e5a099d2844afc9ac28beef",
+      "notice": "This eBook is for the use of anyone anywhere in the United States and most other parts of the world at no cost and with almost no restrictions whatsoever. You may copy it, give it away or re-use it under the terms of the Project Gutenberg License included with this eBook or online at www.gutenberg.org. If you are not located in the United States, you'll have to check the laws of the country where you are located before using this ebook.",
+      "type": "gutenberg-text",
+      "url": "https://www.gutenberg.org/ebooks/14838.txt.utf-8",
+      "encoding": "utf-8-sig",
+      "sha256": "2bf0e04297038fd97697dfac2b8a2db14f2b80c2012727f7ac0f28cf0b146544",
+      "chapterStarts": [],
+      "lineBlocks": [
+        10
+      ],
+      "edition": "The Tale of Peter Rabbit; English original, Frederick Warne & Co., 1902; Project Gutenberg 14838. Complete literary text; publisher front matter preserved, illustrations omitted, name-list line breaks preserved.",
+      "bodySha256": "ed8d059b0e2c51d49cab023f87cdae3d21effc698d1949f7ad8c52132a8bdc16"
+    },
+    "sourceFiles": [
+      {
+        "url": "https://www.gutenberg.org/ebooks/14838.txt.utf-8",
+        "sha256": "2bf0e04297038fd97697dfac2b8a2db14f2b80c2012727f7ac0f28cf0b146544"
+      },
+      {
+        "url": "https://gutenberg.pglaf.org/2/1/9/2197/2197-h/2197-h.htm",
+        "sha256": "6183e8507794ce8c34f86fa72246b4c8573b5ebde703486b379c8708a8dba121",
+        "role": "redistribution-license"
+      }
+    ],
+    "textSha256": "9671fa28e13a0c2f7e1785792131027f5d8f02639249ed88d5cdb8cc40514cb4",
+    "rightsBasis": "Английский оригинал Beatrix Potter (1866–1943), прижизненная публикация Frederick Warne & Co., 1902. Срок охраны в RU истёк; выбранное издание Project Gutenberg 14838 относится к public domain в США. Полный литературный текст сохранён без упрощения, издательские выходные данные сохранены, иллюстрации исключены. Условия Project Gutenberg включены вместе с текстом.",
+    "cover": {
+      "approved": true,
+      "id": 28,
+      "url": "https://www.gutenberg.org/files/14838/14838-h/images/cover.jpg",
+      "sourceUrl": "https://www.gutenberg.org/files/14838/14838-h/14838-h.htm",
+      "rightsBasis": "Скан печатной обложки The Tale of Peter Rabbit, Frederick Warne & Co., из цифрового издания Project Gutenberg 14838. Автор рисунка и оформления Beatrix Potter (1866–1943); прижизненная публикация 1902. Историческая обложка без изменений; общественное достояние в RU. Точный тираж скана не установлен.",
+      "sha256": "74a163d91510ce0411efd64d4abf1feee45e072f68e6250267efe62b77c88e1f"
+    }
+  }
+]

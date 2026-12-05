@@ -1994,6 +1994,59 @@
         "https://mirrors.xmission.com/gutenberg/3/2/8/3289/3289-h/images/cover.jpg"
       ],
       "coverFingerprint": "fe2a63109d81f210add65609c18065c0a8b60d8df87423812f80cd408c38267d"
+    },
+    "original-beatrix-potter": {
+      "status": "approved",
+      "territories": [
+        "RU"
+      ],
+      "reviewer": "source-and-printed-edition-review",
+      "reviewedAt": "2026-12-05",
+      "kind": "original",
+      "basis": "Прижизненный английский текст 1902 года и оформление автора Beatrix Potter, умершей в 1943. Срок охраны оценён по ст. 1281–1282 ГК РФ; даже добавление четырёх военных лет не продлевает охрану до 2026 года. Переводы и современные адаптации не включены.",
+      "evidence": [
+        "https://www.gutenberg.org/ebooks/14838",
+        "https://www.nationaltrust.org.uk/discover/history/art-collections/the-stories-behind-the-works-of-beatrix-potter",
+        "https://www.consultant.ru/document/cons_doc_LAW_64629/675b81f0bc9b8ecd68ea332ecfd9d1562541fb98/"
+      ],
+      "author": "Beatrix Potter"
+    },
+    "edition-pg-14838": {
+      "status": "approved",
+      "territories": [
+        "RU"
+      ],
+      "reviewer": "source-and-printed-edition-review",
+      "reviewedAt": "2026-12-05",
+      "kind": "edition",
+      "basis": "Английский оригинал Beatrix Potter (1866–1943), прижизненная публикация Frederick Warne & Co., 1902. Срок охраны в RU истёк; выбранное издание Project Gutenberg 14838 относится к public domain в США. Полный литературный текст сохранён без упрощения, издательские выходные данные сохранены, иллюстрации исключены. Условия Project Gutenberg включены вместе с текстом.",
+      "evidence": [
+        "https://www.gutenberg.org/ebooks/14838",
+        "https://www.gutenberg.org/ebooks/14838.txt.utf-8",
+        "https://gutenberg.pglaf.org/2/1/9/2197/2197-h/2197-h.htm"
+      ],
+      "sourceFingerprint": "edf389ac767fe715542a5a5f2343d347f4b57cda8155a68ae3c31758a139931e",
+      "textSha256": "9671fa28e13a0c2f7e1785792131027f5d8f02639249ed88d5cdb8cc40514cb4",
+      "contributors": [
+        "original-beatrix-potter",
+        null
+      ]
+    },
+    "cover-pg-14838": {
+      "status": "approved",
+      "territories": [
+        "RU"
+      ],
+      "reviewer": "source-and-printed-edition-review",
+      "reviewedAt": "2026-12-05",
+      "kind": "printed-cover",
+      "basis": "Скан печатной обложки The Tale of Peter Rabbit, Frederick Warne & Co., из цифрового издания Project Gutenberg 14838. Автор рисунка и оформления Beatrix Potter (1866–1943); прижизненная публикация 1902. Историческая обложка без изменений; общественное достояние в RU. Точный тираж скана не установлен.",
+      "evidence": [
+        "https://www.gutenberg.org/files/14838/14838-h/14838-h.htm",
+        "https://www.gutenberg.org/files/14838/14838-h/images/cover.jpg",
+        "https://www.gutenberg.org/ebooks/14838"
+      ],
+      "coverFingerprint": "e55f2abada51c90b0e64e99c338c20115453a50d6ca372241fb528172b538322"
     }
   }
 }

@@ -640,5 +640,27 @@
     "sourceUrl": "https://mirrors.xmission.com/gutenberg/3/2/8/3289/3289-0.txt",
     "coverSourceUrl": "https://mirrors.xmission.com/gutenberg/3/2/8/3289/3289-h/3289-h.htm",
     "licenseUrl": "/licenses/project-gutenberg.txt"
+  },
+  {
+    "id": "pg-14838",
+    "title": "The Tale of Peter Rabbit",
+    "author": "Beatrix Potter",
+    "genre": "Рассказы",
+    "year": "1902",
+    "version": "1",
+    "workId": "pg-14838",
+    "language": "en",
+    "originalLanguage": "en",
+    "sourceNotice": "This eBook is for the use of anyone anywhere in the United States and most other parts of the world at no cost and with almost no restrictions whatsoever. You may copy it, give it away or re-use it under the terms of the Project Gutenberg License included with this eBook or online at www.gutenberg.org. If you are not located in the United States, you'll have to check the laws of the country where you are located before using this ebook.",
+    "licenseUrl": "/licenses/project-gutenberg.txt",
+    "cover": 28,
+    "description": "Непослушный кролик Питер забирается в огород мистера Макгрегора и ищет дорогу домой. Короткая законченная история на английском: оригинал без упрощения, с отдельными редкими словами.",
+    "kind": "full",
+    "url": "/books/pg-14838.json",
+    "sha256": "9671fa28e13a0c2f7e1785792131027f5d8f02639249ed88d5cdb8cc40514cb4",
+    "bytes": 27034,
+    "rights": "Английский оригинал Beatrix Potter (1866–1943), прижизненная публикация Frederick Warne & Co., 1902. Срок охраны в RU истёк; выбранное издание Project Gutenberg 14838 относится к public domain в США. Полный литературный текст сохранён без упрощения, издательские выходные данные сохранены, иллюстрации исключены. Условия Project Gutenberg включены вместе с текстом. Обложка: Скан печатной обложки The Tale of Peter Rabbit, Frederick Warne & Co., из цифрового издания Project Gutenberg 14838. Автор рисунка и оформления Beatrix Potter (1866–1943); прижизненная публикация 1902. Историческая обложка без изменений; общественное достояние в RU. Точный тираж скана не установлен.",
+    "sourceUrl": "https://www.gutenberg.org/ebooks/14838.txt.utf-8",
+    "coverSourceUrl": "https://www.gutenberg.org/files/14838/14838-h/14838-h.htm"
   }
 ]

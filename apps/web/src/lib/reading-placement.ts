@@ -49,7 +49,7 @@ export async function saveReadingProfile(answers: number[], genre: string, forma
  await store.transaction('rw', store.readingProfiles, store.readingDrafts, async () => { await store.readingProfiles.put(profile); await store.readingDrafts.delete('active'); });
  return profile;
 }
-export interface ReadingGuide { bookId: string; version: string; difficulty: 'supported' | 'independent'; minLevel: 'B2' | 'C1'; maxLevel: 'C1' | 'C2'; format: 'stories' | 'continuous'; reason: string; wordCount: number; chapter: number; paragraph: string; sample: string }
+export interface ReadingGuide { bookId: string; version: string; difficulty: 'supported' | 'independent'; minLevel: Exclude<ReadingLevel, 'pre-A1'>; maxLevel: Exclude<ReadingLevel, 'pre-A1'>; format: 'stories' | 'continuous'; reason: string; wordCount: number; chapter: number; paragraph: string; sample: string }
 export const readingGuides = guides as ReadingGuide[];
 export function recommendReading(books: Book[], profile: Pick<ReadingProfile, 'band' | 'genre' | 'format' | 'length' | 'level' | 'version'>) {
  const target = profile.band === 'independent' ? 'independent' : 'supported';

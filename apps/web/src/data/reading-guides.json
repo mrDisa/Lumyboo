@@ -89,5 +89,18 @@
     "wordCount": 57955,
     "minLevel": "B2",
     "maxLevel": "C1"
+  },
+  {
+    "bookId": "pg-14838",
+    "version": "1",
+    "difficulty": "supported",
+    "format": "stories",
+    "reason": "Короткий последовательный сюжет и знакомые действия помогают читать с опорой. Редкие названия растений, идиомы и условные конструкции потребуют разбора; это оригинал, а не адаптация A1–A2.",
+    "chapter": 0,
+    "paragraph": "ch-1-p-15",
+    "sample": "Then old Mrs. Rabbit took a basket and her umbrella, and went through the wood to the baker's. She bought a loaf of brown bread and five currant buns.",
+    "wordCount": 984,
+    "minLevel": "B1",
+    "maxLevel": "B1"
   }
 ]

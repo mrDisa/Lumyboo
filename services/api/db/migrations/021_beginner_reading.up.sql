@@ -1,0 +1,5 @@
+BEGIN;
+INSERT INTO book_versions(book_id,version,title,author,genre,rights_status,rights_basis,content_hash,object_key) VALUES
+ ('pg-14838', '1', 'The Tale of Peter Rabbit', 'Beatrix Potter', 'Рассказы', 'approved', 'Английский оригинал Beatrix Potter (1866–1943), прижизненная публикация Frederick Warne & Co., 1902. Срок охраны в RU истёк; выбранное издание Project Gutenberg 14838 относится к public domain в США. Полный литературный текст сохранён без упрощения, издательские выходные данные сохранены, иллюстрации исключены. Условия Project Gutenberg включены вместе с текстом. Обложка: Скан печатной обложки The Tale of Peter Rabbit, Frederick Warne & Co., из цифрового издания Project Gutenberg 14838. Автор рисунка и оформления Beatrix Potter (1866–1943); прижизненная публикация 1902. Историческая обложка без изменений; общественное достояние в RU. Точный тираж скана не установлен.', '9671fa28e13a0c2f7e1785792131027f5d8f02639249ed88d5cdb8cc40514cb4', '/books/pg-14838.json')
+ON CONFLICT(book_id,version) DO NOTHING;
+COMMIT;
