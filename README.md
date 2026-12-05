@@ -93,6 +93,15 @@ go vet ./...
 go build ./cmd/api ./cmd/worker
 ```
 
+## Быстрая подготовка книг
+
+```sh
+npm run books:prepare -- book.epub https://www.gutenberg.org/ebooks/14848 \
+  --output .content-staging/new-books --batch new-books
+```
+
+Извлекает метаданные, главы и кандидат на обложку; определяет одинаковые файлы и создаёт один `report.html` с предпросмотром всех книг. Принимает также `--list books.txt`, прямые HTTPS-ссылки на EPUB и `--offline` для кеша. Черновики остаются локальными; проверка и публикация партии описаны в [CONTENT.md](docs/CONTENT.md#быстрая-подготовка-из-файлов-и-ссылок).
+
 ## Импорт тестового EPUB
 
 ```sh

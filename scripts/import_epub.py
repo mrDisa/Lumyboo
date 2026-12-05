@@ -18,6 +18,7 @@ MAX_FILE = 8 * 1024 * 1024
 
 
 def xml(raw):
+    raw = re.sub(br'<!DOCTYPE\s+html\s*>', b'', raw, flags=re.I)
     if b'<!DOCTYPE' in raw.upper() or b'<!ENTITY' in raw.upper():
         raise ValueError('DTD and entity declarations are not supported')
     return ET.fromstring(raw)
@@ -32,7 +33,12 @@ def resolve(base, relative):
     return result
 
 
-def normalize(path, book_id, version):
+def inspect_epub(path, book_id, version, text_only=False):
+    """Return text, package metadata and a raster cover candidate for editorial review.
+
+    text_only explicitly omits illustrations/navigation and separates Gutenberg
+    notices. Source archives remain necessary for checking completeness/layout.
+    """
     if not re.fullmatch(r'[a-z0-9][a-z0-9-]{0,79}', book_id):
         raise ValueError('Invalid book id')
     if Path(path).stat().st_size > MAX_ARCHIVE:
@@ -61,38 +67,126 @@ def normalize(path, book_id, version):
         if 'META-INF/encryption.xml' in names:
             raise ValueError('Encrypted EPUB is not supported')
         manifest = {item.attrib['id']: item for item in package.findall('.//{*}manifest/{*}item')}
-        chapters = []
+        metadata_node = package.find('{*}metadata')
+        metadata = {}
+        if metadata_node is not None:
+            for field in ('title', 'creator', 'language', 'date', 'rights', 'source', 'identifier'):
+                values = [' '.join(''.join(n.itertext()).split()) for n in metadata_node.findall('{http://purl.org/dc/elements/1.1/}' + field)]
+                metadata[field] = [v for v in values if v]
+        warnings, chapters, notices = [], [], {}
+        cover = None
+        cover_id = next((n.attrib.get('content') for n in package.findall('.//{*}meta') if n.attrib.get('name') == 'cover'), None)
+        candidates = [i for i in manifest.values() if 'cover-image' in i.attrib.get('properties', '').split()]
+        if not candidates and cover_id in manifest:
+            candidates = [manifest[cover_id]]
+        if candidates:
+            item = candidates[0]
+            cover_path = resolve(posixpath.dirname(package_path), item.attrib['href'])
+            cover_raw = archive.read(cover_path)
+            if cover_raw.startswith(b'\xff\xd8\xff'):
+                cover = {'bytes': cover_raw, 'extension': 'jpg', 'archivePath': cover_path}
+            elif cover_raw.startswith(b'\x89PNG\r\n\x1a\n'):
+                cover = {'bytes': cover_raw, 'extension': 'png', 'archivePath': cover_path}
+            else:
+                warnings.append('Обложка EPUB не является поддерживаемым JPEG/PNG.')
+        if cover is None:
+            warnings.append('В EPUB не найден кандидат на печатную обложку.')
+        else:
+            warnings.append('Кандидат на обложку из EPUB: проверить, что это полная печатная обложка, а не рисунок или автогенерация.')
+        image_count = 0
+        block_tags = {'p', 'li', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'pre', 'blockquote', 'div', 'section', 'article'}
+        local = lambda node: node.tag.rsplit('}', 1)[-1].lower()
         for ref in package.findall('.//{*}spine/{*}itemref'):
             if ref.attrib.get('linear', 'yes') == 'no':
+                warnings.append('Нелинейный документ EPUB не включён: проверить примечания и приложения.')
                 continue
             item = manifest[ref.attrib['idref']]
+            if text_only and 'nav' in item.attrib.get('properties', '').split():
+                warnings.append('Навигационное оглавление EPUB отделено от текста.')
+                continue
             if item.attrib.get('media-type') != 'application/xhtml+xml':
                 raise ValueError('Spine must contain XHTML text')
-            document = xml(archive.read(resolve(posixpath.dirname(package_path), item.attrib['href'])))
+            chapter_path = resolve(posixpath.dirname(package_path), item.attrib['href'])
+            document = xml(archive.read(chapter_path))
             body = document.find('.//{*}body')
             if body is None:
                 raise ValueError('Missing chapter body')
             unsupported = {'script', 'iframe', 'object', 'embed', 'img', 'svg', 'math', 'audio', 'video', 'table'}
             for el in body.iter():
-                tag = el.tag.rsplit('}', 1)[-1].lower()
-                if tag in unsupported:
+                tag = local(el)
+                if tag in unsupported and not (text_only and tag in {'img', 'svg'}):
                     raise ValueError(f'Unsupported chapter element: {tag}')
+            if text_only:
+                for parent in list(body.iter()):
+                    for child in list(parent):
+                        tag = local(child)
+                        service = child.attrib.get('id') in {'pg-header', 'pg-footer'} and 'pg-boilerplate' in child.attrib.get('class', '').split()
+                        if service:
+                            notices[child.attrib['id']] = ' '.join(''.join(child.itertext()).split())
+                        if service or tag in {'img', 'svg'}:
+                            if tag in {'img', 'svg'}:
+                                image_count += 1
+                            # Preserve text following an omitted illustration.
+                            tail = child.tail or ''
+                            index = list(parent).index(child)
+                            if index:
+                                previous = list(parent)[index - 1]
+                                previous.tail = (previous.tail or '') + tail
+                            else:
+                                parent.text = (parent.text or '') + tail
+                            parent.remove(child)
             number = len(chapters) + 1
-            headings = [el for el in body.iter() if el.tag.rsplit('}', 1)[-1] in ('h1', 'h2')]
+            headings = [el for el in body.iter() if local(el) in ('h1', 'h2') and ''.join(el.itertext()).strip()]
             title = ' '.join(''.join(headings[0].itertext()).split()) if headings else f'Глава {number}'
             paragraphs = []
-            for el in body.iter():
-                if el.tag.rsplit('}', 1)[-1] not in ('p', 'li', 'h3', 'h4', 'h5', 'h6'):
-                    continue
-                text = ' '.join(''.join(el.itertext()).split())
+
+            def node_text(node):
+                if local(node) == 'br':
+                    return '\n'
+                return (node.text or '') + ''.join(node_text(child) + (child.tail or '') for child in node)
+
+            def append(text, lines=False):
+                text = '\n'.join(' '.join(line.split()) for line in text.strip().splitlines()) if lines else ' '.join(text.split())
                 if text:
                     paragraphs.append({'id': f'ch-{number}-p-{len(paragraphs)+1}', 'text': text})
+
+            def collect(node):
+                if headings and node is headings[0]:
+                    return
+                if local(node) in block_tags and not any(local(c) in block_tags for c in node.iter() if c is not node):
+                    append(node_text(node), lines=local(node) == 'pre' or any(local(c) == 'br' for c in node.iter()))
+                else:
+                    append(node.text or '')
+                    for child in node:
+                        collect(child)
+                        append(child.tail or '')
+
+            collect(body)
             if not paragraphs:
+                if text_only:
+                    warnings.append(f'Документ без текстовых абзацев пропущен: {chapter_path}')
+                    continue
                 raise ValueError('Chapter has no supported paragraphs')
             chapters.append({'id': f'ch-{number}', 'title': title, 'paragraphs': paragraphs})
         if not chapters:
             raise ValueError('EPUB has no linear chapters')
-        return {'id': book_id, 'version': version, 'chapters': chapters}
+        content = {'id': book_id, 'version': version, 'chapters': chapters}
+        if image_count:
+            warnings.append(f'Из текста исключены изображения: {image_count}. Сверить смысл и полноту с исходным EPUB.')
+        if notices:
+            if set(notices) != {'pg-header', 'pg-footer'}:
+                raise ValueError('Incomplete Gutenberg redistribution notices')
+            urls = metadata.get('source', []) + metadata.get('identifier', [])
+            original = next((u for u in urls if u.startswith('https://')), '')
+            if not original:
+                raise ValueError('Missing Gutenberg source URL')
+            content['sourceLicense'] = {'notice': notices['pg-header'], 'terms': notices['pg-footer'], 'originalUrl': original}
+            warnings.append('Уведомление и условия Gutenberg вынесены из глав в sourceLicense; проверить их полноту.')
+        return {'content': content, 'metadata': metadata, 'cover': cover, 'warnings': list(dict.fromkeys(warnings))}
+
+
+def normalize(path, book_id, version, text_only=False):
+    return inspect_epub(path, book_id, version, text_only)['content']
 
 
 def main():

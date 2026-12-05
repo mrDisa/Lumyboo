@@ -210,7 +210,7 @@ class Downloader:
                 raise ValueError(f'Source is not cached: {url}')
             time.sleep(max(0, 1 - (time.monotonic() - self.last_request)))
             with tempfile.NamedTemporaryFile(dir=self.cache) as temporary:
-                subprocess.run(['curl', '--fail', '--location', '--silent', '--show-error',
+                subprocess.run(['curl', '--http1.1', '--fail', '--location', '--silent', '--show-error',
                                 '--proto', '=https', '--proto-redir', '=https',
                                 '--connect-timeout', '12', '--retry', '1', '--retry-delay', '3', '--max-time', '60',
                                 '--max-filesize', str(limit), '--output', temporary.name, url], check=True)
@@ -233,14 +233,30 @@ class Downloader:
         return digest(path.read_bytes()) if path.is_file() else None
 
 
-def import_book(book, downloader):
+def staged_bytes(relative, expected_hash, limit, root=None):
+    root = Path(root or ROOT).resolve()
+    path = (root / relative).resolve()
+    staging = root / '.content-staging'
+    if not isinstance(relative, str) or not relative.startswith('.content-staging/') or not path.is_relative_to(staging):
+        raise ValueError('Local source must stay inside .content-staging')
+    if path.stat().st_size > limit:
+        raise ValueError('Local source exceeds size limit')
+    raw = path.read_bytes()
+    if digest(raw) != expected_hash:
+        raise ValueError('Local source differs from reviewed SHA-256')
+    return raw
+
+
+def import_book(book, downloader, root=None):
     source = book['source']
     records = []
     if source['type'] == 'epub':
-        raw = downloader.get(source['url'], MAX_ARCHIVE)
+        raw = staged_bytes(source['file'], source.get('sha256'), MAX_ARCHIVE, root) if source.get('file') else downloader.get(source['url'], MAX_ARCHIVE)
+        if source.get('sha256') and digest(raw) != source['sha256']:
+            raise ValueError('EPUB source differs from reviewed SHA-256')
         with tempfile.NamedTemporaryFile(suffix='.epub') as temporary:
             Path(temporary.name).write_bytes(raw)
-            content = normalize(temporary.name, book['id'], book['version'])
+            content = normalize(temporary.name, book['id'], book['version'], text_only=source.get('textOnly', False))
         records.append({'url': source['url'], 'sha256': digest(raw)})
     elif source['type'] == 'gutenberg-text':
         raw = downloader.get(source['url'])
@@ -331,6 +347,8 @@ def import_book(book, downloader):
 def blockers(book):
     review = book.get('review', {})
     missing = []
+    if book.get('source', {}).get('file') and not re.match(r'^https://[^/]+', book['source'].get('url', '')):
+        missing.append('documented-source-url')
     if review.get('textApproved') is not True:
         missing.append('text-review')
     if review.get('rightsApproved') is not True or not review.get('rightsBasis', '').strip():
@@ -431,8 +449,9 @@ def excluded(book, registry):
                for ref in book.get('clearance', {}).values() if isinstance(ref, str))
 
 
-def reviewed_cover_bytes(cover, downloader, root=ROOT):
-    cover_raw = downloader.get(cover['url'])
+def reviewed_cover_bytes(cover, downloader, root=None):
+    root = Path(root or ROOT)
+    cover_raw = staged_bytes(cover['file'], cover['sha256'], 8 * 1024 * 1024, root) if cover.get('file') else downloader.get(cover['url'])
     if digest(cover_raw) != cover['sha256']:
         raise ValueError('Cover must match the reviewed source hash')
     # Preserve the source hash when a printed PNG page needs JPEG encoding.
@@ -476,7 +495,7 @@ def prepare(value, output, downloader, registry=None, resume=True):
         checkpoint = checkpoints / f'{book["id"]}.json'
         try:
             previous = None
-            if resume and checkpoint.is_file() and hasattr(downloader, 'cached_digest'):
+            if resume and not book['source'].get('file') and checkpoint.is_file() and hasattr(downloader, 'cached_digest'):
                 try:
                     saved = json.loads(checkpoint.read_text())
                     raw = (output / f'{book["id"]}.json').read_bytes()
@@ -560,7 +579,7 @@ def publish(value, bundle, migration, downloader, root=ROOT, registry=None):
         content = json.loads(raw)
         validate_content(content, book)
         # A selection may be edited for review, but its source must still match.
-        original, sources = import_book(book, downloader)
+        original, sources = import_book(book, downloader, root)
         if json_bytes(original) != raw or sources != row['sources']:
             raise ValueError(f'Source selection changed: {book["id"]}')
         cover = book['cover']
